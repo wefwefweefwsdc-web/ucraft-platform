@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "eyebrow": "O'zbekiston · 2026",
+    "titleLine1": "Yetakchilik uslubingizni",
+    "titleLine2": "o'zgartiradigan",
+    "titleLine3": "to'rt kun",
+    "script": "Buxoro",
+    "lead": "UCraft Bukhara Camp 2026 O'zbekistonning turli hududlaridan kelgan yoshlarni to'rt kunlik liderlik sessiyalari, ustaxonalar va lager tugagandan keyin ham davom etadigan suhbatlar uchun bir joyga to'playdi.",
+    "primaryCta": "Ariza berish",
+    "secondaryCta": "Nimalar kiritilganini ko'rish",
+    "scrollHint": "Pastga"
+  },
+  "about": {
+    "eyebrow": "UCraft nima",
+    "title": "Bu konferensiya emas. Bu lager.",
+    "lead": "Nimadir quryotgan insonlar bilan bir joyda o'tkaziladigan to'rt kun — va ular bilan birga nima qura olishingizni bilib olish imkoni.",
+    "body1": "UCraft Bukhara Camp 2026 — O'zbekistonda yashovchi 16 yoshdan 28 yoshgacha bo'lgan yoshlar uchun mo'ljallangan yotoqxonali liderlik lageri. To'rt kun davomida siz akademik sessiyalarda, liderlik ustaxonalarida va amaliy jamoaviy sinovlarda qatnashasiz — bularga Tudako'l plyaj kurortiga sayohat, Buxoro bo'ylab madaniy ekskursiya va keyinchalik hamma eslab yuradigan kechki tadbirlar qo'shiladi.",
+    "body2": "Ish tili — ingliz tili. Ariza berish uchun ingliz tilini mukammal bilish shart emas: bu afzallik sifatida qaraladi, lager esa asosan ingliz tilida o'tkaziladi.",
+    "body3": "Arizalar Tanlov qo'mitasi tomonidan har tomonlama ko'rib chiqiladi. Bu yerda «to'g'ri javob» yo'q, anketa esa sizni yutuqlaringizdan tashqarida ham tanishimizga yordam berish uchun tuzilgan.",
+    "stats": {
+      "days": "kun",
+      "daysLabel": "Buxoroda",
+      "ages": "yosh",
+      "agesLabel": "yosh",
+      "categories": "yo'nalish",
+      "categoriesLabel": "to'liq, qisman, o'z hisobidan",
+      "language": "Ingliz",
+      "languageLabel": "ish tili"
+    }
+  },
+  "howToApply": {
+    "eyebrow": "Qanday ishlaydi",
+    "title": "Boshidan oxirigacha to'rt qadam",
+    "steps": [
+      {
+        "title": "Toifangizni tanlang",
+        "body": "To'liq moliyalashtirilgan, qisman moliyalashtirilgan yoki o'z hisobidan. Har birining o'z anketasi va o'z shartlari bor."
+      },
+      {
+        "title": "Anketani to'ldiring",
+        "body": "Javoblaringiz yozayotganingiz sayin shu qurilmada saqlanadi, shuning uchun uzilgan internet sizga insho qiymatiga tushmaydi."
+      },
+      {
+        "title": "Ariza ID raqamini oling",
+        "body": "Arizani yuborgan zahoti sayt sizga UCF-4K7M2Q kabi kodni ko'rsatadi. Uni saqlab qo'ying — biz sizni shu orqali topamiz."
+      },
+      {
+        "title": "24 soat ichida to'lang",
+        "body": "70 000 so'm o'tkazing va to'lov izohiga Ariza ID raqamingizni yozing. Biz uni tekshiramiz va so'ng sizga qo'ng'iroq qilamiz.",
+        "bodySelfFunded": "O'z hisobidan ishtirok etuvchilar bu bosqichda hech narsa to'lamaydi."
+      }
+    ],
+    "note": "Arizalar faqat ariza yig'imi kelib tushgani va tasdiqlangani sababli ko'rib chiqiladi. O'z hisobidan toifasi bo'yicha ariza yig'imi olinmaydi.",
+    "cta": "Ariza to'ldirishni boshlash"
+  },
+  "whereWhen": {
+    "eyebrow": "Qayerda va qachon",
+    "title": "Buxoro va bir soatlik yo'ldagi ko'l",
+    "lead": "Lager Buxoroda o'tkaziladi, 2-kun esa to'liq Tudako'l plyaj kurortida o'tadi.",
+    "cityLabel": "Shahar",
+    "cityValue": "Buxoro, O'zbekiston",
+    "durationLabel": "Davomiyligi",
+    "durationValue": "4 kun, yashash bilan",
+    "datesLabel": "Sanalar",
+    "languageLabel": "Ish tili",
+    "languageValue": "Ingliz tili",
+    "transportNote": "Buxoroga borish va qaytish yo'l xarajatlari faqat to'liq moliyalashtirilgan ishtirokchilar uchun qoplanadi. Qisman moliyalashtirilgan va o'z hisobidan ishtirok etuvchilar yo'l xarajatlarini o'zlari tashkil qiladi va qoplaydi."
+  },
+  "finalCta": {
+    "eyebrow": "Bitgina anketa qoldi",
+    "title": "Ikkinchi 2026-yil bo'lmaydi.",
+    "lead": "Uzunroq toifalar uchun anketa taxminan 40 daqiqa oladi. Javoblaringiz yozilgan sayin saqlanadi.",
+    "primary": "Ariza berish",
+    "secondary": "Telegramda yozing"
+  }
+}

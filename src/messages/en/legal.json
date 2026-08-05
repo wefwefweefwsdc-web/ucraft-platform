@@ -1,0 +1,96 @@
+{
+  "offer": {
+    "title": "Public Offer",
+    "eyebrow": "Legal",
+    "description": "The full terms of participation in UCraft Bukhara Camp 2026 — the binding document every applicant confirms when they submit.",
+    "noticeTitle": "This English version is a translation",
+    "noticeBody": "The Public Offer is published in Uzbek. Under its Article 23.7, the Uzbek text prevails in the event of any discrepancy between language versions. This English version is provided so that you can read the terms in your own language — it is not the binding document.",
+    "downloadPdf": "Open the signed original (PDF, Uzbek)",
+    "contents": "Contents",
+    "summaryTitle": "Additional terms stated in the application forms",
+    "summaryNote": "The Offer above sets the rules but names no amounts. The figures and category rules below are the ones stated in the application forms themselves, and every applicant confirms them when they submit.",
+    "terms": [
+      {
+        "h": "Eligibility",
+        "p": "Applicants must be aged 16 to 28 and residing in Uzbekistan. The working language of the camp is English; English proficiency is not required to apply but is considered an advantage."
+      },
+      {
+        "h": "No guarantee of admission",
+        "p": "Submitting an application does not guarantee an interview, admission, financial assistance, or participation in UCraft Bukhara Camp 2026."
+      },
+      {
+        "h": "Application fee",
+        "p": "The application fee for the Fully Funded and Partially Funded categories is 70,000 UZS. It is collected solely for the administration and review of applications and is generally non-refundable, except where otherwise required by applicable law or expressly decided by the Organizer. There is no application fee for the Self-Funded category. An application is not reviewed until the fee has been received and verified by the Organizer."
+      },
+      {
+        "h": "Program fee (Self-Funded)",
+        "p": "The Self-Funded program fee is USD 199, or its equivalent in Uzbek Soums at the applicable exchange rate, payable only after an official Offer of Admission and within the deadline communicated by the Organizer."
+      },
+      {
+        "h": "Selection",
+        "p": "Applications are reviewed holistically by an independent Selection Committee. Its decisions are final within the camp's admissions process, and individual evaluation reports, scores, or reviewer comments may not be provided. The number of Fully Funded, Partially Funded, and Self-Funded places depends on available funding and organizational capacity."
+      },
+      {
+        "h": "Transportation",
+        "p": "Round-trip transportation is included for Fully Funded participants. Participants in the Partially Funded and Self-Funded categories are responsible for arranging and covering their own transportation to and from Bukhara."
+      },
+      {
+        "h": "Participant contribution (Partially Funded)",
+        "p": "The level of financial support offered, if any, depends on available funding and organizational capacity. Selected participants may be asked to make a reasonable participant contribution toward operational or unforeseen expenses. Any such contribution is communicated before participation is confirmed. There is no guaranteed or fixed contribution amount at the time of application."
+      },
+      {
+        "h": "Accuracy of information",
+        "p": "Providing false or misleading information may result in the rejection of an application or, if discovered later, the withdrawal of an offer of admission."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Notice",
+    "eyebrow": "Legal",
+    "updated": "Last updated",
+    "intro": "This notice explains what personal information UCraft Bukhara Camp 2026 collects through this website, why, and what happens to it. It is written to be read, not to be survived.",
+    "sections": [
+      {
+        "h": "Who is responsible",
+        "p": "The organiser of UCraft Bukhara Camp 2026 is the controller of the personal data collected through this website. You can reach the admissions team on Telegram at @ucraftedu with any question about your data, including a request to see it or to have it deleted."
+      },
+      {
+        "h": "What we collect",
+        "p": "Only what the application form asks for: your name, date of birth, age, gender, region of residence, nationality where the form asks for it, phone number, Telegram username, e-mail address, place of study or work, your English level, your written answers and essays, any dietary or accessibility needs you choose to tell us, your emergency contact's name, relationship and phone number, your media-consent answer, and — if you are under 18 — your parent or guardian's name, relationship and phone number."
+      },
+      {
+        "h": "What we deliberately do not collect",
+        "p": "We do not ask for passport or ID numbers. We do not ask you to upload documents or payment screenshots to this website. We do not record your IP address, your browser, or any advertising identifier, and there are no third-party analytics or tracking scripts on this site."
+      },
+      {
+        "h": "Why we collect it",
+        "p": "To administer and review your application, to match your payment to your application using your Application ID, to telephone you to verify your details, and — if you are admitted — to run the camp safely, including catering for dietary needs and contacting your emergency contact if something happens."
+      },
+      {
+        "h": "Where it goes",
+        "p": "Your application is stored in a private spreadsheet accessible only to the UCraft admissions team, and a notification is sent to the team's private Telegram channel. It is not sold, rented, or shared with advertisers, and it is not shared with any third party except where we are required to by law."
+      },
+      {
+        "h": "How long we keep it",
+        "p": "Applications are deleted after the camp concludes and the admissions cycle is closed. If you want your application deleted sooner, message @ucraftedu and we will remove it."
+      },
+      {
+        "h": "Applicants under 18",
+        "p": "If you are under 18, the form requires a parent or guardian's name, contact details and consent before it can be submitted. A parent or guardian may contact us at any time to withdraw that consent and have the application deleted."
+      },
+      {
+        "h": "Photography at the camp",
+        "p": "The Fully Funded and Partially Funded forms ask whether you agree to be photographed or recorded during the camp for educational, promotional, documentary, and archival purposes. Answering no does not affect your application."
+      },
+      {
+        "h": "Your rights",
+        "p": "You can ask us what we hold about you, ask us to correct it, or ask us to delete it. Message @ucraftedu on Telegram and we will respond."
+      },
+      {
+        "h": "Cookies",
+        "p": "This site sets no tracking or advertising cookies. Your language choice and your unsubmitted application draft are stored in your own browser on your own device, and never sent anywhere until you press submit."
+      }
+    ]
+  },
+  "backHome": "Back to the camp page"
+}

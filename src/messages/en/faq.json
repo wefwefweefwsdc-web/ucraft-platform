@@ -1,0 +1,60 @@
+{
+  "eyebrow": "Questions",
+  "title": "The things people ask first",
+  "lead": "If your question is not here, message us on Telegram at @ucraftedu.",
+  "items": [
+    {
+      "q": "Who can apply?",
+      "a": "Anyone aged 16 to 28 who lives in Uzbekistan. You do not need to be a student, and you do not need previous leadership experience."
+    },
+    {
+      "q": "Do I need to speak English?",
+      "a": "No. English proficiency is not required to apply. It is considered an advantage, because the camp is primarily conducted in English, but the application asks you to describe your level honestly rather than to prove it."
+    },
+    {
+      "q": "What does the 70,000 UZS application fee cover, and can I get it back?",
+      "a": "It covers the administration and review of applications. It is non-refundable, except where required by applicable law or expressly decided otherwise by the Organizer. Paying it does not guarantee an interview, admission, funding, or participation. Self-Funded applications have no application fee."
+    },
+    {
+      "q": "How do I pay, and what is the Application ID for?",
+      "a": "When you submit your application the site immediately shows you an Application ID such as UCF-4K7M2Q. Transfer 70,000 UZS to the account shown on the payment page and put that ID in the payment description. The ID is how we match your payment to your form — without it we cannot find you, and your application will not be reviewed."
+    },
+    {
+      "q": "What if I lose my Application ID?",
+      "a": "Message @ucraftedu on Telegram with your full name and phone number and we will look it up. Your browser also keeps a copy on the device you applied from."
+    },
+    {
+      "q": "How long do I have to pay?",
+      "a": "24 hours from submitting your application. Applications are not reviewed until the fee has been received and verified."
+    },
+    {
+      "q": "Can I apply for more than one category?",
+      "a": "Apply for the one that matches what you can actually cover. On the Fully Funded form there is a question asking whether you would like to be considered for a Partially Funded or Self-Funded place if you are not selected for a fully funded one — that is the way to keep your options open."
+    },
+    {
+      "q": "Is transportation to Bukhara included?",
+      "a": "For Fully Funded participants, yes — round-trip transportation is covered. Partially Funded and Self-Funded participants are responsible for arranging and paying for their own travel to and from Bukhara."
+    },
+    {
+      "q": "What happens after I apply?",
+      "a": "We verify your payment, then call you on the number you gave us to confirm your details. Applications are reviewed holistically by a Selection Committee. Shortlisted applicants are invited to an online or offline interview, and final decisions are made after that."
+    },
+    {
+      "q": "Can I save my application and finish it later?",
+      "a": "Yes. Your answers are saved to the device you are using as you type. If you close the tab and come back, the site offers to restore your draft. If you are on a shared or school computer, finish and submit in one sitting where you can."
+    },
+    {
+      "q": "I am under 18. Can I still apply?",
+      "a": "Yes — applications open at 15. If you are under 18 the form asks for a parent or guardian's name and contact details, and their consent, before you can submit."
+    },
+    {
+      "q": "Will you tell me why I was not selected?",
+      "a": "No. The Selection Committee's decisions are final within the camp's admissions process, and individual evaluation reports, scores, or reviewer comments are not provided."
+    }
+  ],
+  "stillStuck": {
+    "title": "Still stuck?",
+    "body": "The admissions team answers on Telegram, usually the same day.",
+    "cta": "Message @ucraftedu"
+  }
+}

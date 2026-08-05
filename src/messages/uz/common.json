@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "siteName": "UCraft Bukhara Camp 2026",
+    "title": "UCraft Bukhara Camp 2026 — Buxorodagi to'rt kunlik liderlik lageri",
+    "description": "O'zbekistonda yashovchi 16–28 yoshdagi yoshlar uchun Buxoroda to'rt kun. Liderlik sessiyalari, ustaxonalar, Tudako'l va lagerdan keyin ham davom etadigan hamjamiyat. To'liq moliyalashtirilgan, qisman moliyalashtirilgan va o'z hisobidan ishtirok etish o'rinlari.",
+    "ogAlt": "UCraft Bukhara Camp ishtirokchilari kechqurun shahar chiroqlari fonida tomda"
+  },
+  "footer": {
+    "blurb": "O'zbekistonda yashovchi 16 yoshdan 28 yoshgacha bo'lgan yoshlar uchun Buxoroda o'tkaziladigan to'rt kunlik liderlik lageri. Sessiyalar, ustaxonalar va u yerda tanishadigan insonlaringiz atrofida qurilgan.",
+    "explore": "Sahifalar",
+    "legal": "Huquqiy",
+    "offer": "Ommaviy oferta",
+    "privacy": "Maxfiylik siyosati",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "languagePrevails": "Ushbu veb-sayt ingliz, o'zbek va rus tillarida nashr etilgan. Ommaviy oferta majburiy hujjat hisoblanadi va uning 23.7-bandiga muvofiq, til versiyalari o'rtasida nomuvofiqlik yuzaga kelsa, o'zbek tilidagi matn ustuvor hisoblanadi."
+  },
+  "actions": {
+    "apply": "Ariza berish",
+    "applyFor": "{category} uchun ariza berish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "submit": "Arizani yuborish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "retry": "Qayta urinish",
+    "close": "Yopish",
+    "learnMore": "Batafsil",
+    "seeCategories": "Uchta toifani ko'rish",
+    "howToPay": "Qanday to'lash kerak"
+  },
+  "labels": {
+    "included": "Kiritilgan",
+    "notIncluded": "Kiritilmagan",
+    "applicationFee": "Ariza yig'imi",
+    "programFee": "Dastur to'lovi",
+    "none": "Yo'q",
+    "loading": "Yuklanmoqda…",
+    "optional": "Ixtiyoriy",
+    "required": "Majburiy",
+    "step": "{total} bosqichdan {current}-si",
+    "uzs": "so'm",
+    "approx": "taxminan",
+    "questions": "Savollar",
+    "essays": "Insholar",
+    "minutes": "Daqiqa",
+    "declarations": "Yakunida siz o'qib chiqib tasdiqlashingiz kerak bo'lgan {count} ta bayonot bor."
+  },
+  "eligibility": {
+    "ages": "{min}–{max} yosh",
+    "residence": "O'zbekistonda istiqomat qiluvchilar",
+    "duration": "{days} kun",
+    "language": "Ish tili: ingliz tili"
+  },
+  "dates": {
+    "tbaShort": "Sanalar tez orada e'lon qilinadi",
+    "tbaLong": "Lager sanalari hozircha tasdiqlanmoqda. Telegramda @{telegram} kanaliga obuna bo'ling — biz ularni birinchi bo'lib o'sha yerda e'lon qilamiz.",
+    "deadlineLabel": "Arizalar qabuli tugashiga",
+    "deadlineOn": "Muddat: {date}, 23:59 (GMT+5)",
+    "days": "Kun",
+    "hours": "Soat",
+    "minutes": "Daqiqa",
+    "seconds": "Soniya",
+    "closed": "Arizalar qabuli yakunlandi"
+  }
+}

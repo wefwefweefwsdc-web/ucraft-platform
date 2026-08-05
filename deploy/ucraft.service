@@ -1,0 +1,44 @@
+# systemd unit — install as /etc/systemd/system/ucraft.service
+#
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ucraft
+#   sudo systemctl status ucraft
+#   sudo journalctl -u ucraft -f        # live logs
+#
+# Assumes the checkout lives at /srv/ucraft and runs as the `ucraft` user.
+
+[Unit]
+Description=UCraft Bukhara Camp 2026 website
+After=network.target
+
+[Service]
+Type=simple
+User=ucraft
+WorkingDirectory=/srv/ucraft
+
+# The secrets live here, not in the repo and not in the unit file: root-owned,
+# chmod 600, so `systemctl cat ucraft` and the git history both stay clean.
+#
+# Next loads .env.local at boot but never overrides a variable that is already
+# in the process environment, so what is set here wins.
+EnvironmentFile=/etc/ucraft.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Bind to loopback only. nginx is the only thing that should be able to reach
+# the Node process; without this the app answers on :3000 from the open internet
+# and bypasses TLS entirely.
+Environment=HOSTNAME=127.0.0.1
+
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+
+# The process needs to read the checkout and write nothing outside it.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/ucraft/.next
+
+[Install]
+WantedBy=multi-user.target

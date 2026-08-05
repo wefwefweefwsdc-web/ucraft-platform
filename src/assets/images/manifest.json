@@ -1,0 +1,38 @@
+[
+  {
+    "file": "hero.jpg",
+    "w": 2268,
+    "h": 1276,
+    "bytes": 251864
+  },
+  {
+    "file": "og.jpg",
+    "w": 1200,
+    "h": 630,
+    "bytes": 92701
+  },
+  {
+    "file": "journey-day-1.jpg",
+    "w": 1500,
+    "h": 1875,
+    "bytes": 237958
+  },
+  {
+    "file": "journey-day-2.jpg",
+    "w": 1919,
+    "h": 1279,
+    "bytes": 171477
+  },
+  {
+    "file": "journey-day-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "bytes": 108669
+  },
+  {
+    "file": "journey-day-4.jpg",
+    "w": 1253,
+    "h": 835,
+    "bytes": 174793
+  }
+]

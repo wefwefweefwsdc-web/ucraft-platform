@@ -1,0 +1,99 @@
+{
+  "section": {
+    "eyebrow": "Uchta yo'l",
+    "title": "Vaziyatingizga mos yo'nalishni tanlang",
+    "lead": "Lager hamma uchun bir xil. Farq faqat xarajatni kim qoplashida — va qaysi anketani to'ldirishingizda.",
+    "footnote": "* Tavsiyanomalar Tashkilotchining qaroriga ko'ra beriladi.",
+    "compareNote": "Qaysi birini tanlashni bilmayapsizmi? O'zingiz haqiqatda qoplay oladigan xarajatlarga mos toifaga ariza bering. To'liq moliyalashtirish uchun ariza beruvchilar qolgan ikki toifa bo'yicha ham ko'rib chiqilishini so'rashi mumkin."
+  },
+  "fully": {
+    "name": "To'liq moliyalashtirilgan",
+    "badge": "Cheklangan o'rinlar",
+    "tagline": "Xarajatlari yo'l bilan birga to'liq qoplanishi kerak bo'lgan ariza beruvchilar uchun.",
+    "feeLabel": "Ariza yig'imi",
+    "feeValue": "70 000 so'm",
+    "feeNote": "taxminan $5.85 · qaytarilmaydi",
+    "cta": "To'liq moliyalashtirish uchun ariza berish",
+    "included": [
+      "Ikki tomonlama yo'l xarajatlari",
+      "To'liq turar joy",
+      "Kuniga uch mahal ovqat",
+      "Rasmiy taklifnoma",
+      "Rasmiy qabul xati",
+      "Ta'lim dasturi",
+      "Ustaxonalar",
+      "Liderlik sessiyalari",
+      "Lager materiallari",
+      "Bitiruv sertifikati",
+      "Tavsiyanoma*",
+      "Tudako'l kurortiga sayohat",
+      "Madaniy ekskursiya",
+      "Piyoda yurish tadbirlari",
+      "Ijtimoiy tadbirlar",
+      "Rasmiy UCraft mahsulotlari",
+      "Bitiruvchilar hamjamiyati"
+    ],
+    "excluded": [],
+    "formNote": "Eng uzun anketa: 23 ta savol, 250–350 so'zdan uchta insho va o'nta bayonot."
+  },
+  "partially": {
+    "name": "Qisman moliyalashtirilgan",
+    "badge": "Eng ko'p tanlanadigan",
+    "tagline": "Yordamga muhtoj, ammo ayrim xarajatlarga hissa qo'sha oladigan ariza beruvchilar uchun.",
+    "feeLabel": "Ariza yig'imi",
+    "feeValue": "70 000 so'm",
+    "feeNote": "taxminan $5.85 · qaytarilmaydi",
+    "cta": "Qisman moliyalashtirish uchun ariza berish",
+    "included": [
+      "Turar joy",
+      "Ovqatlanish",
+      "Rasmiy taklifnoma",
+      "Rasmiy qabul xati",
+      "Ta'lim dasturi",
+      "Ustaxonalar",
+      "Liderlik sessiyalari",
+      "Bitiruv sertifikati",
+      "Tavsiyanoma*",
+      "Tudako'l kurortiga sayohat",
+      "Madaniy ekskursiya",
+      "Piyoda yurish tadbirlari",
+      "Ijtimoiy tadbirlar",
+      "Rasmiy UCraft mahsulotlari",
+      "Bitiruvchilar hamjamiyati"
+    ],
+    "excluded": ["Buxoroga borish va qaytish yo'l xarajatlari"],
+    "formNote": "21 ta savol, 200–300 so'zdan ikkita insho va to'qqizta bayonot.",
+    "caveat": "Mavjud moliyaviy imkoniyatlardan kelib chiqib, UCraft turar joy, ovqatlanish, ta'lim sessiyalari, lager materiallari va dastur tadbirlarini ta'minlashni rejalashtirmoqda. Moliyaviy yordamning aniq darajasi mavjud mablag' va tashkiliy imkoniyatlarga qarab o'zgarishi mumkin. Tanlangan ishtirokchilardan ayrim operatsion yoki kutilmagan xarajatlar uchun ishtirokchi hissasini qo'shish so'ralishi mumkin; agar shunday bo'lsa, uning miqdori ishtirok tasdiqlanishidan oldin ma'lum qilinadi."
+  },
+  "self": {
+    "name": "O'z hisobidan",
+    "badge": "Cheklangan o'rinlar",
+    "tagline": "Dastur to'lovini o'zi qoplab, o'rinni kafolatlamoqchi bo'lgan ariza beruvchilar uchun.",
+    "feeLabel": "Ariza yig'imi",
+    "feeValue": "Yo'q",
+    "feeNote": "199 AQSh dollari miqdoridagi dastur to'lovi faqat qabul taklifi olingandan keyin to'lanadi",
+    "cta": "O'z hisobidan ishtirok etish uchun ariza berish",
+    "included": [
+      "Turar joy",
+      "Kuniga uch mahal ovqat",
+      "Ta'lim sessiyalari va ustaxonalar",
+      "Lager materiallari va kanselyariya buyumlari",
+      "Tashkil etilgan ijtimoiy va madaniy tadbirlar",
+      "Rasmiy UCraft mahsulotlari",
+      "Dasturga kiritilgan barcha boshqa rasmiy lager tadbirlari"
+    ],
+    "excluded": ["Buxoroga borish va qaytish yo'l xarajatlari"],
+    "formNote": "Eng qisqa anketa: 12 ta savol, 150–250 so'zdan ikkita insho va to'qqizta bayonot.",
+    "caveat": "Dastur to'lovi 199 AQSh dollarini yoki amaldagi kurs bo'yicha uning so'mdagi ekvivalentini tashkil etadi. Saralashdan o'tgan ariza beruvchilar onlayn yoki oflayn suhbatga taklif qilinadi; yakuniy qabul qarorlari suhbatdan keyin qabul qilinadi. To'lov ishtirokni tasdiqlash uchun Tashkilotchi ma'lum qilgan muddat ichida amalga oshirilishi lozim."
+  },
+  "chooser": {
+    "title": "Ariza toifangizni tanlang",
+    "lead": "Uchta alohida anketa. Boshlashdan oldin har biri nimani qamrab olishini o'qib chiqing — yuborilgan arizani boshqa toifaga o'tkazib bo'lmaydi.",
+    "backHome": "Lager sahifasiga qaytish",
+    "timeEstimate": "Taxminan {minutes} daqiqa",
+    "questionsCount": "{count} ta savol",
+    "essaysCount": "{count} ta insho",
+    "switchNote": "Boshqa toifaga ariza bermoqchimisiz?"
+  },
+  "disclaimer": "Ariza yuborilishi UCraft Bukhara Camp 2026 doirasida suhbat, qabul, moliyaviy yordam yoki ishtirokni kafolatlamaydi."
+}

@@ -1,0 +1,52 @@
+{
+  "eyebrow": "Your journey",
+  "title": "Four days, in order",
+  "lead": "Every day has a shape. Here is what you walk into.",
+  "dayLabel": "Day {n}",
+  "days": [
+    {
+      "title": "Welcome & Community",
+      "body": "Start your UCraft journey by connecting with inspiring young people and becoming part of a vibrant community.",
+      "items": [
+        "Welcome Activities",
+        "Community Building",
+        "Cultural Experience",
+        "Evening Social Activities"
+      ],
+      "alt": "UCraft participants together on a rooftop in Bukhara at night, city lights behind them"
+    },
+    {
+      "title": "Academic Sessions & Beach Resort Experience",
+      "body": "Develop your leadership skills through interactive academic sessions while enjoying an unforgettable day at Tudakul Beach Resort.",
+      "items": [
+        "Academic Sessions",
+        "Trip to Tudakul Beach Resort",
+        "Team Activities",
+        "Outdoor Learning"
+      ],
+      "alt": "Sunset over Tudakul, a paddleboarder silhouetted against the water"
+    },
+    {
+      "title": "Leadership in Action",
+      "body": "Strengthen your leadership skills through practical workshops, collaboration, and engaging social experiences.",
+      "items": [
+        "Leadership Workshops",
+        "Interactive Activities",
+        "Team Challenges",
+        "Social Activities"
+      ],
+      "alt": "A row of participants applauding during an evening session"
+    },
+    {
+      "title": "Graduation & Farewell",
+      "body": "Celebrate your achievements, reflect on your journey, and officially become part of the UCraft Alumni Community.",
+      "items": [
+        "Graduation Ceremony",
+        "Certificate of Completion",
+        "Reflection Session",
+        "Farewell Celebration"
+      ],
+      "alt": "Participants holding their certificates at the close of the programme"
+    }
+  ]
+}

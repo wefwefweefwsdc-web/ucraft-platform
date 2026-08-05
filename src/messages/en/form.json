@@ -1,0 +1,107 @@
+{
+  "welcome": {
+    "heading": "Welcome!",
+    "intro": "Thank you for your interest in UCraft Bukhara Camp 2026.",
+    "introFully": "This application is designed to help us get to know you beyond your achievements. We encourage you to answer every question honestly and thoughtfully. There are no perfect answers.",
+    "introPartially": "The Partially Funded category is intended for applicants who require financial support but are able to contribute toward certain expenses associated with attending the Camp.",
+    "introSelf": "The Self-Funded category is intended for applicants who wish to participate in the Camp by covering the full program fee themselves.",
+    "noGuarantee": "Submitting an application does not guarantee an interview, admission, financial assistance, or participation in the Camp.",
+    "feeLabel": "Application Fee",
+    "languageLabel": "Working Language",
+    "languageValue": "English (English proficiency is not required but is considered an advantage, as the Camp will primarily be conducted in English.)",
+    "eligibilityLabel": "Eligibility",
+    "eligibilityValue": "Applicants aged 16–28 residing in Uzbekistan.",
+    "timeEstimate": "About {minutes} minutes to complete. Your answers are saved on this device as you type.",
+    "start": "Start the application"
+  },
+  "nav": {
+    "step": "Step {current} of {total}",
+    "next": "Continue",
+    "back": "Back",
+    "submit": "Submit application",
+    "submitting": "Submitting…",
+    "reviewTitle": "Check your answers",
+    "reviewLead": "Nothing is sent until you press submit. Use the edit links to change anything.",
+    "edit": "Edit",
+    "jumpToStep": "Go to {title}",
+    "progressLabel": "Application progress"
+  },
+  "steps": {
+    "about": "About you",
+    "english": "English",
+    "experiences": "Experiences",
+    "essays": "Essays",
+    "shortAnswers": "Short answers",
+    "funding": "Funding",
+    "transport": "Transport",
+    "logistics": "Health & logistics",
+    "media": "Media",
+    "declaration": "Declaration",
+    "review": "Review & submit"
+  },
+  "field": {
+    "optional": "Optional",
+    "required": "Required",
+    "selectPlaceholder": "Choose one",
+    "phoneHelp": "Include the country code, for example +998 90 123 45 67.",
+    "telegramHelp": "Your @username, or paste your t.me link — we will tidy it up.",
+    "emailHelp": "We send admission decisions here, so check it is spelled correctly.",
+    "dobHelp": "Day / month / year.",
+    "ageAuto": "Calculated from your date of birth.",
+    "examHelp": "For example: IELTS, TOEFL, Duolingo English Test, Cambridge English, SAT.",
+    "charactersLeft": "{count} characters left",
+    "noExplanation": "(No explanation required.)"
+  },
+  "counter": {
+    "words": "{count} words",
+    "range": "{min}–{max} words",
+    "max": "Maximum {max} words",
+    "short": "{needed} more to reach {min}",
+    "over": "{over} over the limit",
+    "ok": "Within the limit",
+    "srStatus": "{count} words. Limit {min} to {max}."
+  },
+  "errors": {
+    "required": "This one is required.",
+    "requiredChoice": "Please choose an option.",
+    "requiredConsent": "You need to confirm this to continue.",
+    "email": "That does not look like an email address.",
+    "phone": "Enter a valid phone number, including the country code.",
+    "telegram": "Enter your Telegram username, for example @ucraftedu.",
+    "date": "Enter a valid date.",
+    "tooYoung": "Applicants must be at least {min} years old.",
+    "tooOld": "Applicants must be {max} or under.",
+    "wordsMin": "This answer needs at least {min} words. You have {count}.",
+    "wordsMax": "This answer must be {max} words or fewer. You have {count}.",
+    "charsMax": "Please keep this to {max} characters or fewer. You have {count}.",
+    "signatureMismatch": "This must match your full name exactly as you typed it in Section I.",
+    "stepHasErrors": "Please fix {count} answer before continuing. | Please fix {count} answers before continuing.",
+    "summaryTitle": "There is something to fix",
+    "goToField": "Go to this question"
+  },
+  "draft": {
+    "title": "We found a saved draft",
+    "body": "You started this application on this device {when}. Would you like to pick up where you left off?",
+    "restore": "Restore my answers",
+    "discard": "Start fresh",
+    "discardConfirm": "This will delete the saved draft on this device. Are you sure?",
+    "savedJustNow": "Saved",
+    "savedAgo": "Saved {when}",
+    "sharedDeviceNote": "On a shared or school computer, finish and submit in one sitting where you can."
+  },
+  "submit": {
+    "errorTitle": "We could not send your application",
+    "errorBody": "Nothing has been lost — every answer is still on this page. Try again, and if it keeps failing, copy your answers and send them to @ucraftedu on Telegram.",
+    "retry": "Try again",
+    "copyAnswers": "Copy my answers",
+    "copiedAnswers": "Answers copied to your clipboard",
+    "rateLimited": "Too many applications have been sent from this connection in the last hour. Wait a little and try again, or message @ucraftedu.",
+    "validationFailed": "Some answers need fixing before we can send this.",
+    "leaveWarning": "You have unsaved changes. Leave this page?"
+  },
+  "categoryName": {
+    "fully": "Fully Funded",
+    "partially": "Partially Funded",
+    "self": "Self-Funded"
+  }
+}

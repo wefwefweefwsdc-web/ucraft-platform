@@ -1,0 +1,60 @@
+{
+  "eyebrow": "Savollar",
+  "title": "Ko'pchilik birinchi bo'lib so'raydigan savollar",
+  "lead": "Savolingiz bu yerda bo'lmasa, Telegramda @ucraftedu ga yozing.",
+  "items": [
+    {
+      "q": "Kim ariza bera oladi?",
+      "a": "O'zbekistonda yashovchi 16 yoshdan 28 yoshgacha bo'lgan har bir kishi. Talaba bo'lish shart emas va oldindan liderlik tajribasiga ega bo'lish ham talab qilinmaydi."
+    },
+    {
+      "q": "Ingliz tilini bilishim shartmi?",
+      "a": "Yo'q. Ariza berish uchun ingliz tilini bilish shart emas. Bu afzallik sifatida qaraladi, chunki lager asosan ingliz tilida o'tkaziladi, ammo anketa sizdan darajangizni isbotlashni emas, halol tasvirlab berishni so'raydi."
+    },
+    {
+      "q": "70 000 so'mlik ariza yig'imi nimani qoplaydi va uni qaytarib olsam bo'ladimi?",
+      "a": "U arizalarni qabul qilish va ko'rib chiqish xarajatlarini qoplaydi. Yig'im qaytarilmaydi — qonun hujjatlarida talab qilingan yoki Tashkilotchi tomonidan alohida hal qilingan hollar bundan mustasno. To'lov suhbat, qabul, moliyalashtirish yoki ishtirokni kafolatlamaydi. O'z hisobidan toifasi bo'yicha ariza yig'imi yo'q."
+    },
+    {
+      "q": "Qanday to'layman va Ariza ID nima uchun kerak?",
+      "a": "Arizani yuborganingizda sayt sizga darhol UCF-4K7M2Q kabi Ariza ID raqamini ko'rsatadi. To'lov sahifasidagi hisob raqamiga 70 000 so'm o'tkazing va to'lov izohiga o'sha ID ni yozing. Biz to'lovingizni anketangizga aynan shu ID orqali bog'laymiz — usiz sizni topa olmaymiz va arizangiz ko'rib chiqilmaydi."
+    },
+    {
+      "q": "Ariza ID raqamimni yo'qotib qo'ysam-chi?",
+      "a": "Telegramda @ucraftedu ga to'liq ismingiz va telefon raqamingizni yozing, biz uni topib beramiz. Bundan tashqari, brauzeringiz ariza bergan qurilmangizda nusxasini saqlab qo'yadi."
+    },
+    {
+      "q": "To'lash uchun qancha vaqtim bor?",
+      "a": "Arizani yuborgan paytdan boshlab 24 soat. Arizalar yig'im kelib tushib, tasdiqlanmaguncha ko'rib chiqilmaydi."
+    },
+    {
+      "q": "Bir nechta toifaga ariza bersam bo'ladimi?",
+      "a": "O'zingiz haqiqatda qoplay oladigan xarajatlarga mos keladigan bittasiga ariza bering. To'liq moliyalashtirish anketasida agar to'liq moliyalashtiriladigan o'ringa tanlanmasangiz, qisman moliyalashtirilgan yoki o'z hisobidan o'rin uchun ko'rib chiqilishni istaysizmi degan savol bor — imkoniyatlaringizni ochiq qoldirishning yo'li shu."
+    },
+    {
+      "q": "Buxoroga yo'l xarajatlari kiritilganmi?",
+      "a": "To'liq moliyalashtirilgan ishtirokchilar uchun — ha, ikki tomonlama yo'l qoplanadi. Qisman moliyalashtirilgan va o'z hisobidan ishtirok etuvchilar Buxoroga borish va qaytish yo'lini o'zlari tashkil qiladi va to'laydi."
+    },
+    {
+      "q": "Ariza bergandan keyin nima bo'ladi?",
+      "a": "Biz to'lovingizni tekshiramiz, so'ng ma'lumotlaringizni tasdiqlash uchun siz ko'rsatgan raqamga qo'ng'iroq qilamiz. Arizalar Tanlov qo'mitasi tomonidan har tomonlama ko'rib chiqiladi. Saralashdan o'tganlar onlayn yoki oflayn suhbatga taklif qilinadi, yakuniy qarorlar esa shundan keyin qabul qilinadi."
+    },
+    {
+      "q": "Arizani saqlab qo'yib, keyinroq yakunlasam bo'ladimi?",
+      "a": "Ha. Javoblaringiz yozayotganingiz sayin ishlatayotgan qurilmangizga saqlanadi. Sahifani yopib, keyin qaytsangiz, sayt qoralamangizni tiklashni taklif qiladi. Agar umumiy yoki maktab kompyuteridan foydalanayotgan bo'lsangiz, imkoni bo'lsa anketani bir o'tirishda yakunlab yuboring."
+    },
+    {
+      "q": "Men 18 yoshga to'lmaganman. Ariza bera olamanmi?",
+      "a": "Ha — arizalar 15 yoshdan qabul qilinadi. Agar 18 yoshga to'lmagan bo'lsangiz, anketa yuborishdan oldin ota-onangiz yoki vasiyingizning ismi, aloqa ma'lumotlari va roziligini so'raydi."
+    },
+    {
+      "q": "Nima uchun tanlanmaganimni aytasizlarmi?",
+      "a": "Yo'q. Tanlov qo'mitasining qarorlari lagerga qabul jarayoni doirasida yakuniy hisoblanadi, alohida baholash hisobotlari, ballar yoki ko'rib chiquvchilarning izohlari taqdim etilmaydi."
+    }
+  ],
+  "stillStuck": {
+    "title": "Javob topolmadingizmi?",
+    "body": "Qabul jamoasi Telegramda, odatda o'sha kuniyoq javob beradi.",
+    "cta": "@ucraftedu ga yozish"
+  }
+}

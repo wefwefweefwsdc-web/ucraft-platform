@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "siteName": "UCraft Bukhara Camp 2026",
+    "title": "UCraft Bukhara Camp 2026 — a four-day leadership camp in Bukhara",
+    "description": "Four days in Bukhara for 16–28 year olds in Uzbekistan. Leadership sessions, workshops, Tudakul, and a community that lasts past the camp. Fully Funded, Partially Funded and Self-Funded places.",
+    "ogAlt": "Participants of UCraft Bukhara Camp on a rooftop above the city at night"
+  },
+  "footer": {
+    "blurb": "A four-day leadership camp in Bukhara for young people aged 16 to 28 living in Uzbekistan. Built around sessions, workshops, and the people you meet there.",
+    "explore": "Explore",
+    "legal": "Legal",
+    "offer": "Public Offer",
+    "privacy": "Privacy Notice",
+    "rights": "All rights reserved.",
+    "languagePrevails": "This website is published in English, Uzbek and Russian. The Public Offer is the binding document, and under its Article 23.7 the Uzbek text prevails in case of any discrepancy between language versions."
+  },
+  "actions": {
+    "apply": "Apply now",
+    "applyFor": "Apply for {category}",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit application",
+    "copy": "Copy",
+    "copied": "Copied",
+    "retry": "Try again",
+    "close": "Close",
+    "learnMore": "Learn more",
+    "seeCategories": "See the three categories",
+    "howToPay": "How to pay"
+  },
+  "labels": {
+    "included": "Included",
+    "notIncluded": "Not included",
+    "applicationFee": "Application fee",
+    "programFee": "Program fee",
+    "none": "None",
+    "loading": "Loading…",
+    "optional": "Optional",
+    "required": "Required",
+    "step": "Step {current} of {total}",
+    "uzs": "UZS",
+    "approx": "approx.",
+    "questions": "Questions",
+    "essays": "Essays",
+    "minutes": "Minutes",
+    "declarations": "Ends with {count} declarations you must read and confirm."
+  },
+  "eligibility": {
+    "ages": "Ages {min}–{max}",
+    "residence": "Residing in Uzbekistan",
+    "duration": "{days} days",
+    "language": "Working language: English"
+  },
+  "dates": {
+    "tbaShort": "Dates announced soon",
+    "tbaLong": "Camp dates are being confirmed. Follow @{telegram} on Telegram and we will announce them there first.",
+    "deadlineLabel": "Applications close in",
+    "deadlineOn": "Deadline: {date}, 23:59 (GMT+5)",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "closed": "Applications are now closed"
+  }
+}

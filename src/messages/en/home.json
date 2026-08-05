@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "eyebrow": "Uzbekistan · 2026",
+    "titleLine1": "Four days that",
+    "titleLine2": "change the way",
+    "titleLine3": "you lead",
+    "script": "Bukhara",
+    "lead": "UCraft Bukhara Camp 2026 brings together young people from across Uzbekistan for four days of leadership sessions, workshops, and the kind of conversations that carry on long after the camp ends.",
+    "primaryCta": "Apply now",
+    "secondaryCta": "See what is included",
+    "scrollHint": "Scroll"
+  },
+  "about": {
+    "eyebrow": "What UCraft is",
+    "title": "Not a conference. A camp.",
+    "lead": "Four days of being in one place with people who are building something — and finding out what you can build with them.",
+    "body1": "UCraft Bukhara Camp 2026 is a residential leadership camp for young people aged 16 to 28 living in Uzbekistan. Over four days you take part in academic sessions, leadership workshops, and practical team challenges — alongside a trip to Tudakul Beach Resort, a cultural tour of Bukhara, and the social evenings that end up being the part people talk about afterwards.",
+    "body2": "The working language is English. English proficiency is not required to apply — it is considered an advantage, and the camp is primarily conducted in English.",
+    "body3": "Applications are reviewed holistically by a Selection Committee. There are no perfect answers, and the form is written to help us get to know you beyond your achievements.",
+    "stats": {
+      "days": "days",
+      "daysLabel": "in Bukhara",
+      "ages": "ages",
+      "agesLabel": "years old",
+      "categories": "routes in",
+      "categoriesLabel": "funded, part-funded, self-funded",
+      "language": "English",
+      "languageLabel": "working language"
+    }
+  },
+  "howToApply": {
+    "eyebrow": "How it works",
+    "title": "Four steps, start to finish",
+    "steps": [
+      {
+        "title": "Choose your category",
+        "body": "Fully Funded, Partially Funded, or Self-Funded. Each has its own form and its own terms."
+      },
+      {
+        "title": "Complete the application",
+        "body": "Your answers save to this device as you type, so a lost connection does not cost you an essay."
+      },
+      {
+        "title": "Get your Application ID",
+        "body": "The moment you submit, the site shows you a code such as UCF-4K7M2Q. Keep it — it is how we find you."
+      },
+      {
+        "title": "Pay within 24 hours",
+        "body": "Transfer 70,000 UZS and put your Application ID in the payment description. We verify it, then call you.",
+        "bodySelfFunded": "Self-Funded applicants pay nothing at this stage."
+      }
+    ],
+    "note": "Applications are only reviewed once the application fee has been received and verified. Self-Funded applications have no application fee.",
+    "cta": "Start an application"
+  },
+  "whereWhen": {
+    "eyebrow": "Where & when",
+    "title": "Bukhara, and a lake an hour away",
+    "lead": "The camp is based in Bukhara, with a full day at Tudakul Beach Resort on Day 2.",
+    "cityLabel": "City",
+    "cityValue": "Bukhara, Uzbekistan",
+    "durationLabel": "Duration",
+    "durationValue": "4 days, residential",
+    "datesLabel": "Dates",
+    "languageLabel": "Working language",
+    "languageValue": "English",
+    "transportNote": "Transportation to and from Bukhara is covered for Fully Funded participants only. Partially Funded and Self-Funded participants arrange and cover their own travel."
+  },
+  "finalCta": {
+    "eyebrow": "One form away",
+    "title": "You will not get a second 2026.",
+    "lead": "Applications take about 40 minutes for the longer categories. Your answers save as you go.",
+    "primary": "Apply now",
+    "secondary": "Message us on Telegram"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "section": {
+    "eyebrow": "Three ways in",
+    "title": "Pick the route that fits your situation",
+    "lead": "The camp is the same for everyone. What differs is who covers the cost — and which application form you fill in.",
+    "footnote": "* Letters of Recommendation are issued at the Organizer's discretion.",
+    "compareNote": "Not sure which one? Apply for the category that matches what you can actually cover. Fully Funded applicants may also ask to be considered for the other two."
+  },
+  "fully": {
+    "name": "Fully Funded",
+    "badge": "Limited Places",
+    "tagline": "For applicants who need the cost covered end to end, including travel.",
+    "feeLabel": "Application fee",
+    "feeValue": "70,000 UZS",
+    "feeNote": "approx. $5.85 · non-refundable",
+    "cta": "Apply for Fully Funded",
+    "included": [
+      "Round-trip transportation",
+      "Full accommodation",
+      "Three meals per day",
+      "Official Invitation Letter",
+      "Official Acceptance Letter",
+      "Educational Program",
+      "Workshops",
+      "Leadership Sessions",
+      "Camp Materials",
+      "Graduation Certificate",
+      "Letter of Recommendation*",
+      "Trip to Tudakul Resort",
+      "Cultural Tour",
+      "Hiking Activities",
+      "Social Activities",
+      "Official UCraft Merchandise",
+      "Alumni Community"
+    ],
+    "excluded": [],
+    "formNote": "The longest form: 23 questions, three essays of 250–350 words, and ten declarations."
+  },
+  "partially": {
+    "name": "Partially Funded",
+    "badge": "Most Popular Choice",
+    "tagline": "For applicants who need support but can contribute toward some expenses.",
+    "feeLabel": "Application fee",
+    "feeValue": "70,000 UZS",
+    "feeNote": "approx. $5.85 · non-refundable",
+    "cta": "Apply for Partially Funded",
+    "included": [
+      "Accommodation",
+      "Meals",
+      "Official Invitation Letter",
+      "Official Acceptance Letter",
+      "Educational Program",
+      "Workshops",
+      "Leadership Sessions",
+      "Graduation Certificate",
+      "Letter of Recommendation*",
+      "Trip to Tudakul Resort",
+      "Cultural Tour",
+      "Hiking Activities",
+      "Social Activities",
+      "Official UCraft Merchandise",
+      "Alumni Community"
+    ],
+    "excluded": ["Transportation to and from Bukhara"],
+    "formNote": "21 questions, two essays of 200–300 words, and nine declarations.",
+    "caveat": "Subject to available funding, UCraft plans to provide accommodation, meals, educational sessions, camp materials, and program activities. The exact level of financial support may vary depending on available funding and organizational capacity. Selected participants may be asked to make a participant contribution toward operational or unforeseen expenses; if applicable, the amount is communicated before participation is confirmed."
+  },
+  "self": {
+    "name": "Self-Funded",
+    "badge": "Limited Places",
+    "tagline": "For applicants who want to secure a place by covering the program fee themselves.",
+    "feeLabel": "Application fee",
+    "feeValue": "None",
+    "feeNote": "Program fee of USD 199 is payable only after an Offer of Admission",
+    "cta": "Apply for Self-Funded",
+    "included": [
+      "Accommodation",
+      "Three meals per day",
+      "Educational sessions and workshops",
+      "Camp materials and stationery",
+      "Organized social and cultural activities",
+      "Official UCraft merchandise",
+      "All other official Camp experiences included in the program"
+    ],
+    "excluded": ["Transportation to and from Bukhara"],
+    "formNote": "The shortest form: 12 questions, two essays of 150–250 words, and nine declarations.",
+    "caveat": "The Program Fee is USD 199, or its equivalent in Uzbek Soums at the applicable exchange rate. Shortlisted applicants are invited to an online or offline interview; final admission decisions are made after the interview process. The fee is due within the deadline communicated by the Organizer in order to confirm participation."
+  },
+  "chooser": {
+    "title": "Choose your application category",
+    "lead": "Three separate forms. Read what each one covers before you start — you cannot switch a submitted application to another category.",
+    "backHome": "Back to the camp page",
+    "timeEstimate": "About {minutes} minutes",
+    "questionsCount": "{count} questions",
+    "essaysCount": "{count} essays",
+    "switchNote": "Applying for a different category instead?"
+  },
+  "disclaimer": "Submitting an application does not guarantee an interview, admission, financial assistance, or participation in UCraft Bukhara Camp 2026."
+}

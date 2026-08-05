@@ -1,0 +1,107 @@
+{
+  "welcome": {
+    "heading": "Xush kelibsiz!",
+    "intro": "UCraft Bukhara Camp 2026 ga qiziqish bildirganingiz uchun rahmat.",
+    "introFully": "Ushbu ariza sizni yutuqlaringizdan tashqarida ham tanishimizga yordam berish uchun tuzilgan. Har bir savolga halol va o'ylab javob berishingizni so'raymiz. Bu yerda «mukammal javob» degani yo'q.",
+    "introPartially": "Qisman moliyalashtirilgan toifa moliyaviy yordamga muhtoj, ammo lagerda ishtirok etish bilan bog'liq ayrim xarajatlarga hissa qo'sha oladigan ariza beruvchilar uchun mo'ljallangan.",
+    "introSelf": "O'z hisobidan toifasi dastur to'lovini to'liq o'zi qoplab, lagerda ishtirok etishni istagan ariza beruvchilar uchun mo'ljallangan.",
+    "noGuarantee": "Ariza yuborilishi lager doirasida suhbat, qabul, moliyaviy yordam yoki ishtirokni kafolatlamaydi.",
+    "feeLabel": "Ariza yig'imi",
+    "languageLabel": "Ish tili",
+    "languageValue": "Ingliz tili (ingliz tilini bilish shart emas, ammo afzallik sifatida qaraladi, chunki lager asosan ingliz tilida o'tkaziladi.)",
+    "eligibilityLabel": "Talablar",
+    "eligibilityValue": "O'zbekistonda istiqomat qiluvchi 16–28 yoshdagi ariza beruvchilar.",
+    "timeEstimate": "To'ldirish taxminan {minutes} daqiqa oladi. Javoblaringiz yozayotganingiz sayin shu qurilmada saqlanadi.",
+    "start": "Arizani boshlash"
+  },
+  "nav": {
+    "step": "{total} bosqichdan {current}-si",
+    "next": "Davom etish",
+    "back": "Orqaga",
+    "submit": "Arizani yuborish",
+    "submitting": "Yuborilmoqda…",
+    "reviewTitle": "Javoblaringizni tekshiring",
+    "reviewLead": "Siz «yuborish» tugmasini bosmaguningizcha hech narsa jo'natilmaydi. Biror narsani o'zgartirish uchun tahrirlash havolalaridan foydalaning.",
+    "edit": "Tahrirlash",
+    "jumpToStep": "«{title}» bo'limiga o'tish",
+    "progressLabel": "Ariza to'ldirish jarayoni"
+  },
+  "steps": {
+    "about": "Siz haqingizda",
+    "english": "Ingliz tili",
+    "experiences": "Tajriba",
+    "essays": "Insholar",
+    "shortAnswers": "Qisqa javoblar",
+    "funding": "Moliyalashtirish",
+    "transport": "Transport",
+    "logistics": "Sog'liq va tashkiliy masalalar",
+    "media": "Media",
+    "declaration": "Bayonot",
+    "review": "Tekshirish va yuborish"
+  },
+  "field": {
+    "optional": "Ixtiyoriy",
+    "required": "Majburiy",
+    "selectPlaceholder": "Bittasini tanlang",
+    "phoneHelp": "Mamlakat kodi bilan yozing, masalan +998 90 123 45 67.",
+    "telegramHelp": "@foydalanuvchi nomingiz yoki t.me havolangiz — biz uni o'zimiz tartibga solamiz.",
+    "emailHelp": "Qabul bo'yicha qarorlarni shu manzilga yuboramiz, shuning uchun xatosiz yozilganini tekshiring.",
+    "dobHelp": "Kun / oy / yil.",
+    "ageAuto": "Tug'ilgan sanangiz asosida hisoblanadi.",
+    "examHelp": "Masalan: IELTS, TOEFL, Duolingo English Test, Cambridge English, SAT.",
+    "charactersLeft": "{count} ta belgi qoldi",
+    "noExplanation": "(Izoh talab qilinmaydi.)"
+  },
+  "counter": {
+    "words": "{count} ta so'z",
+    "range": "{min}–{max} so'z",
+    "max": "Ko'pi bilan {max} so'z",
+    "short": "{min} ga yetishga yana {needed} ta kerak",
+    "over": "chegaradan {over} ta ortiq",
+    "ok": "Chegara ichida",
+    "srStatus": "{count} ta so'z. Chegara {min} dan {max} gacha."
+  },
+  "errors": {
+    "required": "Bu maydon to'ldirilishi shart.",
+    "requiredChoice": "Iltimos, variantlardan birini tanlang.",
+    "requiredConsent": "Davom etish uchun buni tasdiqlashingiz kerak.",
+    "email": "Bu elektron pochta manziliga o'xshamaydi.",
+    "phone": "Mamlakat kodi bilan to'g'ri telefon raqamini kiriting.",
+    "telegram": "Telegram foydalanuvchi nomingizni kiriting, masalan @ucraftedu.",
+    "date": "To'g'ri sanani kiriting.",
+    "tooYoung": "Ariza beruvchilar kamida {min} yoshda bo'lishi kerak.",
+    "tooOld": "Ariza beruvchilar {max} yoshdan katta bo'lmasligi kerak.",
+    "wordsMin": "Bu javobda kamida {min} ta so'z bo'lishi kerak. Sizda {count} ta.",
+    "wordsMax": "Bu javob {max} ta so'zdan oshmasligi kerak. Sizda {count} ta.",
+    "charsMax": "Iltimos, {max} ta belgidan oshirmang. Sizda {count} ta.",
+    "signatureMismatch": "Bu I bo'limda yozgan to'liq ismingizga aynan mos kelishi kerak.",
+    "stepHasErrors": "Davom etishdan oldin {count} ta javobni to'g'rilang. | Davom etishdan oldin {count} ta javobni to'g'rilang.",
+    "summaryTitle": "To'g'rilash kerak bo'lgan joylar bor",
+    "goToField": "Ushbu savolga o'tish"
+  },
+  "draft": {
+    "title": "Saqlangan qoralama topildi",
+    "body": "Siz ushbu arizani shu qurilmada {when} boshlagan edingiz. To'xtagan joyingizdan davom ettirasizmi?",
+    "restore": "Javoblarimni tiklash",
+    "discard": "Yangidan boshlash",
+    "discardConfirm": "Bu shu qurilmadagi saqlangan qoralamani o'chiradi. Ishonchingiz komilmi?",
+    "savedJustNow": "Saqlandi",
+    "savedAgo": "{when} saqlandi",
+    "sharedDeviceNote": "Umumiy yoki maktab kompyuterida, imkoni bo'lsa, anketani bir o'tirishda yakunlab yuboring."
+  },
+  "submit": {
+    "errorTitle": "Arizangizni yubora olmadik",
+    "errorBody": "Hech narsa yo'qolmadi — barcha javoblar hamon shu sahifada. Qayta urinib ko'ring; agar xato takrorlansa, javoblaringizdan nusxa olib, Telegramda @ucraftedu ga yuboring.",
+    "retry": "Qayta urinish",
+    "copyAnswers": "Javoblarimdan nusxa olish",
+    "copiedAnswers": "Javoblar buferga nusxalandi",
+    "rateLimited": "So'nggi bir soat ichida ushbu ulanishdan juda ko'p ariza yuborildi. Biroz kutib qayta urinib ko'ring yoki @ucraftedu ga yozing.",
+    "validationFailed": "Yuborishdan oldin ba'zi javoblarni to'g'rilash kerak.",
+    "leaveWarning": "Saqlanmagan o'zgarishlaringiz bor. Sahifadan chiqasizmi?"
+  },
+  "categoryName": {
+    "fully": "To'liq moliyalashtirilgan",
+    "partially": "Qisman moliyalashtirilgan",
+    "self": "O'z hisobidan"
+  }
+}

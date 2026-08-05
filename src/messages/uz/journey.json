@@ -1,0 +1,52 @@
+{
+  "eyebrow": "Sizning yo'lingiz",
+  "title": "To'rt kun, tartib bilan",
+  "lead": "Har bir kunning o'z shakli bor. Mana, sizni nima kutmoqda.",
+  "dayLabel": "{n}-kun",
+  "days": [
+    {
+      "title": "Tanishuv va hamjamiyat",
+      "body": "UCraft yo'lingizni ilhomlantiruvchi yoshlar bilan tanishib, jonli hamjamiyatning bir qismiga aylanishdan boshlang.",
+      "items": [
+        "Tanishuv tadbirlari",
+        "Hamjamiyat qurish",
+        "Madaniy tajriba",
+        "Kechki ijtimoiy tadbirlar"
+      ],
+      "alt": "UCraft ishtirokchilari kechqurun Buxorodagi tomda, orqada shahar chiroqlari"
+    },
+    {
+      "title": "Akademik sessiyalar va plyaj kurorti",
+      "body": "Interaktiv akademik sessiyalar orqali liderlik ko'nikmalaringizni rivojlantiring va Tudako'l plyaj kurortida unutilmas kun o'tkazing.",
+      "items": [
+        "Akademik sessiyalar",
+        "Tudako'l plyaj kurortiga sayohat",
+        "Jamoaviy mashg'ulotlar",
+        "Ochiq havoda o'qish"
+      ],
+      "alt": "Tudako'l ustidagi quyosh botishi, suv fonida sapbord ustidagi siluet"
+    },
+    {
+      "title": "Amaldagi liderlik",
+      "body": "Amaliy ustaxonalar, hamkorlik va qiziqarli ijtimoiy tajribalar orqali liderlik ko'nikmalaringizni mustahkamlang.",
+      "items": [
+        "Liderlik ustaxonalari",
+        "Interaktiv mashg'ulotlar",
+        "Jamoaviy sinovlar",
+        "Ijtimoiy tadbirlar"
+      ],
+      "alt": "Kechki sessiya davomida qarsak chalayotgan ishtirokchilar qatori"
+    },
+    {
+      "title": "Bitiruv va xayrlashuv",
+      "body": "Yutuqlaringizni nishonlang, bosib o'tgan yo'lingizni sarhisob qiling va rasman UCraft bitiruvchilari hamjamiyatiga qo'shiling.",
+      "items": [
+        "Bitiruv marosimi",
+        "Yakunlash sertifikati",
+        "Sarhisob sessiyasi",
+        "Xayrlashuv bayrami"
+      ],
+      "alt": "Dastur yakunida sertifikatlarini ushlab turgan ishtirokchilar"
+    }
+  ]
+}
