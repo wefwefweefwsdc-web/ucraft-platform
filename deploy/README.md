@@ -32,24 +32,69 @@ be reached from outside — that is deliberate, and it is why the systemd unit s
 
 ---
 
-## 1. Point the domain at the VPS (do this first — DNS is slow)
+## 1. Take the domain back from Tilda (do this first — DNS is slow)
 
-In the ucraft.uz DNS panel, create two records:
+**Read this section before touching anything.** ucraft.uz is not currently
+pointed at Tilda by an A record you can simply edit — its *nameservers* are
+delegated to Tilda, which is a different and more complete handover:
+
+```
+$ nslookup -type=NS ucraft.uz 8.8.8.8
+ucraft.uz   nameserver = ns1.tildadns.com
+ucraft.uz   nameserver = ns2.tildadns.com
+
+$ curl -sI https://ucraft.uz/
+HTTP/2 402
+x-tilda-server: 30
+<title>402 Please renew your subscription.</title>
+```
+
+Two things follow from that.
+
+The domain is **ours** — it is registered in our own registrar account and paid
+through 22 January 2027. Tilda never owned it; a Tilda subscription was only ever
+hosting. Letting the subscription lapse does not put the domain at risk.
+
+But while the NS records point at `tildadns.com`, **Tilda answers every DNS query
+for this domain**, and the registrar's own DNS zone editor is bypassed entirely —
+any A record entered there is ignored. So the first move is not "edit the A
+record", it is "take the delegation back".
+
+Right now anyone who types ucraft.uz gets Tilda's *402 Please renew your
+subscription* page. Worth knowing if the domain is already on a poster.
+
+### What to do, in the registrar panel (not in Tilda)
+
+1. Find the **NS / nameservers / "DNS servers"** setting for ucraft.uz.
+2. Replace `ns1.tildadns.com` and `ns2.tildadns.com` with either the registrar's
+   own default nameservers, or your VPS provider's DNS (Hetzner, DigitalOcean and
+   Contabo all offer free DNS hosting — either is fine, just pick one and put the
+   records in the same place).
+3. **Then** create the two records, in whichever DNS is now authoritative:
 
 | Type | Name | Value | TTL |
 | --- | --- | --- | --- |
 | A | `@` | your VPS IP | 600 |
 | A | `www` | your VPS IP | 600 |
 
-Then leave it alone for 15–30 minutes. Check from your own machine:
+Nothing needs to be cancelled or unlinked on the Tilda side, and there is no
+release request to file — changing the delegation at the registrar is the whole
+operation.
+
+An NS change propagates more slowly than an A record: allow a few hours, and up
+to 24 before assuming something is wrong. Check from your own machine:
 
 ```
-nslookup ucraft.uz
+nslookup -type=NS ucraft.uz 8.8.8.8     # must no longer say tildadns.com
+nslookup ucraft.uz 8.8.8.8              # must answer with your VPS IP
 ```
 
-When that answers with your VPS IP, continue. **Do not run certbot in step 5
-before this resolves** — Let's Encrypt verifies by connecting to the domain, and
-a failed attempt counts against a rate limit of 5 per hour.
+Both have to be right before you continue — query `8.8.8.8` explicitly, because
+your own machine will happily serve you a cached answer from before the change.
+
+**Do not run certbot in step 5 until they are.** Let's Encrypt verifies by
+connecting to the domain; while it still resolves to Tilda it will connect to
+Tilda, fail, and each failure counts against a rate limit of 5 per hour.
 
 ---
 
