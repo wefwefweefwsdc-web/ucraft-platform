@@ -96,3 +96,30 @@ export function campDate(value: string | null): Date | null {
 
 export const hasDates = Boolean(camp.startDate && camp.endDate);
 export const hasDeadline = Boolean(camp.applicationDeadline);
+
+/**
+ * The deadline as a Date, resolved exactly once at module load.
+ *
+ * Use this in any component that renders repeatedly — never `campDate(...)`
+ * inline. `campDate` returns a *new* Date on every call, and React compares
+ * effect dependencies by identity: two Dates for the same instant are never
+ * `Object.is`-equal. A component that computes its target during render and
+ * lists it in a dependency array re-runs that effect on every render, and if the
+ * effect sets state, that is an infinite loop.
+ *
+ * It cost us a day. The countdown did exactly this, and while
+ * `applicationDeadline` was still null it was invisible — `campDate(null)`
+ * returns null, null is identity-stable, the effect ran once. Filling the
+ * deadline in turned a dormant bug into a render loop that pinned React at its
+ * 50-update ceiling. The visible symptom was not the countdown: it was that
+ * every button on the site stopped working, because React cannot commit a
+ * navigation transition while it is stuck re-rendering. No error reached the
+ * console in a production build.
+ *
+ * The deadline is a build-time constant, so one module-scope Date is all that
+ * can ever be needed.
+ */
+export const deadlineDate = campDate(camp.applicationDeadline);
+
+/** The same instant as a primitive — the safe thing to put in a dependency array. */
+export const deadlineMs = deadlineDate?.getTime() ?? null;

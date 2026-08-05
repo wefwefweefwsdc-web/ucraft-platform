@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
-import { camp, campDate } from '@/config/camp';
+import { camp, deadlineDate, deadlineMs } from '@/config/camp';
 import { ButtonLink } from '@/components/ui/Button';
 import { IkatDiamond } from '@/components/ui/Ikat';
 
 type Parts = { days: number; hours: number; minutes: number; seconds: number };
 
-function remaining(target: Date): Parts | null {
-  const ms = target.getTime() - Date.now();
+/** Takes the instant as a number, not a Date — see `deadlineMs` in config/camp. */
+function remaining(targetMs: number): Parts | null {
+  const ms = targetMs - Date.now();
   if (ms <= 0) return null;
   const s = Math.floor(ms / 1000);
   return {
@@ -32,21 +33,32 @@ export function Countdown() {
   const t = useTranslations('common.dates');
   const actions = useTranslations('common.actions');
   const format = useFormatter();
-  const target = campDate(camp.applicationDeadline);
+  const target = deadlineDate;
 
   const [parts, setParts] = useState<Parts | null>(null);
   const [ticking, setTicking] = useState(false);
 
+  // Empty dependency array, reading module constants. Both of those are load-
+  // bearing: the deadline is fixed at build time, so this effect must mount its
+  // interval exactly once. An earlier version computed the target Date during
+  // render and listed it here — a new object identity every render, so the
+  // effect tore down and re-ran on every render, set state, and looped until
+  // React threw "Maximum update depth exceeded". That left React unable to
+  // commit *any* navigation transition, so every link on the site went dead
+  // while this component sat there looking perfectly fine.
   useEffect(() => {
-    if (!target) return;
+    // Copied to a local so the null check narrows inside the closure — TypeScript
+    // will not carry a narrowing on an imported binding across a function boundary.
+    const ms = deadlineMs;
+    if (ms === null) return;
     const tick = () => {
-      setParts(remaining(target));
+      setParts(remaining(ms));
       setTicking(true);
     };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [target]);
+  }, []);
 
   if (!target) {
     return (

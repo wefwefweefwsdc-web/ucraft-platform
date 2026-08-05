@@ -16,6 +16,7 @@ import { normalizePhone, normalizeTelegram, namesMatch } from './normalize';
 import { saveLocaleHandoff, takeLocaleHandoff } from './draft';
 import { FORM_LIST } from '@/forms';
 import { youtubeEmbedUrl, youtubeGuides } from '@/config/paymentVideos';
+import { camp, campDate, deadlineDate, deadlineMs } from '@/config/camp';
 
 describe('application ids', () => {
   it('excludes the four ambiguous letters', () => {
@@ -335,5 +336,45 @@ describe('payment guides', () => {
     const url = youtubeEmbedUrl('jzgrNox5B-M');
     expect(url.startsWith('https://www.youtube-nocookie.com/embed/')).toBe(true);
     expect(url).toContain('autoplay=1');
+  });
+});
+
+describe('the application deadline', () => {
+  it('expires at 23:59 Asia/Tashkent on the configured day', () => {
+    expect(deadlineDate).toBeInstanceOf(Date);
+    // Asserted through a formatter rather than against a hard-coded UTC instant,
+    // so this still means something after the organiser moves the date.
+    const local = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tashkent',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(deadlineDate!);
+    expect(local).toBe(`${camp.applicationDeadline}, 23:59`);
+    expect(deadlineMs).toBe(deadlineDate!.getTime());
+  });
+
+  /**
+   * The regression guard for the bug that took every button on the site down.
+   *
+   * `campDate()` returns a new Date each call, so calling it during render and
+   * listing the result in a useEffect dependency array re-runs the effect every
+   * render. The effect set state, so it looped until React hit its 50-update
+   * ceiling — and a React stuck re-rendering cannot commit a route transition,
+   * which meant every link fetched its payload and then did nothing at all. In a
+   * production build, silently.
+   *
+   * This is a source assertion because no runtime test would catch it: the suite
+   * is node-environment with no renderer, and `react-hooks/exhaustive-deps`
+   * would have actively *demanded* the dependency that caused it. The rule
+   * checks that deps are complete, not that they are stable.
+   */
+  it('is never recomputed during a render in the countdown', () => {
+    const src = readFileSync('src/components/home/Countdown.tsx', 'utf8');
+    expect(src).not.toMatch(/campDate\s*\(/);
+    expect(src).toMatch(/deadlineMs/);
   });
 });

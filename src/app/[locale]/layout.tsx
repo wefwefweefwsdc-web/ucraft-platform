@@ -79,8 +79,16 @@ export default async function LocaleLayout({
   // dynamic and the whole site renders per-request.
   setRequestLocale(locale);
 
+  // data-scroll-behavior is what keeps Next disabling our smooth scrolling for
+  // the duration of a route change. Without it, clicking a link scrolls the new
+  // page to the top *animatedly* — you watch the destination slide past.
   return (
-    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={fontVariables}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>
           <a
