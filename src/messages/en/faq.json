@@ -1,11 +1,11 @@
 {
   "eyebrow": "Questions",
   "title": "The things people ask first",
-  "lead": "If your question is not here, message us on Telegram at @ucraftedu.",
+  "lead": "If your question is not here, message us on Telegram at @ucraft911.",
   "items": [
     {
       "q": "Who can apply?",
-      "a": "Anyone aged 16 to 28 who lives in Uzbekistan. You do not need to be a student, and you do not need previous leadership experience."
+      "a": "Anyone aged 15 to 25 who lives in Uzbekistan. You do not need to be a student, and you do not need previous leadership experience."
     },
     {
       "q": "Do I need to speak English?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "What if I lose my Application ID?",
-      "a": "Message @ucraftedu on Telegram with your full name and phone number and we will look it up. Your browser also keeps a copy on the device you applied from."
+      "a": "Message @ucraft911 on Telegram with your full name and phone number and we will look it up. Your browser also keeps a copy on the device you applied from."
     },
     {
       "q": "How long do I have to pay?",
@@ -55,6 +55,6 @@
   "stillStuck": {
     "title": "Still stuck?",
     "body": "The admissions team answers on Telegram, usually the same day.",
-    "cta": "Message @ucraftedu"
+    "cta": "Message @ucraft911"
   }
 }

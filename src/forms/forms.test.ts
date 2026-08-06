@@ -93,6 +93,28 @@ describe('form shape matches the source documents', () => {
     }
   });
 
+  // Asked for by the organising team on 6 August 2026: the Gender question is
+  // Female / Male only. A third option, "Prefer not to say", was never in the
+  // source .docx — the documents leave Gender as a blank line — and the team
+  // wanted it out of all three categories.
+  //
+  // Asserted per form rather than against the shared GENDER_OPTIONS array,
+  // because the point is what an applicant is offered. If one category ever
+  // stops sharing that array, this still catches it.
+  it('offers exactly Female and Male for gender, in all three categories', () => {
+    for (const spec of FORM_LIST) {
+      const gender = allFields(spec).find((f) => f.id === 'gender');
+      expect(gender, spec.slug).toBeDefined();
+      const options = gender && 'options' in gender ? gender.options : [];
+      expect(options.map((o) => o.en), spec.slug).toEqual(['Female', 'Male']);
+      for (const locale of ['en', 'uz', 'ru'] as const) {
+        expect(options.map((o) => o[locale]).join(' '), `${spec.slug}/${locale}`).not.toMatch(
+          /prefer|xohlamayman|Предпочитаю/i,
+        );
+      }
+    }
+  });
+
   it('field ids are unique within each form', () => {
     for (const spec of FORM_LIST) {
       const ids = allFields(spec).map((f) => f.id);

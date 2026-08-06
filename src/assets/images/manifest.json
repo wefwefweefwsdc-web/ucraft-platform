@@ -1,15 +1,15 @@
 [
   {
     "file": "hero.jpg",
-    "w": 2268,
-    "h": 1276,
-    "bytes": 251864
+    "w": 1280,
+    "h": 720,
+    "bytes": 111512
   },
   {
     "file": "og.jpg",
     "w": 1200,
-    "h": 630,
-    "bytes": 92701
+    "h": 628,
+    "bytes": 103942
   },
   {
     "file": "journey-day-1.jpg",

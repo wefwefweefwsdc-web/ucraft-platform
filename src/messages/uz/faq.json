@@ -1,11 +1,11 @@
 {
   "eyebrow": "Savollar",
   "title": "Ko'pchilik birinchi bo'lib so'raydigan savollar",
-  "lead": "Savolingiz bu yerda bo'lmasa, Telegramda @ucraftedu ga yozing.",
+  "lead": "Savolingiz bu yerda bo'lmasa, Telegramda @ucraft911 ga yozing.",
   "items": [
     {
       "q": "Kim ariza bera oladi?",
-      "a": "O'zbekistonda yashovchi 16 yoshdan 28 yoshgacha bo'lgan har bir kishi. Talaba bo'lish shart emas va oldindan liderlik tajribasiga ega bo'lish ham talab qilinmaydi."
+      "a": "O'zbekistonda yashovchi 15 yoshdan 25 yoshgacha bo'lgan har bir kishi. Talaba bo'lish shart emas va oldindan liderlik tajribasiga ega bo'lish ham talab qilinmaydi."
     },
     {
       "q": "Ingliz tilini bilishim shartmi?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Ariza ID raqamimni yo'qotib qo'ysam-chi?",
-      "a": "Telegramda @ucraftedu ga to'liq ismingiz va telefon raqamingizni yozing, biz uni topib beramiz. Bundan tashqari, brauzeringiz ariza bergan qurilmangizda nusxasini saqlab qo'yadi."
+      "a": "Telegramda @ucraft911 ga to'liq ismingiz va telefon raqamingizni yozing, biz uni topib beramiz. Bundan tashqari, brauzeringiz ariza bergan qurilmangizda nusxasini saqlab qo'yadi."
     },
     {
       "q": "To'lash uchun qancha vaqtim bor?",
@@ -55,6 +55,6 @@
   "stillStuck": {
     "title": "Javob topolmadingizmi?",
     "body": "Qabul jamoasi Telegramda, odatda o'sha kuniyoq javob beradi.",
-    "cta": "@ucraftedu ga yozish"
+    "cta": "@ucraft911 ga yozish"
   }
 }

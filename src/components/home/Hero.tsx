@@ -8,10 +8,17 @@ import { camp } from '@/config/camp';
 /**
  * Night register, full bleed.
  *
- * The source frame is 86.7% near-black already, so the scrim is doing less work
- * than it looks — it exists to hold the *bottom* third, where the city-lights
- * band sits directly under the lead paragraph. Nothing above the fold animates
- * in: the hero renders finished.
+ * The frame is a bonfire with the camp sitting around it — near-black except
+ * for the flame, which is the brightest thing on the page by a wide margin.
+ * That inverts what the scrim is for. The old rooftop photograph needed holding
+ * *down* across its whole width; this one needs holding down only under the
+ * text, and needs the flame left alone above it.
+ *
+ * Hence the top stop at .46 rather than .58 (the sky is already black; more
+ * scrim there just wastes the photograph) against an unchanged .93 at the
+ * bottom, where the lead paragraph and the eligibility strip sit.
+ *
+ * Nothing above the fold animates in: the hero renders finished.
  */
 export async function Hero() {
   const t = await getTranslations('home.hero');
@@ -28,17 +35,34 @@ export async function Hero() {
           quality={78}
           sizes="100vw"
           placeholder="blur"
-          className="h-full w-full object-cover object-[50%_38%]"
+          className="h-full w-full object-cover object-[50%_45%]"
         />
+        {/* Vertical: light at the top where there is only black roofline,
+            heavy at the bottom where the lead paragraph and the eligibility
+            strip sit. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,29,44,.58)_0%,rgba(14,29,44,.72)_46%,rgba(14,29,44,.93)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,29,44,.40)_0%,rgba(14,29,44,.62)_46%,rgba(14,29,44,.92)_100%)]"
         />
-        {/* A warm bloom from the lower left, so the scrim reads as lamplight
-            falling off rather than a flat grey wash over a photograph. */}
+        {/* Horizontal, and this is the one that makes the composition work.
+            The headline is left-aligned and the fire is dead centre in the
+            frame — 48% across, which no crop can move, because shifting it
+            right would mean cropping in from the left of an image that is
+            already only 1280px wide.
+
+            So instead of fighting that: darken the left half into a panel the
+            display type sits on, and let the right half keep the fire and the
+            ring of people at full strength. The script "Bukhara" lands just
+            where the glow starts, which is the one place on the page where
+            butter-200 type and a real flame are the same colour.
+
+            There is deliberately no warm bloom layer any more. The old one
+            invented a light source for a photograph that had none; this frame
+            has a real one, and laying gold haze over it flattened the fire
+            into fog — it stopped reading as fire at all. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(120%_80%_at_12%_92%,rgba(255,237,162,.16)_0%,transparent_58%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,29,44,.58)_0%,rgba(14,29,44,.34)_38%,transparent_72%)]"
         />
       </div>
 

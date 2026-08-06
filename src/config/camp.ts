@@ -26,17 +26,23 @@ export const camp = {
   durationDays: 4,
 
   /**
-   * From Article 4.1 of the Public Offer: "16 yoshdan 28 yoshgacha bo'lgan
-   * shaxslar ishtirok etishlari mumkin." The organiser's info sheet said 15–25;
-   * the Offer is the binding document and the Offer wins.
+   * 15–25, confirmed by the organising team on 6 August 2026 and matching the
+   * original info sheet.
    *
-   * Article 4.2 is separate and still applies: applicants under 18 need written
-   * consent from a parent or legal guardian, which is what the guardian block in
-   * the forms collects. Narrowing the range to 16 does not remove that — 16- and
-   * 17-year-olds are still minors.
+   * This does not match the Public Offer. Article 4.1 of the Offer says "16
+   * yoshdan 28 yoshgacha bo'lgan shaxslar ishtirok etishlari mumkin", and the
+   * Offer is the binding document — so /offer still renders 16–28 and the rest
+   * of the site says 15–25. That is a real contradiction and only the organiser
+   * can fix it, by reissuing the Offer with the corrected article. Flagged in
+   * the handover; do not silently edit the Offer text to paper over it.
+   *
+   * Article 4.2 is separate and now does more work than before: applicants under
+   * 18 need written consent from a parent or legal guardian. With the floor at
+   * 15, the guardian block in the forms is on the critical path for three whole
+   * year-groups rather than two.
    */
-  ageMin: 16,
-  ageMax: 28,
+  ageMin: 15,
+  ageMax: 25,
 
   /** Non-refundable application fee for Fully & Partially Funded. */
   applicationFeeUzs: 70_000,
@@ -48,17 +54,23 @@ export const camp = {
   paymentWindowHours: 24,
 
   /**
-   * The Official Communication Channels, named in the Public Offer's preamble
-   * and defined in Chapter II. Article 3.7 binds the organiser to publish all
-   * official programme information through these and only these — so an
-   * applicant must never be sent anywhere the Offer does not name.
+   * The support channel every applicant is sent to — for receipts, for the
+   * "I lost my Application ID" path, and for questions.
    *
-   * @ucraft911 used to be here. It appears nowhere in the Offer, which meant the
-   * one channel every applicant was told to use for receipts and questions was
-   * not a channel the binding document recognised.
+   * @ucraft911 is the handle from the organiser's own info sheet, and the team
+   * confirmed it on 6 August 2026. It was briefly @ucraftedu, because that is
+   * the handle the Public Offer names in its preamble and Chapter II, and
+   * Article 3.7 binds the organiser to publish official information only
+   * through the channels the Offer lists.
+   *
+   * So the same caveat as the age range applies: /offer renders @ucraftedu
+   * because that is what the binding text says, and everywhere else says
+   * @ucraft911 because that is the desk someone is actually sitting at. The
+   * organiser needs to reissue the Offer. Until they do, @ucraftedu must keep
+   * working — do not let it be deleted.
    */
-  telegram: 'ucraftedu',
-  telegramUrl: 'https://t.me/ucraftedu',
+  telegram: 'ucraft911',
+  telegramUrl: 'https://t.me/ucraft911',
   email: 'ucraftuz@gmail.com',
   website: 'ucraft.uz',
 } as const;

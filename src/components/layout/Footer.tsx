@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { IkatBand, IkatDiamond } from '@/components/ui/Ikat';
+import { IkatBand } from '@/components/ui/Ikat';
+import { Logo } from '@/components/ui/Logo';
 import { camp } from '@/config/camp';
 
 /**
@@ -25,7 +26,7 @@ export async function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <IkatDiamond size={20} className="text-butter-300" />
+              <Logo size={38} />
               <span className="font-display text-lg leading-none font-bold text-ink-50">
                 UCraft
                 <span className="ms-1.5 font-sans text-[0.6875rem] font-semibold tracking-[0.18em] text-butter-200/80 uppercase">

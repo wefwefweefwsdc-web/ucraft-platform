@@ -10,7 +10,7 @@
     "languageLabel": "Working Language",
     "languageValue": "English (English proficiency is not required but is considered an advantage, as the Camp will primarily be conducted in English.)",
     "eligibilityLabel": "Eligibility",
-    "eligibilityValue": "Applicants aged 16–28 residing in Uzbekistan.",
+    "eligibilityValue": "Applicants aged 15–25 residing in Uzbekistan.",
     "timeEstimate": "About {minutes} minutes to complete. Your answers are saved on this device as you type.",
     "start": "Start the application"
   },
@@ -67,7 +67,7 @@
     "requiredConsent": "You need to confirm this to continue.",
     "email": "That does not look like an email address.",
     "phone": "Enter a valid phone number, including the country code.",
-    "telegram": "Enter your Telegram username, for example @ucraftedu.",
+    "telegram": "Enter your Telegram username, for example @ucraft911.",
     "date": "Enter a valid date.",
     "tooYoung": "Applicants must be at least {min} years old.",
     "tooOld": "Applicants must be {max} or under.",
@@ -91,11 +91,11 @@
   },
   "submit": {
     "errorTitle": "We could not send your application",
-    "errorBody": "Nothing has been lost — every answer is still on this page. Try again, and if it keeps failing, copy your answers and send them to @ucraftedu on Telegram.",
+    "errorBody": "Nothing has been lost — every answer is still on this page. Try again, and if it keeps failing, copy your answers and send them to @ucraft911 on Telegram.",
     "retry": "Try again",
     "copyAnswers": "Copy my answers",
     "copiedAnswers": "Answers copied to your clipboard",
-    "rateLimited": "Too many applications have been sent from this connection in the last hour. Wait a little and try again, or message @ucraftedu.",
+    "rateLimited": "Too many applications have been sent from this connection in the last hour. Wait a little and try again, or message @ucraft911.",
     "validationFailed": "Some answers need fixing before we can send this.",
     "leaveWarning": "You have unsaved changes. Leave this page?"
   },

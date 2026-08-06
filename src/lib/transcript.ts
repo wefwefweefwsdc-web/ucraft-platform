@@ -6,8 +6,8 @@ import { text } from '@/forms/types';
  *
  * This is the parachute. If both the sheet and the Telegram sink are down, the
  * form stays on screen and "Copy my answers" puts three essays on the clipboard
- * so they can be pasted to @ucraftedu by hand. Forty-five minutes of work must
- * never depend on our uptime.
+ * so they can be pasted to the support channel by hand. Forty-five minutes of
+ * work must never depend on our uptime.
  */
 export function buildTranscript(
   spec: FormSpec,

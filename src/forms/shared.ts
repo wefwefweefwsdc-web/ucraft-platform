@@ -11,10 +11,18 @@ import { camp } from '@/config/camp';
  * spellings across three alphabets.
  */
 
+/**
+ * Two options, on the organising team's instruction (6 August 2026).
+ *
+ * There was a third, "Prefer not to say" — my addition, not the organiser's,
+ * since the .docx leaves Gender as a blank line. The team asked for it out of
+ * all three category forms. Gender stays required, so removing the opt-out
+ * means every applicant now has to pick one; that is the team's call to make
+ * about their own admissions process.
+ */
 export const GENDER_OPTIONS: L[] = [
   { en: 'Female', uz: 'Ayol', ru: 'Женский' },
   { en: 'Male', uz: 'Erkak', ru: 'Мужской' },
-  { en: 'Prefer not to say', uz: "Aytishni xohlamayman", ru: 'Предпочитаю не указывать' },
 ];
 
 /** The twelve regions, Karakalpakstan, and Tashkent city. */

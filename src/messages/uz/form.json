@@ -10,7 +10,7 @@
     "languageLabel": "Ish tili",
     "languageValue": "Ingliz tili (ingliz tilini bilish shart emas, ammo afzallik sifatida qaraladi, chunki lager asosan ingliz tilida o'tkaziladi.)",
     "eligibilityLabel": "Talablar",
-    "eligibilityValue": "O'zbekistonda istiqomat qiluvchi 16–28 yoshdagi ariza beruvchilar.",
+    "eligibilityValue": "O'zbekistonda istiqomat qiluvchi 15–25 yoshdagi ariza beruvchilar.",
     "timeEstimate": "To'ldirish taxminan {minutes} daqiqa oladi. Javoblaringiz yozayotganingiz sayin shu qurilmada saqlanadi.",
     "start": "Arizani boshlash"
   },
@@ -67,7 +67,7 @@
     "requiredConsent": "Davom etish uchun buni tasdiqlashingiz kerak.",
     "email": "Bu elektron pochta manziliga o'xshamaydi.",
     "phone": "Mamlakat kodi bilan to'g'ri telefon raqamini kiriting.",
-    "telegram": "Telegram foydalanuvchi nomingizni kiriting, masalan @ucraftedu.",
+    "telegram": "Telegram foydalanuvchi nomingizni kiriting, masalan @ucraft911.",
     "date": "To'g'ri sanani kiriting.",
     "tooYoung": "Ariza beruvchilar kamida {min} yoshda bo'lishi kerak.",
     "tooOld": "Ariza beruvchilar {max} yoshdan katta bo'lmasligi kerak.",
@@ -91,11 +91,11 @@
   },
   "submit": {
     "errorTitle": "Arizangizni yubora olmadik",
-    "errorBody": "Hech narsa yo'qolmadi — barcha javoblar hamon shu sahifada. Qayta urinib ko'ring; agar xato takrorlansa, javoblaringizdan nusxa olib, Telegramda @ucraftedu ga yuboring.",
+    "errorBody": "Hech narsa yo'qolmadi — barcha javoblar hamon shu sahifada. Qayta urinib ko'ring; agar xato takrorlansa, javoblaringizdan nusxa olib, Telegramda @ucraft911 ga yuboring.",
     "retry": "Qayta urinish",
     "copyAnswers": "Javoblarimdan nusxa olish",
     "copiedAnswers": "Javoblar buferga nusxalandi",
-    "rateLimited": "So'nggi bir soat ichida ushbu ulanishdan juda ko'p ariza yuborildi. Biroz kutib qayta urinib ko'ring yoki @ucraftedu ga yozing.",
+    "rateLimited": "So'nggi bir soat ichida ushbu ulanishdan juda ko'p ariza yuborildi. Biroz kutib qayta urinib ko'ring yoki @ucraft911 ga yozing.",
     "validationFailed": "Yuborishdan oldin ba'zi javoblarni to'g'rilash kerak.",
     "leaveWarning": "Saqlanmagan o'zgarishlaringiz bor. Sahifadan chiqasizmi?"
   },

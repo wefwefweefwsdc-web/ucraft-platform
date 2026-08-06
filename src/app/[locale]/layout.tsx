@@ -30,14 +30,18 @@ export async function generateMetadata({
       template: `%s · ${t('meta.siteName')}`,
     },
     description: t('meta.description'),
-    // Declared here rather than via an app/icon.svg file convention. This app
-    // has no root layout — only [locale] — so Next routes a root-level icon file
-    // as a page and answers it with a 404 that happens to contain the SVG. A
+    // Declared here rather than via an app/icon.* file convention. This app has
+    // no root layout — only [locale] — so Next routes a root-level icon file as
+    // a page and answers it with a 404 that happens to contain the icon. A
     // public/ asset plus an explicit link is the version that actually resolves,
     // and without a resolving link the browser falls back to requesting
     // /favicon.ico and logs a 404 on every single page load.
+    //
+    // PNG rather than the SVG that used to be here: the icon is now the
+    // organiser's own logo, which is a raster gradient and cannot be traced to
+    // vector honestly. Both sizes are generated from it by `npm run images`.
     icons: {
-      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      icon: [{ url: '/icon.png', type: 'image/png', sizes: '96x96' }],
       apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
     },
     alternates: {

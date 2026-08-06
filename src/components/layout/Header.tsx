@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { IkatDiamond } from '@/components/ui/Ikat';
+import { Logo } from '@/components/ui/Logo';
+import { camp } from '@/config/camp';
 import { cn } from '@/lib/cn';
 
 /**
@@ -52,9 +53,9 @@ export function Header() {
           className="group flex items-center gap-2.5 text-ink-50"
           aria-label={t('home')}
         >
-          <IkatDiamond
-            size={20}
-            className="text-butter-300 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45"
+          <Logo
+            size={38}
+            className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-3"
           />
           <span className="font-display text-[1.0625rem] leading-none font-bold tracking-tight">
             {/* A real space, not just the margin. Without it the accessible name
@@ -128,14 +129,17 @@ export function Header() {
           >
             {t('apply')}
           </Link>
+          {/* From config, not hard-coded. This was the one place on the site
+              still holding a literal handle, so it kept the old one when the
+              team changed channels and quietly pointed the mobile menu — the
+              only support link most applicants ever see — at a dead account. */}
           <a
-            href="https://t.me/ucraftedu"
+            href={camp.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-butter-200/35 px-6 py-4 text-base font-semibold text-butter-100"
           >
-            <TelegramIcon />
-            @ucraftedu
+            <TelegramIcon />@{camp.telegram}
           </a>
         </nav>
       </div>

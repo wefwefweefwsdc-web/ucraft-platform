@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Turns the four originals in assets/source/ into the exact crops the site uses.
+ * Turns the originals in assets/source/ into the exact crops the site uses.
  *
  * Run: npm run images
  *
- * Two things about the source material drive every decision here:
+ * Three things about the source material drive every decision here:
  *
  * 1. `day-1.jpg` is not what its original extension claimed. The organiser sent
  *    it as `.DNG`, but the first three bytes are FF D8 FF and sharp reports
@@ -16,6 +16,15 @@
  *    magnitude, so it is passed through at native size and never resized up.
  *    Its 3:2 shape is why the Journey section carries a per-day aspect ratio
  *    instead of forcing all four photos into one crop.
+ *
+ * 3. `fire.jpg` — the hero as of 6 August 2026, at the team's request — is also
+ *    1280 wide, and the same no-upscaling rule applies. The previous hero was a
+ *    2268px crop of day-1, so the hero is now served at roughly half the pixel
+ *    width it used to be. That is the right trade: on a 1440px desktop the
+ *    browser scales 1280 up by 12.5%, under a scrim, which nobody will see —
+ *    whereas resampling 1280 up to 2268 in the build would ship a file twice
+ *    the weight that is genuinely softer. If a larger original ever arrives,
+ *    raise `width` here and nothing else needs to change.
  */
 import sharp from 'sharp';
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
@@ -40,16 +49,22 @@ const read = (name) => sharp(path.join(SRC, name), { failOn: 'none' }).rotate();
 const JOBS = [
   {
     out: 'hero.jpg',
-    src: 'day-1.jpg',
-    // 16:9. Starts just above the heads so the city-light band forms the
-    // horizon. Sits under a heavy night scrim, so it reads as atmosphere.
-    crop: { left: 0, top: 1700, width: 2268, height: 1276 },
-    width: 2268,
+    src: 'fire.jpg',
+    // 16:9 from a 1280x853 frame — 1280x720, so 133 rows have to go.
+    //
+    // Nearly all of them come off the bottom, where the last ~90 rows are the
+    // backs of empty plastic chairs: foreground clutter with no subject in it.
+    // The remaining 40 come off the top, which is black roofline. That puts the
+    // flame (y 270-455 in the source) at 32-58% of the crop and the ring of
+    // people at 36-75% — the whole subject sits above the text block, which is
+    // bottom-aligned.
+    crop: { left: 0, top: 40, width: 1280, height: 720 },
+    width: 1280,
   },
   {
     out: 'og.jpg',
-    src: 'day-1.jpg',
-    crop: { left: 0, top: 1700, width: 2268, height: 1191 }, // 1.91:1
+    src: 'fire.jpg',
+    crop: { left: 0, top: 60, width: 1280, height: 670 }, // 1.91:1
     width: 1200,
     // The only job that also lands in public/. Every other image is consumed by
     // a static import, but the Open Graph card is referenced by absolute URL in
@@ -112,15 +127,77 @@ async function buildGrain() {
   console.log('  grain.png            128x128');
 }
 
-async function buildAppIcon() {
-  // iOS home-screen bookmarks cannot use the SVG, and a saved-to-home-screen
-  // link is a realistic way an applicant returns to a form. Rasterised from
-  // public/icon.svg — hand-authored there — so the two can never drift.
-  const info = await sharp(path.join(PUBLIC, 'icon.svg'), { density: 384 })
-    .resize(180, 180)
+/** Butter-200 — the brand ground the mark is shown on everywhere. */
+const BUTTER_200 = { r: 255, g: 237, b: 162, alpha: 1 };
+
+/**
+ * The supplied logo, cleaned up, plus the two app icons cut from it.
+ *
+ * The original is a 511x488 PNG with two defects that both had to be handled
+ * before it could be used:
+ *
+ * 1. **A soft white halo.** 27,000 pixels carry alpha between 1 and 23 and are
+ *    near-white — the residue of a cut-out from a white background. Invisible
+ *    on white, but on the night header it renders as a grey smudge around the
+ *    mark. Everything under alpha 28 is zeroed. That is below the threshold
+ *    where real edge anti-aliasing lives, so the outline stays smooth.
+ *
+ * 2. **Dead margin.** The mark occupies 437x370 of the 511x488 canvas, off
+ *    centre. Trimming to the alpha bounding box means a CSS size of 28px is
+ *    28px of actual logo, and the header logo optically matches the wordmark
+ *    beside it instead of floating in its own padding.
+ *
+ * The mark itself is left exactly as drawn — no recolour. Its purple (#601B60)
+ * is 1.55:1 on the ink-950 header, which is why the header and footer set it on
+ * a light chip rather than dropping it straight onto the night ground; on white
+ * the same mark is 11.6:1.
+ */
+async function buildLogo() {
+  const src = sharp(path.join(SRC, 'logo.png')).ensureAlpha();
+  const { data, info } = await src.clone().raw().toBuffer({ resolveWithObject: true });
+
+  let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
+  for (let i = 0; i < info.width * info.height; i++) {
+    if (data[i * 4 + 3] < 28) {
+      data[i * 4 + 3] = 0;
+      continue;
+    }
+    const x = i % info.width;
+    const y = (i / info.width) | 0;
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+  }
+
+  const trimmed = () =>
+    sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
+      .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 });
+
+  // 256px wide covers a 32px header mark at 3x on the densest phone screen.
+  const logo = await trimmed()
+    .resize({ width: 256, fit: 'inside' })
     .png({ compressionLevel: 9 })
-    .toFile(path.join(PUBLIC, 'apple-icon.png'));
-  console.log(`  apple-icon.png       ${info.width}x${info.height}`.padEnd(46) + `${(info.size / 1024).toFixed(0)} KB`);
+    .toFile(path.join(OUT, 'logo.png'));
+  console.log(`  logo.png             ${logo.width}x${logo.height}`.padEnd(46) + `${(logo.size / 1024).toFixed(0)} KB`);
+
+  // The app icons. Butter ground rather than transparent: a transparent icon
+  // inherits whatever the browser tab or the iOS home screen is using behind
+  // it, and this mark is unreadable on a dark one. 78% inset keeps the glyph
+  // clear of the corner rounding iOS applies without asking.
+  for (const [file, size] of [['icon.png', 96], ['apple-icon.png', 180]]) {
+    const glyph = await trimmed()
+      .resize({ width: Math.round(size * 0.78), height: Math.round(size * 0.78), fit: 'inside' })
+      .png()
+      .toBuffer();
+    const icon = await sharp({
+      create: { width: size, height: size, channels: 4, background: BUTTER_200 },
+    })
+      .composite([{ input: glyph, gravity: 'centre' }])
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(PUBLIC, file));
+    console.log(`  ${file.padEnd(21)}${icon.width}x${icon.height}`.padEnd(46) + `${(icon.size / 1024).toFixed(0)} KB`);
+  }
 }
 
 async function main() {
@@ -157,7 +234,7 @@ async function main() {
   }
 
   await buildGrain();
-  await buildAppIcon();
+  await buildLogo();
 
   await writeFile(
     path.join(OUT, 'manifest.json'),
