@@ -5,7 +5,9 @@
 #   sudo systemctl status ucraft
 #   sudo journalctl -u ucraft -f        # live logs
 #
-# Assumes the checkout lives at /srv/ucraft and runs as the `ucraft` user.
+# /srv/ucraft is NOT a checkout — it is the standalone bundle produced by
+# `next build` on a workstation and copied across (see deploy/README.md). There
+# is no source, no npm, no build step on the server.
 
 [Unit]
 Description=UCraft Bukhara Camp 2026 website
@@ -29,16 +31,47 @@ Environment=PORT=3000
 # and bypasses TLS entirely.
 Environment=HOSTNAME=127.0.0.1
 
-ExecStart=/usr/bin/npm run start
+# `output: 'standalone'` emits its own server.js — a plain Node entrypoint that
+# reads PORT and HOSTNAME from the environment. Not `npm run start`: npm is not
+# installed for the `ucraft` user's benefit, `next start` refuses to run against
+# a standalone build, and an npm wrapper process would swallow the exit code
+# systemd needs to decide whether to restart.
+ExecStart=/usr/bin/node /srv/ucraft/server.js
 Restart=always
 RestartSec=5
 
-# The process needs to read the checkout and write nothing outside it.
+# The process reads the bundle and writes nothing outside it. The one directory
+# it does write is .next/cache — next/image optimises on first request and
+# caches the AVIF/WebP result there. Without this the site still works, but
+# every image is re-encoded on every request, on one core.
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=/srv/ucraft/.next
+
+# One core and 957 MB, shared with the 1600.uz stack. Everything below exists to
+# stop this app from becoming that stack's problem.
+#
+# MemoryHigh is the one doing the real work: it throttles and reclaims *before*
+# the hard ceiling, so pressure shows up as a slow request instead of a kill.
+# MemoryMax is the backstop. With only MemoryMax set, the cgroup hit the hard
+# limit 171 times during a batch of image encodes and pushed 67 MB into swap —
+# on a box where swap is shared with everything else, that is felt elsewhere.
+MemoryHigh=280M
+MemoryMax=400M
+
+# libvips allocates large short-lived buffers, and glibc answers that by opening
+# an arena per thread and never handing the memory back — RSS after a burst of
+# AVIF encodes stayed near 400 MB with a 6 MB working set. Capping the arenas is
+# the standard fix and costs nothing here, where concurrency is 1 anyway.
+Environment=MALLOC_ARENA_MAX=2
+Environment=UV_THREADPOOL_SIZE=2
+
+# V8 sizes its heap from total system memory, so on this box it would happily
+# grow past the cgroup limit and get the process killed rather than collect.
+# Telling it the real budget makes it collect instead.
+Environment=NODE_OPTIONS=--max-old-space-size=256
 
 [Install]
 WantedBy=multi-user.target
