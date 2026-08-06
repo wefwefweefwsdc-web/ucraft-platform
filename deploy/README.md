@@ -154,9 +154,42 @@ record to change:
 That is the only edit. `www`, `mail` and `ftp` are all `CNAME`s pointing at
 `ucraft.uz`, so they follow the apex automatically — do not touch them.
 
-The nameservers are already off Tilda and on `rdns1/2/3.ahost.uz`, so this panel
-is genuinely authoritative and the change will take effect. (Public resolvers may
-still show the Tilda address for a while; that is stale cache, not a live record.)
+### And remove Tilda from the delegation — this is the part that bites
+
+Editing the A record above is necessary but **not sufficient**. The `.uz`
+registry has ucraft.uz delegated to *four* nameservers, two of which are still
+Tilda's:
+
+```
+$ nslookup -type=NS ucraft.uz ns.uz
+ucraft.uz   nameserver = rdns1.ahost.uz      -> 138.249.7.100   ours
+ucraft.uz   nameserver = rdns2.ahost.uz      -> 138.249.7.100   ours
+ucraft.uz   nameserver = ns1.tildadns.com    -> 176.57.66.206   Tilda
+ucraft.uz   nameserver = ns2.tildadns.com    -> 176.57.66.206   Tilda
+```
+
+A resolver picks one of the four essentially at random, so **half of all
+visitors get Tilda's "Domain has been assigned" page and half get the site.**
+It does not look like a DNS problem from a browser — it looks intermittent, and
+it looks like caching. It is not. Two public resolvers disagreeing (Google
+answering `176.57.66.206` while Cloudflare answers `138.249.7.100`) is the
+giveaway: cache staleness expires, a split delegation does not.
+
+In the ahost client area, on the domain page, the **`Серверы имён`** tab — not
+the zone editor — set the nameservers to exactly:
+
+```
+rdns1.ahost.uz
+rdns2.ahost.uz
+```
+
+and delete the two `tildadns.com` entries.
+
+Verify with `nslookup -type=NS ucraft.uz ns.uz`, which asks the registry rather
+than a cache. Nothing else is right until that returns two names.
+
+An NS change propagates more slowly than an A record — allow a few hours, up to
+24 before assuming something is wrong.
 
 ### ⚠ One thing to decide before you change it
 
