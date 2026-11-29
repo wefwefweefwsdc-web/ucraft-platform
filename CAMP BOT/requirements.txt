@@ -1,0 +1,8 @@
+aiogram==3.7.0
+# aiogram bilan birga o'rnatiladi, lekin push.py uni to'g'ridan-to'g'ri
+# import qiladi. Bevosita ishlatilayotgan paket ro'yxatda ko'rinib
+# turishi kerak — aks holda aiogram ertaga boshqa kutubxonaga o'tsa,
+# reyting saytga yuborilmay qolgani faqat ishga tushirganda bilinardi.
+aiohttp==3.9.5
+aiosqlite==0.20.0
+python-dotenv==1.0.1
