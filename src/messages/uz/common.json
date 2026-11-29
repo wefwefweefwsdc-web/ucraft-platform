@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "UCraft Bukhara Camp 2026",
     "title": "UCraft Bukhara Camp 2026 — Buxorodagi to'rt kunlik liderlik lageri",
-    "description": "O'zbekistonda yashovchi 15–25 yoshdagi yoshlar uchun Buxoroda to'rt kun. Liderlik sessiyalari, ustaxonalar, Tudako'l va lagerdan keyin ham davom etadigan hamjamiyat. To'liq moliyalashtirilgan, qisman moliyalashtirilgan va o'z hisobidan ishtirok etish o'rinlari.",
+    "description": "2026-yil 28–31-avgust, Buxoro — O'zbekistonda yashovchi 15–25 yoshdagi yoshlar uchun. Liderlik sessiyalari, ustaxonalar, Tudako'l va lagerdan keyin ham davom etadigan hamjamiyat. To'liq moliyalashtirilgan, qisman moliyalashtirilgan va o'z hisobidan ishtirok etish o'rinlari.",
     "ogAlt": "UCraft Bukhara Camp ishtirokchilari kechqurun shahar chiroqlari fonida tomda"
   },
   "footer": {
@@ -15,6 +15,7 @@
     "languagePrevails": "Ushbu veb-sayt ingliz, o'zbek va rus tillarida nashr etilgan. Ommaviy oferta majburiy hujjat hisoblanadi va uning 23.7-bandiga muvofiq, til versiyalari o'rtasida nomuvofiqlik yuzaga kelsa, o'zbek tilidagi matn ustuvor hisoblanadi."
   },
   "actions": {
+    "closed": "Qabul yakunlandi",
     "apply": "Ariza berish",
     "applyFor": "{category} uchun ariza berish",
     "back": "Orqaga",
@@ -51,11 +52,30 @@
     "duration": "{days} kun",
     "language": "Ish tili: ingliz tili"
   },
+  "closed": {
+    "eyebrow": "Qabul yakunlandi",
+    "title": "UCraft Buxoro Camp 2026 uchun arizalar qabuli yakunlandi",
+    "lead": "Endi hech qaysi toifa bo‘yicha — to‘liq moliyalashtiriladigan, qisman moliyalashtiriladigan yoki o‘z hisobidan — ariza qabul qilinmaydi. Ariza bergan har bir kishiga rahmat.",
+    "appliedTitle": "Agar siz allaqachon ariza bergan bo‘lsangiz",
+    "appliedBody": "Arizangiz qabul qilindi. Ariza raqamingizni (Application ID) yo‘qotmang — komissiya sizni aynan shu raqam orqali topadi. Har bir ariza o‘qib chiqilmoqda va biz siz ko‘rsatgan telefon raqami hamda Telegram username orqali bog‘lanamiz.",
+    "payTitle": "O‘z hisobidan toifasi bo‘yicha hali to‘lamaganlar uchun",
+    "payBody": "Qabulning yakunlanishi arizangizni bekor qilmaydi. To‘lov hali ham amal qiladi va o‘tkazma izohiga o‘sha Ariza raqamingiz yoziladi.",
+    "resultsTitle": "Natijalar qayerda e’lon qilinadi",
+    "resultsBody": "Suhbatga taklif va yakuniy natijalar Telegramda, @{telegram} orqali e’lon qilinadi. Biz ularni faqat shu kanalda e’lon qilamiz — u yerda xabar qabul qila olishingizga ishonch hosil qiling.",
+    "lostId": "Ariza raqamingizni yo‘qotdingizmi? @{telegram} ga to‘liq ismingiz va telefon raqamingizni yozing.",
+    "backHome": "Lager sahifasiga qaytish",
+    "askUs": "Telegramda so‘rash"
+  },
   "dates": {
+    "closedBody": "Uchala toifa bo‘yicha ham arizalar qabuli yakunlandi. Natijalar Telegramda, @{telegram} orqali e’lon qilinadi.",
     "tbaShort": "Sanalar tez orada e'lon qilinadi",
     "tbaLong": "Lager sanalari hozircha tasdiqlanmoqda. Telegramda @{telegram} kanaliga obuna bo'ling — biz ularni birinchi bo'lib o'sha yerda e'lon qilamiz.",
     "deadlineLabel": "Arizalar qabuli tugashiga",
-    "deadlineOn": "Muddat: {date}, 23:59 (GMT+5)",
+    "deadlineLabelSelf": "O'z hisobidan arizalar qabuli tugashiga",
+    "deadlineOn": "Muddat: {date} (GMT+5)",
+    "deadlineSelfOn": "O'z hisobidan: {date} (GMT+5)",
+    "fundedClosed": "To'liq va qisman moliyalashtiriladigan toifalarga arizalar qabuli yakunlandi. O'z hisobidan toifasi hali ochiq.",
+    "campOn": "Lager Buxoroda bo'lib o'tadi: {date}",
     "days": "Kun",
     "hours": "Soat",
     "minutes": "Daqiqa",

@@ -20,17 +20,39 @@
 export type MethodKey = 'uzum' | 'payme' | 'paynet' | 'ipak';
 
 /**
- * Supplied by the organiser on 6 August 2026.
+ * Supplied by the organiser on 6 August 2026, Payme re-supplied the same day.
  *
- * ⚠️ `uzum` is assigned by elimination. Three of the four links arrived labelled
- * (Paynet, Ipak Yo'li, Payme) and the fourth arrived bare, with Uzum Bank the
- * only method left unaccounted for. It is almost certainly right and it is still
- * a guess — an applicant following Uzum steps inside the Payme app loses money,
- * so this wants thirty seconds of confirmation before launch.
+ * `uzum` was assigned by elimination — three links arrived labelled and the
+ * fourth arrived bare — and that guess is now confirmed rather than inferred:
+ * every id here was checked against YouTube's own metadata, and each resolves to
+ * a video on the organiser's channel whose title names the matching method
+ * ("Uzum Bank orqali UCraft Camp ga to'lov", and so on).
+ *
+ * Payme's original id was deleted from YouTube after it was supplied, and
+ * nothing on the site gave that away. VideoSlot renders a facade — our own
+ * artwork over a play button, no iframe until a click — so a dead guide looks
+ * exactly like a live one until an applicant presses play, on the page whose
+ * entire job is helping them move money. `npm run check:videos` is what notices
+ * now; run it before a deploy.
  */
 export const youtubeGuides: Partial<Record<MethodKey, string>> = {
   uzum: 'jzgrNox5B-M',
-  payme: 'Z4KxyeYgUgU',
+  // payme: 'wzAJDjgUHV4',
+  //
+  // Withdrawn on 7 August 2026. This is the *replacement* Payme link, supplied
+  // after the first one was deleted, and YouTube now answers 404 for it too.
+  // Left commented rather than removed so restoring it is one line when the
+  // organiser sends a working link — and so the next person reads why.
+  //
+  // The Payme method card still renders, with its "guide coming soon"
+  // placeholder occupying the identical box so nothing reflows. That is the
+  // honest state: an applicant who presses play on a deleted video learns
+  // nothing except that we did not check, and they are on the page where they
+  // are trying to pay us.
+  //
+  // Note for whoever restores this: the guides all demonstrate the *account*
+  // transfer, which is why camp.ts keeps the account even though the card is
+  // easier. There are three of them, not four.
   paynet: 'hxOefKvL17k',
   ipak: '030X2-W_HF8',
 };

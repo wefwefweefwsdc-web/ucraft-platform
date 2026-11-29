@@ -14,6 +14,9 @@ const NAMESPACES = [
   'consents',
   'payment',
   'legal',
+  'leaderboard',
+  'grantfest',
+  'grantfestFlow',
 ] as const;
 
 async function loadMessages(locale: Locale) {

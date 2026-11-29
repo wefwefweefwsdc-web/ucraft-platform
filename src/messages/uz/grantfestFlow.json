@@ -1,0 +1,153 @@
+{
+  "lessonDates": "Dars sanalari ro‘yxatdan o‘tgan ishtirokchilarga e’lon qilinadi.",
+  "opensNewTab": "(yangi oynada ochiladi)",
+  "steps": {
+    "label": "Ro‘yxatdan o‘tish tartibi",
+    "done": "(bajarildi)",
+    "register": {
+      "title": "Ro‘yxatdan o‘ting",
+      "text": "Ism-familiyangiz, Telegram foydalanuvchi nomingiz va yoshingiz."
+    },
+    "pay": {
+      "title": "Click orqali {amount} to‘lang",
+      "text": "To‘lov faqat Click uni bizga tasdiqlagandan keyin qabul qilingan hisoblanadi."
+    },
+    "access": {
+      "title": "Shaxsiy Telegram havolangizni oling",
+      "text": "Oltita jonli dars va ularning yozuvlari joylanadigan yopiq guruhga bir martalik taklif havolasi."
+    }
+  },
+  "register": {
+    "metaTitle": "Ro‘yxatdan o‘tish · UCraft Grant Fest",
+    "metaDescription": "UCraft Grant Fest dasturiga ro‘yxatdan o‘ting: uch modulda oltita jonli dars, yopiq Telegram guruhi orqali. Ishtirok narxi — {amount}, to‘lov Click orqali.",
+    "eyebrow": "Ro‘yxatdan o‘tish",
+    "title": "UCraft Grant Fest dasturiga ro‘yxatdan o‘ting",
+    "lead": "Uch modulda oltita jonli dars — barchasi yozib olinadi va yopiq Telegram guruhi orqali o‘tkaziladi.",
+    "deadline": "Ro‘yxatdan o‘tish va to‘lov muddati: {date} (Toshkent vaqti bilan).",
+    "privacy": "Ismingiz, Telegram foydalanuvchi nomingiz va yoshingizdan faqat UCraft Grant Fest dasturini o‘tkazish hamda shu dastur yuzasidan siz bilan bog‘lanish uchun foydalanamiz.",
+    "adminPreview": "Administrator ko‘rinishi — ro‘yxatdan o‘tish hali hamma uchun ochilmagan",
+    "notOpenTitle": "Ro‘yxatdan o‘tish hali boshlanmagan",
+    "notOpenText": "Ro‘yxatdan o‘tish ochiladigan vaqt: {date} (Toshkent vaqti bilan).",
+    "closedTitle": "Ro‘yxatdan o‘tish yakunlangan",
+    "closedText": "UCraft Grant Fest dasturiga ro‘yxatdan o‘tish va to‘lov muddati tugagan: {date} (Toshkent vaqti bilan).",
+    "help": "Savollar bo‘lsa, Telegramda <support>@{handle}</support> ga yozing."
+  },
+  "form": {
+    "requiredNote": "Barcha maydonlarni to‘ldirish majburiy.",
+    "fullNameLabel": "Ism va familiya",
+    "fullNameHint": "Ismingiz va familiyangizni yozing.",
+    "telegramLabel": "Telegram foydalanuvchi nomi",
+    "telegramHint": "Telegram profilingizdagi nom, masalan @username. t.me havolasini ham joylashtirishingiz mumkin.",
+    "ageLabel": "Yosh",
+    "ageHint": "To‘liq yillar soni.",
+    "honeypotLabel": "Bu maydonni bo‘sh qoldiring",
+    "submit": "Ro‘yxatdan o‘tish",
+    "submitting": "Yuborilmoqda…"
+  },
+  "errors": {
+    "name_required": "Ism va familiyangizni kiriting.",
+    "name_too_long": "Ko‘pi bilan {maxLength} ta belgi kiriting.",
+    "name_invalid": "Faqat harflardan foydalaning; bo‘sh joy, chiziqcha va apostrof ishlatish mumkin.",
+    "name_full": "Ismingiz va familiyangizni birga kiriting.",
+    "telegram_required": "Telegram foydalanuvchi nomingizni kiriting.",
+    "telegram_invalid": "Bu Telegram foydalanuvchi nomiga o‘xshamaydi. Lotin harflari, raqamlar va pastki chiziqdan foydalaning, nom harf bilan boshlansin — masalan, @username.",
+    "age_required": "Yoshingizni kiriting.",
+    "age_invalid": "Yoshingizni butun son bilan kiriting, masalan 17.",
+    "age_range": "Yoshingiz {min} va {max} oralig‘ida bo‘lishi kerak."
+  },
+  "submit": {
+    "invalidFields": "Belgilangan maydonlarni tuzating.",
+    "invalid": "Ma’lumotlarni qabul qila olmadik. Shaklni tekshirib, qaytadan urinib ko‘ring.",
+    "alreadyRegistered": "Bu Telegram foydalanuvchi nomi bilan allaqachon ro‘yxatdan o‘tilgan va to‘lov qilingan. Havolani qayta olish uchun <bot>Telegram botimizni</bot> oching yoki <support>@{handle}</support> ga yozing.",
+    "alreadyRegisteredNoBot": "Bu Telegram foydalanuvchi nomi bilan allaqachon ro‘yxatdan o‘tilgan va to‘lov qilingan. Havolani qayta olish uchun Telegramda <support>@{handle}</support> ga yozing.",
+    "closed": "Ro‘yxatdan o‘tish yakunlangan.",
+    "notOpen": "Ro‘yxatdan o‘tish hali boshlanmagan.",
+    "rateLimited": "Bu tarmoqdan juda ko‘p urinish bo‘ldi. Bir necha daqiqa kutib, qayta urinib ko‘ring.",
+    "network": "Serverga ulanib bo‘lmadi. Internet aloqangizni tekshirib, qayta urinib ko‘ring.",
+    "server": "Bizda nimadir xato ketdi. Bir daqiqadan so‘ng qayta urinib ko‘ring yoki <support>@{handle}</support> ga yozing.",
+    "success": "Ro‘yxatdan o‘tdingiz. Holat sahifangiz ochilmoqda…",
+    "successLink": "Holat sahifasini ochish"
+  },
+  "continue": {
+    "text": "Siz {name} sifatida ro‘yxatdan o‘tgansiz — <link>holat sahifangizga o‘ting</link>.",
+    "dismiss": "Yopish"
+  },
+  "status": {
+    "metaTitle": "Ro‘yxatdan o‘tish holati · UCraft Grant Fest",
+    "eyebrow": "Ro‘yxatdan o‘tish #{id}",
+    "titleUnpaid": "Ro‘yxatdan o‘tishni yakunlang",
+    "titlePending": "To‘lovingiz tasdiqlanmoqda",
+    "titlePaid": "To‘lov tasdiqlandi — UCraft Grant Fest dasturiga xush kelibsiz",
+    "test": "Sinov uchun ro‘yxatdan o‘tish",
+    "details": {
+      "label": "Ro‘yxatdan o‘tish ma’lumotlari",
+      "name": "Ism va familiya",
+      "telegram": "Telegram",
+      "amount": "Summa",
+      "status": "Holat",
+      "paidAt": "To‘langan sana"
+    },
+    "badge": {
+      "unpaid": "To‘lov kutilmoqda",
+      "pending": "To‘lov tasdiqlanmoqda",
+      "failed": "To‘lov amalga oshmadi",
+      "paid": "To‘langan"
+    },
+    "unpaid": {
+      "failedNote": "Oxirgi to‘lov urinishingiz amalga oshmadi. Quyida qayta urinib ko‘rishingiz mumkin.",
+      "connectTitle": "Telegramni ulang",
+      "connectText": "Botimiz havolani sizga avtomatik yuborishi uchun Telegramni ulang.",
+      "connectButton": "Telegram botimizni ochish",
+      "connected": "Telegram ulangan. To‘lov tasdiqlangach, botimiz havolani sizga yuboradi.",
+      "payTitle": "Click orqali to‘lang",
+      "payText": "To‘lov Click sahifasida amalga oshiriladi, so‘ng siz shu sahifaga qaytasiz. To‘lov faqat Click uni bizga tasdiqlagandan keyin qabul qilingan hisoblanadi.",
+      "payButton": "Click orqali {amount} to‘lash",
+      "payDeadline": "To‘lov qabul qilinadigan so‘nggi muddat: {date} (Toshkent vaqti bilan).",
+      "closedTitle": "To‘lov yopilgan",
+      "closedText": "To‘lov qabul qilish muddati tugagan: {date} (Toshkent vaqti bilan). Agar bu xato deb hisoblasangiz, Telegramda <support>@{handle}</support> ga yozing."
+    },
+    "poller": {
+      "pending": "Click to‘lovingizni tasdiqlashi kutilmoqda…",
+      "returned": "To‘lovingiz Click orqali tekshirilmoqda…",
+      "updating": "To‘lov holati o‘zgardi. Sahifa yangilanmoqda…",
+      "gaveUpPending": "Click bu to‘lovni hali tasdiqlamadi.",
+      "gaveUpReturned": "Click bu ro‘yxatdan o‘tish uchun to‘lov haqida hali xabar bermadi.",
+      "gaveUpText": "Agar to‘lovni amalga oshirgan bo‘lsangiz, qayta to‘lamang: bir necha daqiqadan so‘ng yana tekshiring yoki <support>@{handle}</support> ga yozing.",
+      "payAgainText": "Agar to‘lovni oxiriga yetkazmagan bo‘lsangiz, qayta to‘lashingiz mumkin.",
+      "checkAgain": "Qayta tekshirish",
+      "payAgain": "Click orqali {amount} to‘lash"
+    },
+    "paid": {
+      "lead": "Yopiq Telegram guruhiga qo‘shiling — oltita dars va ularning yozuvlari aynan shu yerda beriladi.",
+      "join": "Yopiq guruhga qo‘shilish",
+      "linkNote": "Bu havola orqali faqat bir kishi qo‘shila oladi. Amal qilish muddati: {date} (Toshkent vaqti bilan).",
+      "linkNoteNoDate": "Bu havola orqali faqat bir kishi qo‘shila oladi.",
+      "joined": "Siz allaqachon guruhdasiz. Uni Telegramdan topishingiz mumkin.",
+      "renew": "Havola ishlamayaptimi? Yangisini oling",
+      "get": "Taklif havolamni olish",
+      "noLink": "Hozir sizda faol taklif havolasi yo‘q. Uni olish uchun tugmani bosing.",
+      "working": "Havola yaratilmoqda…",
+      "alsoTelegram": "Havolani Telegramda ham oling",
+      "alsoTelegramText": "Telegramda botimizni oching — u taklif havolasini u yerga ham yuboradi.",
+      "alsoTelegramButton": "Telegram botimizni ochish",
+      "outcome": {
+        "ready": "Yangi havolangiz tayyor. Qo‘shilish uchun yuqoridagi tugmani bosing.",
+        "alreadyMember": "Siz allaqachon guruhdasiz, yangi havola kerak emas.",
+        "tooMany": "Qisqa vaqt ichida bir nechta havola so‘radingiz. Telegramda <support>@{handle}</support> ga yozing, yordam beramiz.",
+        "unavailable": "Hozir havola yaratib bo‘lmadi — bir daqiqadan so‘ng qayta urinib ko‘ring yoki <support>@{handle}</support> ga yozing.",
+        "notPaid": "Bu ro‘yxatdan o‘tish uchun Click tasdig‘i hali kelmadi. Birozdan so‘ng sahifani yangilang.",
+        "rateLimited": "Bu tarmoqdan juda ko‘p so‘rov yuborildi. Biroz kutib, qayta urinib ko‘ring.",
+        "network": "Serverga ulanib bo‘lmadi. Internet aloqangizni tekshirib, qayta urinib ko‘ring.",
+        "notFound": "Ro‘yxatdan o‘tish ma’lumotlari topilmadi. <support>@{handle}</support> ga yozing."
+      }
+    },
+    "keepPrivate": "Bu sahifa — shaxsiy havolangiz. Uni saqlab qo‘ying va hech kimga bermang: manzilni bilgan har kim taklif havolangizni ko‘ra oladi.",
+    "help": "Yordam kerakmi? Telegramda <support>@{handle}</support> ga yozing va ro‘yxatdan o‘tish raqamingizni ko‘rsating: #{id}."
+  },
+  "notFound": {
+    "metaTitle": "Ro‘yxatdan o‘tish topilmadi · UCraft Grant Fest",
+    "title": "Ro‘yxatdan o‘tish ma’lumotlari topilmadi",
+    "text": "Havolani to‘liq ochganingizni tekshiring. Agar ro‘yxatdan o‘tib, havolani yo‘qotib qo‘ygan bo‘lsangiz, Telegramda <support>@{handle}</support> ga yozing.",
+    "register": "Ro‘yxatdan o‘tish sahifasiga"
+  }
+}

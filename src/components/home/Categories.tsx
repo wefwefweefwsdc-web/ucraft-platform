@@ -4,6 +4,7 @@ import { Card, Badge } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { CheckIcon, CrossIcon } from '@/components/ui/icons';
+import { registrationClosed } from '@/config/camp';
 
 const TIERS = [
   { key: 'fully', href: '/apply/fully-funded', featured: false, badgeTone: 'quiet' },
@@ -14,6 +15,7 @@ const TIERS = [
 export async function Categories() {
   const t = await getTranslations('categories');
   const labels = await getTranslations('common.labels');
+  const actions = await getTranslations('common.actions');
 
   return (
     <section id="categories" className="register-day scroll-mt-24 pb-[clamp(4rem,9vw,7.5rem)]">
@@ -40,7 +42,7 @@ export async function Categories() {
                   {tier.featured && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-butter-400 via-butter-200 to-butter-400"
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orchid-400 via-orchid-200 to-orchid-400"
                     />
                   )}
 
@@ -96,12 +98,15 @@ export async function Categories() {
                     </p>
 
                     <div className="mt-7 pt-1">
+                      {/* One destination once we are closed. Three buttons
+                          pointing at three URLs that all render the same closed
+                          panel is three chances to look broken. */}
                       <ButtonLink
-                        href={tier.href}
+                        href={registrationClosed ? '/apply' : tier.href}
                         variant={tier.featured ? 'primary' : 'secondary'}
                         className="w-full"
                       >
-                        {t(`${tier.key}.cta`)}
+                        {registrationClosed ? actions('closed') : t(`${tier.key}.cta`)}
                       </ButtonLink>
                     </div>
                   </div>

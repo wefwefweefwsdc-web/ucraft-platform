@@ -12,20 +12,20 @@
       "a": "Yo'q. Ariza berish uchun ingliz tilini bilish shart emas. Bu afzallik sifatida qaraladi, chunki lager asosan ingliz tilida o'tkaziladi, ammo anketa sizdan darajangizni isbotlashni emas, halol tasvirlab berishni so'raydi."
     },
     {
-      "q": "70 000 so'mlik ariza yig'imi nimani qoplaydi va uni qaytarib olsam bo'ladimi?",
-      "a": "U arizalarni qabul qilish va ko'rib chiqish xarajatlarini qoplaydi. Yig'im qaytarilmaydi — qonun hujjatlarida talab qilingan yoki Tashkilotchi tomonidan alohida hal qilingan hollar bundan mustasno. To'lov suhbat, qabul, moliyalashtirish yoki ishtirokni kafolatlamaydi. O'z hisobidan toifasi bo'yicha ariza yig'imi yo'q."
+      "q": "Ariza yig'imi nimani qoplaydi va uni qaytarib olsam bo'ladimi?",
+      "a": "To'liq va qisman moliyalashtirilgan toifalar uchun 70 000 so'm, o'z hisobidan toifasi uchun esa 130 AQSh dollari. U arizalarni qabul qilish va ko'rib chiqish xarajatlarini qoplaydi. Yig'im qaytarilmaydi — qonun hujjatlarida talab qilingan yoki Tashkilotchi tomonidan alohida hal qilingan hollar bundan mustasno. To'lovni amalga oshirish suhbat, qabul, moliyaviy yordam yoki ishtirokni kafolatlamaydi."
     },
     {
       "q": "Qanday to'layman va Ariza ID nima uchun kerak?",
-      "a": "Arizani yuborganingizda sayt sizga darhol UCF-4K7M2Q kabi Ariza ID raqamini ko'rsatadi. To'lov sahifasidagi hisob raqamiga 70 000 so'm o'tkazing va to'lov izohiga o'sha ID ni yozing. Biz to'lovingizni anketangizga aynan shu ID orqali bog'laymiz — usiz sizni topa olmaymiz va arizangiz ko'rib chiqilmaydi."
+      "a": "Bu toifangizga bog'liq. To'liq va qisman moliyalashtiriladigan toifalar: ariza yuborishdan oldin anketa sizga UCF-4K7M2Q kabi Payment ID beradi — siz shu ID bo'yicha to'laysiz, chekni yuklaysiz, shundan keyingina ariza yuboriladi. O'z hisobidan toifasi: avval arizani yuborasiz, tasdiq sahifasi esa sizga UCS-4K7M2Q kabi Ariza ID beradi va to'lovni keyin shu ID bo'yicha qilasiz. Har ikki holda ham toifangiz bo'yicha yig'imni — 70 000 so'm, o'z hisobidan toifasi uchun esa 130 AQSh dollarini — to'lov sahifasidagi hisob raqamiga yoki kartaga o'tkazing va to'lov izohiga o'sha ID ni yozing. Ba'zi ilovalarda kartadan kartaga o'tkazmada izoh maydoni bo'lmaydi; agar sizda ham bo'lmasa, baribir to'lang va chekni yuboring. Qo'ng'iroq qilganimizda sizni shu raqam orqali topamiz."
     },
     {
       "q": "Ariza ID raqamimni yo'qotib qo'ysam-chi?",
       "a": "Telegramda @ucraft911 ga to'liq ismingiz va telefon raqamingizni yozing, biz uni topib beramiz. Bundan tashqari, brauzeringiz ariza bergan qurilmangizda nusxasini saqlab qo'yadi."
     },
     {
-      "q": "To'lash uchun qancha vaqtim bor?",
-      "a": "Arizani yuborgan paytdan boshlab 24 soat. Arizalar yig'im kelib tushib, tasdiqlanmaguncha ko'rib chiqilmaydi."
+      "q": "Qachon to'layman?",
+      "a": "To'liq va qisman moliyalashtiriladigan toifalar: ariza yuborishdan oldin. Forma sizga Payment ID beradi, siz shu ID ni ko'rsatib yig'imni o'tkazasiz, so'ng chekni yuklaysiz — chek yuklanmaguncha Submit tugmasi faol bo'lmaydi. O'z hisobidan toifasi: ariza yuborilgandan keyin. Bu toifada anketa ichida to'lov qabul qilinmaydi; siz arizani yuborasiz, tasdiq sahifasi sizga Ariza ID beradi va 130 AQSh dollarini shu ID bo'yicha to'laysiz. Arizalar yig'im kelib tushib, tasdiqlanmaguncha ko'rib chiqilmaydi."
     },
     {
       "q": "Bir nechta toifaga ariza bersam bo'ladimi?",

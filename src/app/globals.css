@@ -1,44 +1,55 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    UCraft Bukhara Camp 2026 — design tokens
-   Concept: "Golden Hour → Night". Two registers.
+   Concept: "Violet Hour → Night". Two registers.
      DAY   (sand-50 cream) — where people read and fill in forms.
-     NIGHT (ink-950 deep blue) — where the photographs live.
-   #FFEDA2 is lamplight: glows, hairlines, the CTA, and exactly one band.
+     NIGHT (ink-950 deep plum) — where the photographs live.
 
-   Two colour pairs are BANNED site-wide and there are no exceptions:
-     white on butter-200 (#FFEDA2) = 1.17:1
-     white on ink-500    (#3E82AD) = 4.20:1
-   Consequently the primary CTA is gold with ink-950 text (12.66:1) and blue
-   is the secondary/outline button.
+   The palette turned purple on 6 August 2026, at the team's request and to
+   match the logo: "purple qilinchi / shu logoniki kabi". The mark's own
+   #601B60 is orchid-700 and everything else is built around it. What was here
+   before was #FFEDA2 butter yellow on #3E82AD steel blue.
+
+   Two things carried over from the yellow palette and still hold:
+
+   1. The CTA is the LIGHT tint with dark text, not the dark purple with white
+      text. #601B60 is 1.62:1 on the night ground — a primary button in the
+      logo colour would vanish in the hero, which is where the primary button
+      matters most. orchid-300 + ink-950 is 9.89:1 and works on both registers,
+      exactly as the gold did.
+   2. White on orchid-200 is 1.46:1 and is BANNED site-wide, no exceptions.
+
+   Verified pairs (script in the commit): CTA 9.89:1 · night accent 12.86:1 ·
+   night body 14.90:1 · day link ink-600 on cream 7.19:1 · secondary 9.68:1.
    ═════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* ── Butter: the brand yellow. 200 is the user-supplied seed. ───────────── */
-  --color-butter-50: #fffdf2;
-  --color-butter-100: #fff7d8;
-  --color-butter-200: #ffeda2;
-  --color-butter-300: #fbdc72;
-  --color-butter-400: #efc444;
-  --color-butter-500: #dda82a;
-  --color-butter-600: #b9851c;
-  --color-butter-700: #8f6314;
-  --color-butter-800: #6b4910;
-  --color-butter-900: #46300b;
+  /* ── Orchid: the brand purple. 700 is the logo, sampled from the mark. ──── */
+  --color-orchid-50: #fbf5fb;
+  --color-orchid-100: #f6e8f6;
+  --color-orchid-200: #e9cdea;
+  --color-orchid-300: #daaedc;
+  --color-orchid-400: #c489c7;
+  --color-orchid-500: #a863ac;
+  --color-orchid-600: #8a4590;
+  --color-orchid-700: #601b60;
+  --color-orchid-800: #4b144c;
+  --color-orchid-900: #350e36;
 
-  /* ── Ink: the steel blue. 500 is the user-supplied seed. ────────────────── */
-  --color-ink-50: #f2f7fb;
-  --color-ink-100: #ddeaf4;
-  --color-ink-200: #b9d3e7;
-  --color-ink-300: #8cb6d5;
-  --color-ink-400: #5f98c2;
-  --color-ink-500: #3e82ad;
-  --color-ink-600: #336b92;
-  --color-ink-700: #2a5677;
-  --color-ink-800: #21425c;
-  --color-ink-900: #172f45;
-  --color-ink-950: #0e1d2c;
+  /* ── Ink: structure and the night ground. Violet-leaning, never blue —
+     a steel-blue ground under purple accents goes muddy at the seam. ─────── */
+  --color-ink-50: #f7f4f9;
+  --color-ink-100: #ebe2f0;
+  --color-ink-200: #d6c6de;
+  --color-ink-300: #baa2c5;
+  --color-ink-400: #997ca6;
+  --color-ink-500: #7b5d8a;
+  --color-ink-600: #634973;
+  --color-ink-700: #4d385a;
+  --color-ink-800: #392845;
+  --color-ink-900: #271b31;
+  --color-ink-950: #170e1f;
 
   /* ── Sand: warm neutrals. Never pure grey — everything here is warm. ──────
      sand-600 is the lightest step allowed for TEXT on a light ground. sand-500
@@ -66,15 +77,31 @@
   --color-jade-500: #2f7a63;
   --color-jade-600: #23604d;
 
+  /* ── Amber: caution — the state between jade and ember ────────────────────
+     There is exactly one place on this site where something is neither right
+     nor wrong: a receipt whose bytes reached our server but whose delivery to
+     the admissions channel we could not confirm. The applicant is safe to
+     carry on, so jade would be a lie and ember would send them into a panic
+     they cannot act on. Overrides Tailwind's stock amber for these three
+     shades so the caution register is a house colour like every other.
+     amber-700 on the cream ground is 6.43:1. ───────────────────────────── */
+  --color-amber-100: #fdf2d9;
+  --color-amber-500: #d29a1f;
+  --color-amber-700: #7d5108;
+
   /* ── Type ──────────────────────────────────────────────────────────────────
      Quicksand ships latin / latin-ext / vietnamese ONLY — it has no Cyrillic.
      Nunito is loaded with subsets ['cyrillic','cyrillic-ext'] so Russian text
      falls through Quicksand's unicode-range into it. Removing Nunito here (or
      from src/app/fonts.ts) makes the entire /ru locale render tofu boxes. */
-  --font-display: var(--font-playfair), 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-quicksand), var(--font-nunito), ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-  --font-script: var(--font-parisienne), 'Parisienne', cursive;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Menlo, monospace;
+  --font-display:
+    var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans:
+    var(--font-quicksand), var(--font-nunito), ui-sans-serif, system-ui,
+    "Segoe UI", sans-serif;
+  --font-script: var(--font-parisienne), "Parisienne", cursive;
+  --font-mono:
+    ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, monospace;
 
   /* ── Scale ─────────────────────────────────────────────────────────────── */
   --text-display: clamp(2.75rem, 7vw, 5.25rem);
@@ -97,14 +124,17 @@
   --text-eyebrow--line-height: 1.2;
   --text-eyebrow--letter-spacing: 0.16em;
 
-  /* ── The lamplight mat: 1px butter hairline + mat + a 3-layer warm bloom ── */
+  /* ── The lamplight mat: 1px orchid hairline + mat + a 3-layer violet bloom ─ */
   --shadow-photo:
-    0 1px 2px rgba(14, 29, 44, 0.16),
-    0 12px 28px -8px rgba(14, 29, 44, 0.34),
-    0 34px 64px -24px rgba(143, 99, 20, 0.28);
-  --shadow-card: 0 1px 2px rgba(28, 24, 18, 0.05), 0 10px 26px -14px rgba(28, 24, 18, 0.16);
-  --shadow-lift: 0 2px 4px rgba(28, 24, 18, 0.07), 0 18px 38px -16px rgba(28, 24, 18, 0.22);
-  --shadow-glow: 0 0 0 1px rgba(255, 237, 162, 0.28), 0 8px 40px -10px rgba(255, 237, 162, 0.24);
+    0 1px 2px rgba(23, 14, 31, 0.16), 0 12px 28px -8px rgba(23, 14, 31, 0.34),
+    0 34px 64px -24px rgba(96, 27, 96, 0.3);
+  --shadow-card:
+    0 1px 2px rgba(28, 24, 18, 0.05), 0 10px 26px -14px rgba(28, 24, 18, 0.16);
+  --shadow-lift:
+    0 2px 4px rgba(28, 24, 18, 0.07), 0 18px 38px -16px rgba(28, 24, 18, 0.22);
+  --shadow-glow:
+    0 0 0 1px rgba(233, 205, 234, 0.32),
+    0 8px 40px -10px rgba(218, 174, 220, 0.3);
 
   --radius-card: 14px;
   --radius-pill: 999px;
@@ -163,15 +193,15 @@
     outline: 2px solid var(--color-ink-600);
     outline-offset: 3px;
     border-radius: 4px;
-    box-shadow: 0 0 0 6px rgba(255, 237, 162, 0.55);
+    box-shadow: 0 0 0 6px rgba(233, 205, 234, 0.62);
   }
   .register-night :focus-visible {
-    outline-color: var(--color-butter-200);
-    box-shadow: 0 0 0 6px rgba(62, 130, 173, 0.45);
+    outline-color: var(--color-orchid-200);
+    box-shadow: 0 0 0 6px rgba(153, 124, 166, 0.45);
   }
 
   ::selection {
-    background: var(--color-butter-200);
+    background: var(--color-orchid-200);
     color: var(--color-ink-950);
   }
 
@@ -179,7 +209,7 @@
   .tnum {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
+    font-feature-settings: "tnum" 1;
   }
 
   [hidden] {
@@ -199,9 +229,11 @@
   color: var(--color-ink-50);
 }
 
-/* The one full-bleed butter band on the whole site. Text is always ink-950. */
-@utility register-butter {
-  background-color: var(--color-butter-200);
+/* A pale lilac ground for a band that needs to separate from the cream page
+   without going to the night register. Text is always ink-950 — see the
+   white-on-orchid-200 ban at the top of this file. */
+@utility register-mist {
+  background-color: var(--color-orchid-50);
   color: var(--color-ink-950);
 }
 
@@ -233,11 +265,15 @@
     text-transform: uppercase;
   }
 
-  .hairline-gold {
+  .hairline-accent {
     display: block;
     width: 2.75rem;
     height: 2px;
-    background: linear-gradient(90deg, var(--color-butter-400), var(--color-butter-200));
+    background: linear-gradient(
+      90deg,
+      var(--color-orchid-400),
+      var(--color-orchid-200)
+    );
     border-radius: 2px;
   }
 
@@ -251,11 +287,11 @@
     box-shadow: var(--shadow-photo);
   }
   .photo-mat::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: 1px solid var(--color-butter-200);
+    border: 1px solid var(--color-orchid-200);
     pointer-events: none;
   }
   .photo-mat > * {
@@ -264,15 +300,19 @@
     display: block;
   }
   .register-night .photo-mat {
-    background: color-mix(in srgb, var(--color-ink-900) 82%, var(--color-butter-900));
+    background: color-mix(
+      in srgb,
+      var(--color-ink-900) 82%,
+      var(--color-orchid-900)
+    );
   }
 
   /* Baked grain — a live feTurbulence filter costs far more than it returns. */
   .grain::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
-    background-image: url('/grain.png');
+    background-image: url("/grain.png");
     background-size: 128px 128px;
     opacity: 0.05;
     pointer-events: none;
@@ -321,7 +361,7 @@
   line-height: 1.15;
 }
 
-html[lang='ru'] .font-script {
+html[lang="ru"] .font-script {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
@@ -331,8 +371,185 @@ html[lang='ru'] .font-script {
 
 /* Quicksand's Cyrillic-less metrics make Nunito the effective RU body face;
    it runs slightly larger on the x-height, so pull the size back a touch. */
-html[lang='ru'] body {
+html[lang="ru"] body {
   font-size: 1.03125rem;
+}
+
+/* ═══ UCraft Grant Fest ═══════════════════════════════════════════════════
+   A different programme in a different register: the plain, formal look of a
+   university admissions page — white ground, one deep blue, a serif for
+   headings, numbered steps — not the camp's night plum and cream. Everything
+   here is scoped to the `.gf` wrapper rendered by
+   app/[locale]/grantfest/layout.tsx, so none of it reaches the camp pages.
+
+   gf-700 #00356b is the primary: text links, the button ground, step numbers.
+   gfgold is the single accent and is for marks, rules and dark grounds. As
+   TEXT on white only gfgold-700 passes; gfgold-500, gf-300 and lighter are
+   2.24:1 and below there and are never text on a light ground.
+
+   Verified pairs (WCAG 2.x): body slate-800 on white 14.62:1 · muted
+   slate-600 on white 7.58:1, on gf-50 6.99:1 · gf-700 on white 12.20:1 ·
+   white on gf-700 12.20:1 · gf-200 on gf-900 11.21:1 · gfgold-300 on gf-900
+   11.31:1 · gfgold-700 on white 5.32:1, on gfgold-100 4.81:1.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  --color-gf-50: #f2f6fb;
+  --color-gf-100: #e4edf7;
+  --color-gf-200: #c7d8ee;
+  --color-gf-300: #9bbbe0;
+  --color-gf-400: #6694cb;
+  --color-gf-500: #3a6fb0;
+  --color-gf-600: #1d5296;
+  --color-gf-700: #00356b;
+  --color-gf-800: #002b57;
+  --color-gf-900: #002045;
+  --color-gf-950: #00152e;
+
+  --color-gfgold-100: #fbf3df;
+  --color-gfgold-300: #f0d58e;
+  --color-gfgold-500: #d4a72c;
+  --color-gfgold-700: #8a6512;
+}
+
+/* `inline` because these name next/font variables that exist only on the
+   `.gf` wrapper, never on :root. A normal @theme token is declared on :root
+   and resolves there — to nothing, so the whole stack turns invalid — before
+   it is ever inherited by the wrapper. Inline writes the stack straight into
+   each `font-gf-*` utility, so it resolves on the element that uses it. The
+   same reason is why the base rules below spell their stacks out rather than
+   saying var(--font-gf-sans). */
+@theme inline {
+  --font-gf-serif:
+    var(--font-gf-source-serif), "Source Serif 4", Georgia, "Times New Roman",
+    serif;
+  --font-gf-sans:
+    var(--font-gf-inter), "Inter", ui-sans-serif, system-ui, "Segoe UI",
+    sans-serif;
+}
+
+@layer base {
+  /* The overscroll bounce and anything below a short page show the body,
+     which is the camp's cream; the anchors land under a 64px sticky header. */
+  body:has(.gf) {
+    background-color: #fff;
+  }
+  html:has(.gf) {
+    scroll-padding-top: 5rem;
+  }
+
+  .gf {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background-color: #fff;
+    color: var(--color-slate-800);
+    font-family:
+      var(--font-gf-inter), "Inter", ui-sans-serif, system-ui, "Segoe UI",
+      sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .gf :where(h1, h2, h3, h4) {
+    font-family:
+      var(--font-gf-source-serif), "Source Serif 4", Georgia,
+      "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-gf-900);
+    text-wrap: balance;
+  }
+
+  .gf :focus-visible {
+    outline: 2px solid var(--color-gf-700);
+    outline-offset: 2px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 5px rgba(0, 53, 107, 0.16);
+  }
+  .gf .gf-dark :focus-visible {
+    outline-color: var(--color-gfgold-300);
+    box-shadow: 0 0 0 5px rgba(240, 213, 142, 0.25);
+  }
+
+  .gf ::selection {
+    background: var(--color-gf-100);
+    color: var(--color-gf-950);
+  }
+
+  /* Prices, dates and the countdown never reflow as digits change. Inter's
+     own tabular figures, not the camp's monospace `.tnum`. */
+  .gf .gf-tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@layer components {
+  .gf-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .gf-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  .gf-section {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  /* A deep-blue band. Headings inside it are white; the base rule above
+     would otherwise paint them gf-900 on gf-900. */
+  .gf-dark {
+    background-color: var(--color-gf-900);
+    color: var(--color-gf-100);
+  }
+  .gf-dark :where(h1, h2, h3, h4) {
+    color: #fff;
+  }
+
+  .gf-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gf-600);
+  }
+  .gf-dark .gf-eyebrow {
+    color: var(--color-gfgold-300);
+  }
+
+  .gf-link {
+    color: var(--color-gf-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  .gf-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .gf-dark .gf-link {
+    color: #fff;
+  }
+}
+
+/* The root layout's "Skip to content" link sits outside the `.gf` wrapper, in
+   the camp's orchid. On Grant Fest pages it takes the programme's navy.
+   Unlayered on purpose: the link's own `focus:` utilities live in a later
+   layer than `base`, and a later layer wins whatever the specificity. */
+body:has(.gf) a[href="#main"]:focus {
+  background-color: var(--color-gf-700);
+  color: #fff;
+  border-radius: 2px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  outline: 2px solid var(--color-gf-700);
+  outline-offset: 2px;
 }
 
 /* ═══ Reduced motion ══════════════════════════════════════════════════════
@@ -349,4 +566,28 @@ html[lang='ru'] body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* The JS gate is not enough on its own, and this is not theoretical: with
+     Reduce Motion on, most of the landing page rendered as empty bands.
+     Framer server-renders its initial state as an inline style, so the HTML
+     ships ~26 elements at opacity:0. The reduced-motion branch then renders a
+     plain element with no style attribute — and React does not strip a
+     server-rendered attribute the client render omits, so opacity:0 survives
+     hydration and the section is blank forever.
+
+     A stylesheet !important beats a non-important inline declaration, so this
+     wins outright regardless of what hydration does. It is also what saves the
+     page if hydration never happens at all. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Same rescue for a browser that never runs the JS — a failed chunk on a slow
+   mobile connection, or JS off entirely. Without this the page is a set of
+   empty coloured bands, which is a worse outcome than an unanimated page. */
+.no-js [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
 }

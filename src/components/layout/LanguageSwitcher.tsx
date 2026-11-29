@@ -66,7 +66,7 @@ export function LanguageSwitcher({ tone = 'night' }: { tone?: 'day' | 'night' })
 
   const trigger =
     tone === 'night'
-      ? 'text-ink-100 hover:bg-butter-200/12 border-butter-200/25'
+      ? 'text-ink-100 hover:bg-orchid-200/12 border-orchid-200/25'
       : 'text-ink-800 hover:bg-ink-950/6 border-sand-300';
 
   return (
@@ -105,7 +105,7 @@ export function LanguageSwitcher({ tone = 'night' }: { tone?: 'day' | 'night' })
                 className={cn(
                   'flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-[0.9375rem] transition-colors',
                   l === locale
-                    ? 'bg-butter-100 font-semibold text-ink-900'
+                    ? 'bg-orchid-100 font-semibold text-ink-900'
                     : 'text-sand-800 hover:bg-sand-100',
                 )}
               >

@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "UCraft Bukhara Camp 2026",
     "title": "UCraft Bukhara Camp 2026 — a four-day leadership camp in Bukhara",
-    "description": "Four days in Bukhara for 15–25 year olds in Uzbekistan. Leadership sessions, workshops, Tudakul, and a community that lasts past the camp. Fully Funded, Partially Funded and Self-Funded places.",
+    "description": "28–31 August 2026 in Bukhara, for 15–25 year olds living in Uzbekistan. Leadership sessions, workshops, Tudakul, and a community that lasts past the camp. Fully Funded, Partially Funded and Self-Funded places.",
     "ogAlt": "Participants of UCraft Bukhara Camp on a rooftop above the city at night"
   },
   "footer": {
@@ -15,6 +15,7 @@
     "languagePrevails": "This website is published in English, Uzbek and Russian. The Public Offer is the binding document, and under its Article 23.7 the Uzbek text prevails in case of any discrepancy between language versions."
   },
   "actions": {
+    "closed": "Registration closed",
     "apply": "Apply now",
     "applyFor": "Apply for {category}",
     "back": "Back",
@@ -51,11 +52,30 @@
     "duration": "{days} days",
     "language": "Working language: English"
   },
+  "closed": {
+    "eyebrow": "Applications closed",
+    "title": "Registration for UCraft Bukhara Camp 2026 is closed",
+    "lead": "We are no longer accepting applications in any category — Fully Funded, Partially Funded or Self-Funded. Thank you to everyone who applied.",
+    "appliedTitle": "If you have already applied",
+    "appliedBody": "Your application is in. Keep your Application ID somewhere you can find it — it is how the committee identifies you. Every application is being read, and we will contact you on the phone number and Telegram username you gave us.",
+    "payTitle": "Self-Funded applicants who have not paid yet",
+    "payBody": "Closing registration does not cancel your application. The fee is still payable, and your Application ID still goes in the transfer description.",
+    "resultsTitle": "Where results are announced",
+    "resultsBody": "Interview invitations and final results go out on Telegram, at @{telegram}. That is the only channel we announce them on — make sure you can receive messages there.",
+    "lostId": "Lost your Application ID? Message @{telegram} with your full name and phone number.",
+    "backHome": "Back to the camp page",
+    "askUs": "Ask on Telegram"
+  },
   "dates": {
+    "closedBody": "Applications are closed for all three categories. Results are announced on Telegram, at @{telegram}.",
     "tbaShort": "Dates announced soon",
     "tbaLong": "Camp dates are being confirmed. Follow @{telegram} on Telegram and we will announce them there first.",
     "deadlineLabel": "Applications close in",
-    "deadlineOn": "Deadline: {date}, 23:59 (GMT+5)",
+    "deadlineLabelSelf": "Self-Funded applications close in",
+    "deadlineOn": "Deadline: {date} (GMT+5)",
+    "deadlineSelfOn": "Self-Funded: {date} (GMT+5)",
+    "fundedClosed": "Fully Funded and Partially Funded applications have closed. Self-Funded is still open.",
+    "campOn": "The camp runs {date} in Bukhara",
     "days": "Days",
     "hours": "Hours",
     "minutes": "Minutes",

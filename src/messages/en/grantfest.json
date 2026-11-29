@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "description": "An online programme on projects, research, exchange programmes and studying abroad, with expert speakers: {lessons, plural, one {# live lesson} other {# live lessons}} in {modules, plural, one {# module} other {# modules}}, every session recorded."
+  },
+  "nav": {
+    "label": "Sections",
+    "about": "About",
+    "program": "Programme",
+    "bonus": "Bonus",
+    "join": "How to join",
+    "faq": "FAQ"
+  },
+  "header": {
+    "menu": "Menu",
+    "languages": "Language"
+  },
+  "actions": {
+    "register": "Register",
+    "messageUs": "Message {handle}"
+  },
+  "price": "{amount} UZS",
+  "deadline": {
+    "opens": "Registration opens on {date} (Tashkent time).",
+    "closes": "Registration and payment close on {date} (Tashkent time).",
+    "closed": "Registration closed on {date}."
+  },
+  "hero": {
+    "eyebrow": "Online programme",
+    "pitch": "Live online lessons on making projects, writing research, finding exchange programmes, winning grants and applying to study abroad.",
+    "priceLabel": "Fee",
+    "factsLabel": "At a glance",
+    "facts": {
+      "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+      "modules": "{count, plural, one {# module} other {# modules}}",
+      "online": "online",
+      "recorded": "recorded"
+    }
+  },
+  "countdown": {
+    "opensIn": "Registration opens in",
+    "closesIn": "Registration closes in",
+    "nowOpen": "Registration is now open.",
+    "nowClosed": "Registration is now closed.",
+    "units": {
+      "days": "{count, plural, one {day} other {days}}",
+      "hours": "{count, plural, one {hour} other {hours}}",
+      "minutes": "{count, plural, one {minute} other {minutes}}",
+      "seconds": "{count, plural, one {second} other {seconds}}"
+    },
+    "summary": "{days, plural, one {# day} other {# days}}, {hours, plural, one {# hour} other {# hours}} and {minutes, plural, one {# minute} other {# minutes}}"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "What is Grant Fest?",
+    "lead": "UCraft Grant Fest is an online programme on projects, research, exchange programmes and studying abroad, taught by expert speakers.",
+    "points": {
+      "live": {
+        "title": "Live sessions",
+        "body": "Every lesson is a live online session with its speaker."
+      },
+      "recorded": {
+        "title": "Every session recorded",
+        "body": "Missed a lesson, or want to watch it again? Each session is recorded."
+      },
+      "telegram": {
+        "title": "A private Telegram group",
+        "body": "Everything happens in a private Telegram group. You get your personal invite once your payment is confirmed."
+      }
+    }
+  },
+  "program": {
+    "eyebrow": "Programme",
+    "title": "{lessons, plural, one {# lesson} other {# lessons}} in {modules, plural, one {# module} other {# modules}}",
+    "caption": "Grant Fest programme: lessons by module, with their speakers",
+    "columns": {
+      "lesson": "Lesson",
+      "title": "Title",
+      "speaker": "Speaker"
+    },
+    "module": "Module {number}",
+    "lesson": "Lesson {number}",
+    "modules": {
+      "m1": { "title": "Projects & Research" },
+      "m2": { "title": "Exchange Programs" },
+      "m3": { "title": "Studying Abroad" }
+    },
+    "lessons": {
+      "l1": { "title": "Project Making I: From Idea to Plan" },
+      "l2": { "title": "Project Making II: Branding Your Project" },
+      "l3": { "title": "How to Write a Research Paper" },
+      "l4": { "title": "Finding and Applying to Exchange Programs" },
+      "l5": { "title": "How to Win European International Grants" },
+      "l6": { "title": "Applying to the U.S. and Europe, Including Italy" }
+    },
+    "slots": {
+      "tbaGuest": "Guest speaker — name to be announced",
+      "tbcUs": "U.S. speaker — to be confirmed"
+    },
+    "datesNote": "Lesson dates will be announced to registered participants.",
+    "speakersTitle": "Speakers"
+  },
+  "speakers": {
+    "azamat": { "bio": "Module 1, Projects & Research (lessons 1–3)" },
+    "kamilla": { "bio": "Lesson 5, How to Win European International Grants" },
+    "abdulaziz": { "bio": "Lesson 6, studying in Italy" }
+  },
+  "bonus": {
+    "eyebrow": "Bonus",
+    "title": "Free one-on-one consultations",
+    "body": "Top-qualifying students receive free one-on-one consultations."
+  },
+  "join": {
+    "eyebrow": "How to join",
+    "title": "Three steps to join",
+    "steps": {
+      "register": {
+        "title": "Register",
+        "body": "Fill in a short form: your full name, Telegram username and age."
+      },
+      "pay": {
+        "title": "Pay {price} with Click",
+        "body": "Pay right after you register, before the deadline."
+      },
+      "access": {
+        "title": "Receive your private Telegram link",
+        "body": "As soon as Click confirms your payment, you get a personal, single-use invite to the private group: it is shown on your status page, and our Telegram bot sends it too if you have connected it."
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Support & FAQ",
+    "title": "Questions and answers",
+    "support": {
+      "title": "Need help?",
+      "body": "Questions about registering, paying or getting access? Write to us on Telegram."
+    },
+    "items": {
+      "live": {
+        "q": "Are the lessons live? Are they recorded?",
+        "a": "Yes to both. Every lesson is a live online session, and every session is recorded."
+      },
+      "dates": {
+        "q": "When are the lessons?",
+        "a": "Lesson dates will be announced to registered participants."
+      },
+      "pay": {
+        "q": "How do I pay?",
+        "a": "With Click: {price}, paid right after you register and before the deadline."
+      },
+      "access": {
+        "q": "When do I get access?",
+        "a": "As soon as Click confirms your payment. Your invite link appears on your status page, and in our bot if you have connected it. The link admits one person and expires after {hours, plural, one {# hour} other {# hours}}."
+      },
+      "link": {
+        "q": "My link doesn’t work or has expired",
+        "a": "Get a new one on your status page, or send /link to our bot. If that doesn’t help, write to {handle}."
+      },
+      "deadline": {
+        "q": "What is the deadline?",
+        "a": "Registration and payment close on {date} (Tashkent time). Register and pay before then: without payment there is no access."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to join?",
+    "body": "{lessons, plural, one {# live lesson} other {# live lessons}}, every session recorded, for {price}.",
+    "closedTitle": "Registration is closed",
+    "closedBody": "Questions? Write to us on Telegram."
+  },
+  "footer": {
+    "rights": "© {year} UCraft",
+    "questions": "Questions?",
+    "telegram": "Telegram {handle}"
+  }
+}

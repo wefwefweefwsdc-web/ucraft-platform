@@ -62,14 +62,23 @@ export function resetRateLimit(): void {
 }
 
 /**
- * `x-forwarded-for` is a comma-separated chain and the client is the first
- * entry; Vercel appends, so the last entry is the proxy, not the caller.
+ * `x-real-ip` first: the proxy in front of us writes it from the connection
+ * itself and drops whatever the client sent — nginx on the VPS
+ * (`proxy_set_header X-Real-IP $remote_addr`) and Railway's edge alike, and it
+ * is the only client-IP header Railway documents.
+ *
+ * `x-forwarded-for` is the fallback, first entry, for a proxy that sets nothing
+ * else. Only the first entry can be the client, and only because both proxies
+ * rebuild the chain rather than append to what the caller sent; behind a CDN
+ * it would be the CDN's address, which is why it comes second.
  */
 export function clientIp(headers: Headers): string {
+  const real = headers.get('x-real-ip')?.trim();
+  if (real) return real;
   const forwarded = headers.get('x-forwarded-for');
   if (forwarded) {
     const first = forwarded.split(',')[0]?.trim();
     if (first) return first;
   }
-  return headers.get('x-real-ip')?.trim() || 'unknown';
+  return 'unknown';
 }

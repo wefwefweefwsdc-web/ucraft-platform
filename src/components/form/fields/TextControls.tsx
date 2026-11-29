@@ -13,7 +13,7 @@ import type {
 } from '@/forms/types';
 import { normalizePhone, normalizeTelegram } from '@/lib/normalize';
 import { ageFromDob } from '@/forms/shared';
-import { camp } from '@/config/camp';
+import { dobBounds } from '@/forms/shared';
 import { FieldShell, controlClass } from '../FieldShell';
 import { useFieldError } from '../useFieldError';
 import { useL } from '../useL';
@@ -110,10 +110,15 @@ export function TextControl({ field }: { field: SingleLine }) {
 /**
  * Native date input.
  *
- * `min`/`max` are only set once the camp dates are configured. Before then the
- * eligibility window would have to be measured against "today", and "today" on
- * the server is not "today" in the browser — a mismatched attribute is a
- * hydration error for a nicety nobody asked for.
+ * `min`/`max` come back undefined until the camp dates are configured. Before
+ * then the eligibility window would have to be measured against "today", and
+ * "today" on the server is not "today" in the browser — a mismatched attribute
+ * is a hydration error for a nicety nobody asked for.
+ *
+ * The bounds themselves live next to `ageFromDob` rather than here, because the
+ * only thing that makes them worth setting is that they agree with it. A picker
+ * that offers a date the schema then rejects is worse than no picker bounds at
+ * all: the applicant has no way to tell which of the two is lying.
  */
 export function DateControl({ field }: { field: DateField }) {
   const { register } = useFormContext();
@@ -121,13 +126,7 @@ export function DateControl({ field }: { field: DateField }) {
   const tf = useTranslations('form.field');
   const error = useFieldError(field);
 
-  let min: string | undefined;
-  let max: string | undefined;
-  if (field.id === 'dob' && camp.startDate) {
-    const [y, m, d] = camp.startDate.split('-');
-    max = `${Number(y) - camp.ageMin}-${m}-${d}`;
-    min = `${Number(y) - camp.ageMax - 1}-${m}-${d}`;
-  }
+  const bounds = field.id === 'dob' ? dobBounds() : null;
 
   return (
     <FieldShell
@@ -143,8 +142,8 @@ export function DateControl({ field }: { field: DateField }) {
         {...register(field.id)}
         id={field.id}
         type="date"
-        min={min}
-        max={max}
+        min={bounds?.min}
+        max={bounds?.max}
         aria-invalid={error ? true : undefined}
         aria-describedby={`${field.id}-help${error ? ` ${field.id}-error` : ''}`}
         className={controlClass(Boolean(error), 'tnum')}

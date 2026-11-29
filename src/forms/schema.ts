@@ -4,6 +4,8 @@ import { allFields } from './types';
 import { ageFromDob } from './shared';
 import { camp } from '@/config/camp';
 import { countWords } from '@/lib/words';
+import { formatApplicationId, isApplicationId } from '@/lib/applicationId';
+import { isReceiptRef } from '@/lib/receipt';
 import {
   isPlausibleEmail,
   isPlausiblePhone,
@@ -76,7 +78,21 @@ export function buildSchema(spec: FormSpec) {
 
         if (!value) {
           if (f.required) {
-            fail(ctx, f.id, f.kind === 'radio' || f.kind === 'select' ? 'requiredChoice' : 'required');
+            // The receipt gets its own key because "This field is required" is
+            // the wrong sentence for it. Nothing was typed and nothing can be —
+            // the applicant has to go and pay first, and the message has to say
+            // so or they will hunt the page for an input that is not there.
+            fail(
+              ctx,
+              f.id,
+              f.kind === 'receipt'
+                ? 'receiptRequired'
+                : f.kind === 'paymentId'
+                  ? 'paymentIdMissing'
+                  : f.kind === 'radio' || f.kind === 'select'
+                    ? 'requiredChoice'
+                    : 'required',
+            );
           }
           continue;
         }
@@ -136,6 +152,18 @@ export function buildSchema(spec: FormSpec) {
             if (!namesMatch(value, target)) fail(ctx, f.id, 'signatureMismatch');
             break;
           }
+
+          // Neither of these is typed by hand — one is minted by the browser and
+          // the other is returned by the upload endpoint — so a malformed value
+          // means the payload was assembled by something other than our form.
+          // Checked anyway, because that is exactly the case worth catching.
+          case 'paymentId':
+            if (!isApplicationId(value)) fail(ctx, f.id, 'paymentIdMissing');
+            break;
+
+          case 'receipt':
+            if (!isReceiptRef(value)) fail(ctx, f.id, 'receiptRequired');
+            break;
         }
       }
     });
@@ -159,6 +187,10 @@ export function normalizeValues(spec: FormSpec, values: FormValues): FormValues 
     if (f.kind === 'phone') out[f.id] = normalizePhone(raw);
     else if (f.kind === 'telegram') out[f.id] = normalizeTelegram(raw);
     else if (f.kind === 'email') out[f.id] = normalizeEmail(raw);
+    // Hyphenated and upper-cased, so the sheet holds the same string the
+    // applicant was shown and typed into their bank app.
+    else if (f.kind === 'paymentId') out[f.id] = formatApplicationId(raw);
+    else if (f.kind === 'receipt') out[f.id] = raw.trim().toUpperCase();
     else out[f.id] = raw.trim();
   }
 

@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn';
  *
  * Three of the four photographs are near-black — the Day 1 frame is 86.7%
  * #100D0C and Day 3 is 86.1% #0D0B0D. Dropped straight onto a page they read as
- * underexposed accidents. Framed in a warm mat with a butter hairline and a
+ * underexposed accidents. Framed in a warm mat with a orchid hairline and a
  * three-layer shadow whose outermost ring is a warm bloom rather than a grey
  * blur, the same frames read as deliberately lit night photography.
  *

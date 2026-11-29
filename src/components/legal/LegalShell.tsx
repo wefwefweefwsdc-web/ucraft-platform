@@ -34,7 +34,7 @@ export async function LegalShell({
           <Reveal>
             <header>
               <p className="eyebrow text-ink-600">{eyebrow}</p>
-              <span className="hairline-gold mt-3" />
+              <span className="hairline-accent mt-3" />
               <h1 className="text-h1 mt-5 font-display">{title}</h1>
               {meta ? <p className="mt-4 text-[0.8125rem] text-sand-600">{meta}</p> : null}
             </header>
@@ -44,7 +44,7 @@ export async function LegalShell({
             <div className="mt-10">{children}</div>
           </Reveal>
 
-          <IkatDivider className="mt-16 text-butter-400" />
+          <IkatDivider className="mt-16 text-orchid-400" />
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-[0.875rem]">
             <Link href="/" className="link-underline font-semibold text-ink-600">

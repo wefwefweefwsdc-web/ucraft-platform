@@ -84,6 +84,7 @@ function ReviewRow({
 }) {
   const { t: L } = useL();
   const tf = useTranslations('form.field');
+  const tp = useTranslations('form.payment');
 
   if (field.kind === 'consent') {
     const agreed = value === true;
@@ -110,6 +111,31 @@ function ReviewRow({
   let display = raw;
   if ((field.kind === 'select' || field.kind === 'radio') && raw) {
     display = L(field.options.find((o) => o.en === raw)) || raw;
+  }
+
+  /**
+   * The receipt holds a reference, not a filename.
+   *
+   * The file left the device the moment it was chosen and is already sitting in
+   * the operators' chat; what stays in the form is `RCP-4K7M`. Printed bare
+   * under "Payment confirmation" that reads like a truncated filename, and an
+   * applicant checking their answers one last time needs to know the upload
+   * worked, not decode a token. So: say it arrived, and keep the reference
+   * beside it — it is what the team quotes back when something needs matching.
+   */
+  if (field.kind === 'receipt' && raw) {
+    return (
+      <div className="grid gap-1 px-5 py-3.5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-5">
+        <dt className="text-[0.8125rem] leading-snug font-semibold text-sand-600">
+          {L(field.label)}
+        </dt>
+        <dd className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem]">
+          <CheckIcon size={16} className="shrink-0 text-jade-500" />
+          <span className="font-semibold text-ink-900">{tp('receiptDone')}</span>
+          <span className="tnum font-mono text-[0.875rem] text-sand-600">{raw}</span>
+        </dd>
+      </div>
+    );
   }
 
   return (

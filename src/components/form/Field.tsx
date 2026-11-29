@@ -9,11 +9,17 @@ import { TextControl, DateControl, AgeControl } from './fields/TextControls';
 import { TextareaControl } from './fields/TextareaControl';
 import { SelectControl, RadioControl } from './fields/ChoiceControls';
 import { ConsentControl, ProseBlock } from './fields/ConsentControl';
+import { PaymentIdPanel } from './fields/PaymentIdPanel';
+import { ReceiptUpload } from './fields/ReceiptUpload';
 
 export function Field({ field }: { field: FieldSpec }) {
   switch (field.kind) {
     case 'prose':
       return <ProseBlock field={field} />;
+    case 'paymentId':
+      return <PaymentIdPanel field={field} />;
+    case 'receipt':
+      return <ReceiptUpload field={field} />;
     case 'textarea':
       return <TextareaControl field={field} />;
     case 'select':
@@ -86,6 +92,8 @@ export function FieldGrid({
           field.kind === 'consent' ||
           field.kind === 'textarea' ||
           field.kind === 'radio' ||
+          field.kind === 'paymentId' ||
+          field.kind === 'receipt' ||
           field.width !== 'half';
 
         return (

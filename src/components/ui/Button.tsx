@@ -4,13 +4,16 @@ import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
 
 /**
- * Inverted CTA hierarchy: gold is primary, blue is secondary.
+ * Inverted CTA hierarchy: the light tint is primary, the outline is secondary.
  *
- * This is forced by contrast, not taste. White on the brand blue #3E82AD is
- * 4.20:1 — under the 4.5:1 floor for body-sized text — and white on the brand
- * yellow #FFEDA2 is 1.17:1, which is functionally invisible. The only pairing
- * that clears AAA is ink-950 text on butter-300, at 12.66:1. So the yellow
- * becomes the button and the blue becomes the outline.
+ * This is forced by contrast, not taste. The obvious purple button — the logo's
+ * own #601B60 with white text — measures 11.5:1 on the cream day register and
+ * 1.62:1 on the night one, so it would be a strong button everywhere except the
+ * hero, which is the single place the primary CTA has to work. orchid-300 with
+ * ink-950 text is 9.89:1 and holds on both registers, so there is one primary
+ * button rather than two that have to be chosen correctly at each call site.
+ *
+ * White on orchid-200 is 1.46:1 and never appears.
  */
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'onNight';
@@ -25,15 +28,15 @@ const BASE =
 const VARIANTS: Record<Variant, string> = {
   // 12.66:1
   primary:
-    'bg-butter-300 text-ink-950 shadow-[0_1px_2px_rgba(28,24,18,.14),0_10px_28px_-10px_rgba(185,133,28,.55)] ' +
-    'hover:bg-butter-200 hover:shadow-[0_2px_6px_rgba(28,24,18,.16),0_16px_38px_-12px_rgba(185,133,28,.6)] hover:-translate-y-0.5',
+    'bg-orchid-300 text-ink-950 shadow-[0_1px_2px_rgba(28,24,18,.14),0_10px_28px_-10px_rgba(96,27,96,.55)] ' +
+    'hover:bg-orchid-200 hover:shadow-[0_2px_6px_rgba(28,24,18,.16),0_16px_38px_-12px_rgba(96,27,96,.6)] hover:-translate-y-0.5',
   // Outline, never filled — see note above.
   secondary:
     'border border-ink-500/45 text-ink-700 bg-transparent hover:bg-ink-500/8 hover:border-ink-500/70',
   ghost: 'text-ink-700 hover:bg-ink-950/6',
   // For the night register: light-on-dark outline.
   onNight:
-    'border border-butter-200/45 text-butter-100 bg-transparent hover:bg-butter-200/12 hover:border-butter-200/80',
+    'border border-orchid-200/45 text-orchid-100 bg-transparent hover:bg-orchid-200/12 hover:border-orchid-200/80',
 };
 
 const SIZES: Record<Size, string> = {

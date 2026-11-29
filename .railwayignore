@@ -1,0 +1,9 @@
+# A plain `railway up` from this folder would upload everything git does not
+# ignore to the production service: CAMP BOT with its credentials, the
+# organiser's originals, registrations made locally. This file empties such an
+# upload, so it fails.
+#
+# Deploy with `npm run railway:deploy`. It uploads a staged copy from a folder
+# outside this one, and Railway reads this file only in the folder it uploads
+# (and above it), so the copy is unaffected. See deploy/README.md §12.
+*

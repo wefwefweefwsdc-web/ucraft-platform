@@ -38,7 +38,7 @@ export async function generateMetadata({
  * binds (Article 23.7: Uzbek), because a reader on /en is reading a translation
  * and should know that before relying on a clause. The second introduces the fee
  * figures, which are not in the Offer at all — the Offer sets the rules for the
- * application fee without naming an amount, so 70,000 UZS and USD 199 come from
+ * application fee without naming an amount, so 70,000 UZS and USD 130 come from
  * the application forms and are presented as what they are.
  */
 export default async function OfferPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -52,7 +52,7 @@ export default async function OfferPage({ params }: { params: Promise<{ locale: 
 
   return (
     <LegalShell eyebrow={t('eyebrow')} title={doc.title} meta={doc.subtitle}>
-      <div className="rounded-[16px] border-2 border-butter-300 bg-butter-100 p-6 sm:p-7">
+      <div className="rounded-[16px] border-2 border-orchid-300 bg-orchid-100 p-6 sm:p-7">
         <h2 className="font-display text-[1.0625rem] font-semibold text-ink-900">
           {t('noticeTitle')}
         </h2>

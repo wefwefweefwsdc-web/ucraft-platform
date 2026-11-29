@@ -61,7 +61,7 @@ export function ProseBlock({ field }: { field: ProseField }) {
 
   if (field.tone === 'note') {
     return (
-      <div className="rounded-[10px] border border-butter-400/50 bg-butter-100/60 px-4 py-3.5">
+      <div className="rounded-[10px] border border-orchid-400/50 bg-orchid-100/60 px-4 py-3.5">
         {lines.map((line) => (
           <p key={line} className="text-[0.9375rem] leading-relaxed text-sand-800">
             {line}

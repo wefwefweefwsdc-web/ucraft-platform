@@ -1,0 +1,44 @@
+# What a Docker build of this site may see. The build needs package*.json, the
+# root configs, src/, public/ and scripts/scan-videos.mjs (the prebuild step).
+# Everything excluded below is a secret, somebody's personal data, a build
+# artefact, or another project. `npm run railway:deploy` already uploads only a
+# staged allowlist; these rules are the second lock, for a build started from
+# the repository itself.
+
+# Secrets, at any depth
+**/.env
+**/.env.*
+!.env.example
+**/*.env
+**/*.pem
+**/*service-account*.json
+deploy/*-KEY.txt
+
+# Personal data: Grant Fest registrations, Click transactions, CSV exports
+data
+**/grantfest*.jsonl
+**/grantfest*.jsonl.*
+**/grantfest*.csv
+
+# Other projects and raw source material. CAMP BOT keeps its own credentials,
+# and assets/source holds the organiser's unaudited originals.
+CAMP BOT
+assets
+
+# Recreated by the build
+node_modules
+.next
+out
+build
+**/*.tsbuildinfo
+next-env.d.ts
+src/config/videos.generated.ts
+
+# Not needed to build
+.git
+deploy
+stage
+.stage
+standalone
+**/*.tar.gz
+**/*.tgz

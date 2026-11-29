@@ -11,10 +11,15 @@
  * safe: it never touches submitted rows and refuses to overwrite a populated
  * header it does not recognise.
  *
+ * Every column below is addressed by name against the header the sheet actually
+ * has, never by position. The team adds columns of their own — a "No" counter
+ * turned up at B on 7 August 2026 — and a script that assumed its own ordering
+ * silently applied every width, tint and lookup one column to the left.
+ *
  * What it builds:
  *
- *  - **Applications** — 41 columns, frozen bold header, plain-text formatting on
- *    every column Sheets would otherwise eat (see TEXT_COLUMNS), and a duplicate
+ *  - **Applications** — frozen bold header, plain-text formatting on every
+ *    column Sheets would otherwise eat (see TEXT_COLUMNS), and a duplicate
  *    highlight on ApplicationID.
  *  - **Lookup** — the thing the team actually uses. One input cell, and the
  *    matching application laid out vertically as label/value pairs so it reads on
@@ -86,8 +91,23 @@ function readColumns() {
   const source = readFileSync(join(root, 'src', 'lib', 'sheetRow.ts'), 'utf8');
   const block = /export const SHEET_COLUMNS = \[([\s\S]*?)\n\] as const;/.exec(source);
   if (!block) fail('Could not find SHEET_COLUMNS in src/lib/sheetRow.ts.');
-  const columns = [...block[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+
+  /*
+   * Anchored to the start of a line and required to end in a comma, because the
+   * obvious /'([^']+)'/g does not survive prose. A doc comment inside the array
+   * that says "the operators' Telegram chat" leaves an unpaired apostrophe, and
+   * the loose pattern happily pairs it with the next quote it finds — which made
+   * the last column come back as ten lines of comment text. That is a heading
+   * this script would then have written into the sheet.
+   */
+  const columns = [...block[1].matchAll(/^\s*'([^']+)',\s*$/gm)].map((m) => m[1]);
   if (!columns.length) fail('SHEET_COLUMNS parsed empty.');
+
+  // Every entry is a bare identifier. Anything else means the pattern above has
+  // started matching prose again, and a wrong header is worse than no run.
+  const odd = columns.filter((name) => !/^[A-Za-z][A-Za-z0-9]*$/.test(name));
+  if (odd.length) fail(`SHEET_COLUMNS parsed something that is not a column name: ${odd.join(', ')}`);
+
   return columns;
 }
 
@@ -194,6 +214,8 @@ const COLUMN_WIDTHS = {
   Essay2: 320,
   Essay3: 320,
   Notes: 260,
+  PaymentStatus: 190, // "Receipt uploaded — verify" is the default state now
+  ReceiptRef: 110,
 };
 
 /* ── a1 helpers ───────────────────────────────────────────────────────────── */
@@ -226,7 +248,6 @@ if (!privateKey) fail('GOOGLE_PRIVATE_KEY_B64 is empty in .env.local.');
 // .env.local still tells you whether the two source files still parse.
 const COLUMNS = readColumns();
 const HOMOGLYPHS = readHomoglyphs();
-const LAST_COLUMN = columnLetter(COLUMNS.length - 1);
 
 if (!sheetId) {
   fail(
@@ -239,7 +260,9 @@ if (!sheetId) {
 
 console.log(`\n  Sheet   ${sheetId}`);
 console.log(`  As      ${clientEmail}`);
-console.log(`  Columns ${COLUMNS.length} (A–${LAST_COLUMN}) · ${HOMOGLYPHS.length} homoglyphs\n`);
+// Deliberately not "A–AP": where these land is decided by the sheet's own
+// header further down, and printing a range here would be a guess.
+console.log(`  Columns ${COLUMNS.length} named · ${HOMOGLYPHS.length} homoglyphs\n`);
 
 const token = await accessToken(clientEmail, privateKey);
 const meta = await call(token, `${API}/${sheetId}?fields=sheets.properties,properties.title`);
@@ -294,12 +317,68 @@ const appsId = appsSheet.properties.sheetId;
 const lookupId = bySheet.get('Lookup').properties.sheetId;
 
 /**
+ * The layout this run will address — the sheet's header, not ours.
+ *
+ * Written as `COLUMNS` positionally until 7 August 2026, when the admissions
+ * team inserted a "No" column at B through the Sheets UI. Everything downstream
+ * of that column moved one to the right, and every index in this file was
+ * suddenly pointing one cell short: the widths landed on the wrong columns, and
+ * the Lookup tab — which had `$B$2:$B` baked into an INDIRECT, so Sheets never
+ * rewrote it — started searching the "No" column and answering "Not found" for
+ * ids that were sitting right there.
+ *
+ * The team owns that spreadsheet and rearranging it is a reasonable thing to do
+ * with a spreadsheet. So the header is now the source of truth for *where*, and
+ * SHEET_COLUMNS only for *what*: every rule below resolves its column by name
+ * through `at()`, and columns we do not recognise are left exactly as they are.
+ */
+const liveHeader = (
+  await call(token, `${API}/${sheetId}/values/${encodeURIComponent(`${tab}!A1:BZ2`)}`)
+).values ?? [];
+const currentHeader = (liveHeader[0] ?? []).map((c) => String(c ?? '').trim());
+const hasRows = liveHeader.length > 1;
+
+const known = COLUMNS.filter((name) => currentHeader.includes(name)).length;
+const anchored = ['Timestamp', 'ApplicationID', 'Category'].every((n) => currentHeader.includes(n));
+const recognised = anchored && known >= COLUMNS.length - 4;
+
+if (currentHeader.length && !recognised && hasRows) {
+  fail(
+    `“${tab}” already holds data under a header this script does not recognise\n` +
+      `    (${known}/${COLUMNS.length} known columns, anchors ${anchored ? 'present' : 'missing'}).\n` +
+      `    Refusing to touch it. Point GOOGLE_SHEET_ID at an empty sheet, or clear\n` +
+      `    row 1 by hand if you are certain.`,
+  );
+}
+
+/*
+ * Recognised sheet: keep its order, and append anything it has no heading for.
+ * Fresh sheet: our order, from scratch.
+ */
+const LAYOUT = recognised
+  ? [...currentHeader, ...COLUMNS.filter((name) => !currentHeader.includes(name))]
+  : [...COLUMNS];
+
+/** Where a named column actually lives, or -1 if this sheet has no such column. */
+const at = (name) => LAYOUT.indexOf(name);
+const LAST_LIVE = columnLetter(LAYOUT.length - 1);
+
+if (recognised) {
+  const theirs = currentHeader.filter((n) => n && !COLUMNS.includes(n));
+  if (theirs.length) console.log(`  · leaving the team's own columns alone: ${theirs.join(', ')}`);
+}
+
+/**
  * Conditional-format rules address rows explicitly, so the grid has to be at
  * least this tall before a rule can mention its last row. Only ever grown —
  * shrinking a grid deletes whatever was in the rows that disappear.
+ *
+ * The same applies to width: a row one cell wider than the grid is rejected
+ * outright with "exceeds grid limits", which would take down every submission
+ * rather than just this script.
  */
 const ROWS = Math.max(2000, appsSheet.properties.gridProperties.rowCount ?? 0);
-const COLS = Math.max(COLUMNS.length, appsSheet.properties.gridProperties.columnCount ?? 0);
+const COLS = Math.max(LAYOUT.length, appsSheet.properties.gridProperties.columnCount ?? 0);
 
 /**
  * Pin the spreadsheet's locale before writing a single formula.
@@ -333,29 +412,56 @@ await call(token, `${API}/${sheetId}:batchUpdate`, {
 });
 console.log('  ✔ Locale pinned to en_US · time zone Asia/Tashkent');
 
-/* 2 · the header row. Refuse to stomp a sheet that already holds submissions
- *     under a header we did not write. */
-const existing = await call(
-  token,
-  `${API}/${sheetId}/values/${encodeURIComponent(`${tab}!A1:${LAST_COLUMN}2`)}`,
-);
-const currentHeader = existing.values?.[0] ?? [];
-const hasRows = (existing.values?.length ?? 0) > 1;
-
-if (currentHeader.length && currentHeader[1] !== 'ApplicationID' && hasRows) {
-  fail(
-    `“${tab}” already holds data under a header this script does not recognise.\n` +
-      `    Refusing to overwrite it. Point GOOGLE_SHEET_ID at an empty sheet, or\n` +
-      `    clear row 1 by hand if you are certain.`,
-  );
+/* 1b · widen the grid before anything is written into the new columns.
+ *
+ * A tab has a real column count, not just a used range. This one stopped at 42,
+ * exactly where the last heading sat, so writing the 43rd came back as "exceeds
+ * grid limits" — and so would appending an application row one cell wider than
+ * the grid. Section 3 sets the same property, but that runs after the header is
+ * written, which is already too late. */
+if (COLS > (appsSheet.properties.gridProperties.columnCount ?? 0)) {
+  await call(token, `${API}/${sheetId}:batchUpdate`, {
+    method: 'POST',
+    body: JSON.stringify({
+      requests: [
+        {
+          updateSheetProperties: {
+            properties: { sheetId: appsId, gridProperties: { columnCount: COLS } },
+            fields: 'gridProperties.columnCount',
+          },
+        },
+      ],
+    }),
+  });
+  console.log(`  ✔ Grid widened to ${COLS} columns`);
 }
 
-await call(
-  token,
-  `${API}/${sheetId}/values/${encodeURIComponent(`${tab}!A1`)}?valueInputOption=RAW`,
-  { method: 'PUT', body: JSON.stringify({ values: [COLUMNS] }) },
-);
-console.log(`  ✔ Header row written${hasRows ? ' (existing submissions left untouched)' : ''}`);
+/* 2 · the header row.
+ *
+ * On a recognised sheet this only fills in headings that are missing, at the end
+ * — never a wholesale rewrite of row 1. Rewriting it would delete the team's own
+ * columns and, worse, silently re-point every heading at a different column of
+ * data, because the rows underneath do not move when row 1 does. */
+const missingHeadings = LAYOUT.slice(currentHeader.length);
+
+if (!recognised) {
+  await call(
+    token,
+    `${API}/${sheetId}/values/${encodeURIComponent(`${tab}!A1`)}?valueInputOption=RAW`,
+    { method: 'PUT', body: JSON.stringify({ values: [LAYOUT] }) },
+  );
+  console.log('  ✔ Header row written');
+} else if (missingHeadings.length) {
+  const from = columnLetter(currentHeader.length);
+  await call(
+    token,
+    `${API}/${sheetId}/values/${encodeURIComponent(`${tab}!${from}1:${LAST_LIVE}1`)}?valueInputOption=RAW`,
+    { method: 'PUT', body: JSON.stringify({ values: [missingHeadings] }) },
+  );
+  console.log(`  ✔ Added missing heading(s): ${missingHeadings.join(', ')}`);
+} else {
+  console.log(`  ✔ Header already complete${hasRows ? ' (existing submissions left untouched)' : ''}`);
+}
 
 /* 3 · everything that makes the tab usable. */
 const format = [
@@ -375,7 +481,7 @@ const format = [
       cell: {
         userEnteredFormat: {
           backgroundColor: { red: 0.055, green: 0.114, blue: 0.173 }, // ink-950 #0E1D2C
-          textFormat: { bold: true, foregroundColor: { red: 1, green: 0.929, blue: 0.635 } }, // butter-200
+          textFormat: { bold: true, foregroundColor: { red: 1, green: 0.929, blue: 0.635 } }, // orchid-200
           verticalAlignment: 'MIDDLE',
         },
       },
@@ -394,7 +500,7 @@ const format = [
 ];
 
 for (const name of TEXT_COLUMNS) {
-  const index = COLUMNS.indexOf(name);
+  const index = at(name);
   if (index === -1) continue;
   format.push({
     repeatCell: {
@@ -406,7 +512,7 @@ for (const name of TEXT_COLUMNS) {
 }
 
 for (const [name, pixelSize] of Object.entries(COLUMN_WIDTHS)) {
-  const index = COLUMNS.indexOf(name);
+  const index = at(name);
   if (index === -1) continue;
   format.push({
     updateDimensionProperties: {
@@ -431,7 +537,7 @@ for (let i = existingRules - 1; i >= 0; i--) {
 // The range is bounded at ROWS rather than written as the open-ended $B$2:$B
 // that works fine when typed into the UI — through the API that form comes back
 // as "Invalid ConditionValue".
-const idIndex = COLUMNS.indexOf('ApplicationID');
+const idIndex = at('ApplicationID');
 const idCol = columnLetter(idIndex);
 format.push({
   addConditionalFormatRule: {
@@ -456,17 +562,50 @@ format.push({
   },
 });
 
-// Unpaid rows are the working queue; tint the whole row so the queue is visible
-// while scrolling rather than requiring a filter.
-const payIndex = COLUMNS.indexOf('PaymentStatus');
+/*
+ * The two states of the payment column, tinted so the queue is visible while
+ * scrolling rather than requiring a filter.
+ *
+ * Since 7 August 2026 the fee is paid before the form can be submitted, so
+ * every row arrives as "Receipt uploaded — verify": a file is waiting in the
+ * Telegram chat under the reference in ReceiptRef, and somebody has to match it
+ * against the bank statement. That is the work. The operator overwrites the
+ * cell with "Paid" when it checks out, which turns the row jade and takes it
+ * off the queue.
+ *
+ * Amber is the action item and jade is the done state — deliberately that way
+ * round. Before this change the default state was "Unpaid" with no tint at all,
+ * which was survivable when most rows were waiting on the applicant; now most
+ * rows are waiting on us.
+ */
+const payIndex = at('PaymentStatus');
+const payRange = [
+  { sheetId: appsId, startRowIndex: 1, startColumnIndex: payIndex, endColumnIndex: payIndex + 1 },
+];
 format.push({
   addConditionalFormatRule: {
     index: 1,
     rule: {
-      ranges: [{ sheetId: appsId, startRowIndex: 1, startColumnIndex: payIndex, endColumnIndex: payIndex + 1 }],
+      ranges: payRange,
       booleanRule: {
         condition: { type: 'TEXT_EQ', values: [{ userEnteredValue: 'Paid' }] },
         format: { backgroundColor: { red: 0.827, green: 0.945, blue: 0.886 } }, // jade tint
+      },
+    },
+  },
+});
+format.push({
+  addConditionalFormatRule: {
+    index: 2,
+    rule: {
+      ranges: payRange,
+      booleanRule: {
+        // TEXT_CONTAINS, not TEXT_EQ: the cell reads "Receipt uploaded —
+        // verify" with an em dash, and an operator retyping that by hand will
+        // not produce the same character. Matching the one word that carries
+        // the meaning survives being retyped.
+        condition: { type: 'TEXT_CONTAINS', values: [{ userEnteredValue: 'verify' }] },
+        format: { backgroundColor: { red: 1, green: 0.945, blue: 0.831 } }, // butter tint
       },
     },
   },
@@ -508,15 +647,41 @@ const normalize = `IFERROR(
  *
  * INDIRECT builds the reference from a string at evaluation time, so there is
  * nothing for Sheets to rewrite. Do not "simplify" these back.
+ *
+ * That immunity cuts both ways, and on 7 August 2026 it cut the wrong way. The
+ * id column was written as a literal `$B$2:$B`; when the team inserted a "No"
+ * column at B, every ordinary reference in the spreadsheet was updated and this
+ * one — being a string — was not. The Lookup tab went on searching column B,
+ * which now held row numbers, and answered "Not found" for ids that were in the
+ * sheet. It is derived from the live header now, like everything else here.
  */
-const DATA = `INDIRECT("'${tab}'!$A$2:$${LAST_COLUMN}")`;
-const ID_COLUMN = `INDIRECT("'${tab}'!$B$2:$B")`;
-const HEADERS = `INDIRECT("'${tab}'!$A$1:$${LAST_COLUMN}$1")`;
+const idColumnLetter = columnLetter(at('ApplicationID'));
+const DATA = `INDIRECT("'${tab}'!$A$2:$${LAST_LIVE}")`;
+const ID_COLUMN = `INDIRECT("'${tab}'!$${idColumnLetter}$2:$${idColumnLetter}")`;
+const HEADERS = `INDIRECT("'${tab}'!$A$1:$${LAST_LIVE}$1")`;
+
+/**
+ * Which cell of the card proves a row was found.
+ *
+ * The card starts at row 5 and runs down: A holds the headings transposed, B the
+ * matching row's values. So a heading at index n renders at B(5 + n).
+ *
+ * It has to be the ApplicationID cell specifically, and that is the whole point
+ * of computing it. This was hard-coded to $B$6 — the second heading — which was
+ * ApplicationID until the "No" column pushed it to third. B6 then held the No
+ * value, which is blank on every row the API writes, so the card would display
+ * the applicant in full while the status line above it read "Not found". The
+ * status line is the part an operator reads out on a call.
+ *
+ * ApplicationID is the only cell that cannot be blank in a row that matched: it
+ * is what was matched on.
+ */
+const foundCell = `$B$${5 + at('ApplicationID')}`;
 
 const lookupValues = [
   ['Application ID', '', '', '', '', '', '', 'from', 'to'],
   ['Normalized', `=IF($B$1="","",${normalize})`],
-  ['Status', `=IF($B$1="","Type or paste an Application ID into B1",IF($B$6="","✖  Not found — check the ID","✔  Found"))`],
+  ['Status', `=IF($B$1="","Type or paste an Application ID into B1",IF(${foundCell}="","✖  Not found — check the ID","✔  Found"))`],
   [],
   [
     `=IFERROR(TRANSPOSE(${HEADERS}),"")`,
@@ -560,7 +725,7 @@ await call(token, `${API}/${sheetId}:batchUpdate`, {
             userEnteredFormat: {
               numberFormat: { type: 'TEXT' },
               textFormat: { bold: true, fontSize: 16 },
-              backgroundColor: { red: 1, green: 0.969, blue: 0.847 }, // butter-100
+              backgroundColor: { red: 1, green: 0.969, blue: 0.847 }, // orchid-100
               borders: {
                 top: { style: 'SOLID_MEDIUM' },
                 bottom: { style: 'SOLID_MEDIUM' },

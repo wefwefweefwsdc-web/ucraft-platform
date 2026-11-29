@@ -70,8 +70,8 @@
     "badge": "Limited Places",
     "tagline": "For applicants who want to secure a place by covering the program fee themselves.",
     "feeLabel": "Application fee",
-    "feeValue": "None",
-    "feeNote": "Program fee of USD 199 is payable only after an Offer of Admission",
+    "feeValue": "$130",
+    "feeNote": "non-refundable · paid after you submit",
     "cta": "Apply for Self-Funded",
     "included": [
       "Accommodation",
@@ -84,7 +84,7 @@
     ],
     "excluded": ["Transportation to and from Bukhara"],
     "formNote": "The shortest form: 12 questions, two essays of 150–250 words, and nine declarations.",
-    "caveat": "The Program Fee is USD 199, or its equivalent in Uzbek Soums at the applicable exchange rate. Shortlisted applicants are invited to an online or offline interview; final admission decisions are made after the interview process. The fee is due within the deadline communicated by the Organizer in order to confirm participation."
+    "caveat": "The Application Fee is USD 130, or its equivalent in Uzbek Soums at the applicable exchange rate, and is non-refundable. Shortlisted applicants are invited to an online or offline interview; final admission decisions are made after the interview process. Paying the fee does not guarantee an interview, admission or participation."
   },
   "chooser": {
     "title": "Choose your application category",

@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import heroImg from '@/assets/images/hero.jpg';
 import { ButtonLink } from '@/components/ui/Button';
 import { IkatDiamond } from '@/components/ui/Ikat';
-import { camp } from '@/config/camp';
+import { camp, campDateRange, registrationClosed } from '@/config/camp';
 
 /**
  * Night register, full bleed.
@@ -23,6 +23,15 @@ import { camp } from '@/config/camp';
 export async function Hero() {
   const t = await getTranslations('home.hero');
   const c = await getTranslations('common');
+  const locale = await getLocale();
+
+  // The strip's third item was "4 days". That number is already the first two
+  // words of the headline directly above it, so spending a slot on it said
+  // nothing twice — while the question it left unanswered ("which four days?")
+  // is the one that decides whether someone can come at all. With the dates
+  // confirmed the slot earns its place; without them it falls back rather than
+  // leaving a gap.
+  const dates = campDateRange(locale);
 
   return (
     <section className="register-night grain relative isolate overflow-hidden">
@@ -42,7 +51,7 @@ export async function Hero() {
             strip sit. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,29,44,.40)_0%,rgba(14,29,44,.62)_46%,rgba(14,29,44,.92)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,14,31,.40)_0%,rgba(23,14,31,.62)_46%,rgba(23,14,31,.92)_100%)]"
         />
         {/* Horizontal, and this is the one that makes the composition work.
             The headline is left-aligned and the fire is dead centre in the
@@ -54,7 +63,7 @@ export async function Hero() {
             display type sits on, and let the right half keep the fire and the
             ring of people at full strength. The script "Bukhara" lands just
             where the glow starts, which is the one place on the page where
-            butter-200 type and a real flame are the same colour.
+            orchid-200 type and a real flame are the same colour.
 
             There is deliberately no warm bloom layer any more. The old one
             invented a light source for a photograph that had none; this frame
@@ -62,12 +71,12 @@ export async function Hero() {
             into fog — it stopped reading as fire at all. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,29,44,.58)_0%,rgba(14,29,44,.34)_38%,transparent_72%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,14,31,.58)_0%,rgba(23,14,31,.34)_38%,transparent_72%)]"
         />
       </div>
 
       <div className="container-page relative z-10 flex min-h-[clamp(38rem,92svh,54rem)] flex-col justify-end pt-32 pb-16 sm:pb-20">
-        <p className="eyebrow flex items-center gap-3 text-butter-200">
+        <p className="eyebrow flex items-center gap-3 text-orchid-200">
           <IkatDiamond size={12} />
           {t('eyebrow')}
         </p>
@@ -79,7 +88,7 @@ export async function Hero() {
           <br />
           <span className="inline-flex flex-wrap items-baseline gap-x-4">
             {t('titleLine3')}{' '}
-            <span className="font-script text-butter-200 text-[1.12em] leading-none font-normal">
+            <span className="font-script text-orchid-200 text-[1.12em] leading-none font-normal">
               {t('script')}
             </span>
           </span>
@@ -88,25 +97,29 @@ export async function Hero() {
         <p className="text-lead mt-7 max-w-[54ch] font-normal text-ink-100/85">{t('lead')}</p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
+          {/* Still the primary, still gold. Here the loud element is doing
+              the opposite of the header's job: this is the first thing anyone
+              sees on the site, and the news that registration has closed is
+              exactly what belongs in the position that carries the most weight. */}
           <ButtonLink href="/apply" size="lg">
-            {t('primaryCta')}
+            {registrationClosed ? c('actions.closed') : t('primaryCta')}
           </ButtonLink>
           <ButtonLink href="/#categories" variant="onNight" size="lg">
             {t('secondaryCta')}
           </ButtonLink>
         </div>
 
-        <ul className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-butter-200/22 pt-6 text-[0.9375rem] font-semibold text-ink-100/80">
+        <ul className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-orchid-200/22 pt-6 text-[0.9375rem] font-semibold text-ink-100/80">
           <li>{c('eligibility.ages', { min: camp.ageMin, max: camp.ageMax })}</li>
-          <li aria-hidden="true" className="text-butter-200/45">
+          <li aria-hidden="true" className="text-orchid-200/45">
             ·
           </li>
           <li>{c('eligibility.residence')}</li>
-          <li aria-hidden="true" className="text-butter-200/45">
+          <li aria-hidden="true" className="text-orchid-200/45">
             ·
           </li>
-          <li>{c('eligibility.duration', { days: camp.durationDays })}</li>
-          <li aria-hidden="true" className="text-butter-200/45">
+          <li>{dates ?? c('eligibility.duration', { days: camp.durationDays })}</li>
+          <li aria-hidden="true" className="text-orchid-200/45">
             ·
           </li>
           <li>{c('eligibility.language')}</li>

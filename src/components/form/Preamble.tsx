@@ -30,7 +30,7 @@ export function Preamble({
   return (
     <div className="rounded-[16px] border border-sand-200 bg-sand-0 p-6 shadow-[var(--shadow-card)] sm:p-8">
       <p className="eyebrow text-ink-600">{L(spec.name)}</p>
-      <span className="hairline-gold mt-3" />
+      <span className="hairline-accent mt-3" />
       <h1 className="text-h2 mt-5 font-display">{t('heading')}</h1>
 
       <div className="mt-5 space-y-3.5">

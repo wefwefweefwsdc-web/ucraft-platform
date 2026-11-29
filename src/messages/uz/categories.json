@@ -70,8 +70,8 @@
     "badge": "Cheklangan o'rinlar",
     "tagline": "Dastur to'lovini o'zi qoplab, o'rinni kafolatlamoqchi bo'lgan ariza beruvchilar uchun.",
     "feeLabel": "Ariza yig'imi",
-    "feeValue": "Yo'q",
-    "feeNote": "199 AQSh dollari miqdoridagi dastur to'lovi faqat qabul taklifi olingandan keyin to'lanadi",
+    "feeValue": "$130",
+    "feeNote": "qaytarilmaydi · ariza yuborilgandan keyin to'lanadi",
     "cta": "O'z hisobidan ishtirok etish uchun ariza berish",
     "included": [
       "Turar joy",
@@ -84,7 +84,7 @@
     ],
     "excluded": ["Buxoroga borish va qaytish yo'l xarajatlari"],
     "formNote": "Eng qisqa anketa: 12 ta savol, 150–250 so'zdan ikkita insho va to'qqizta bayonot.",
-    "caveat": "Dastur to'lovi 199 AQSh dollarini yoki amaldagi kurs bo'yicha uning so'mdagi ekvivalentini tashkil etadi. Saralashdan o'tgan ariza beruvchilar onlayn yoki oflayn suhbatga taklif qilinadi; yakuniy qabul qarorlari suhbatdan keyin qabul qilinadi. To'lov ishtirokni tasdiqlash uchun Tashkilotchi ma'lum qilgan muddat ichida amalga oshirilishi lozim."
+    "caveat": "Ariza yig'imi 130 AQSh dollarini yoki amaldagi kurs bo'yicha uning so'mdagi ekvivalentini tashkil etadi va qaytarilmaydi. Saralashdan o'tgan ariza beruvchilar onlayn yoki oflayn suhbatga taklif qilinadi; yakuniy qabul qarorlari suhbatdan keyin qabul qilinadi. To'lovni amalga oshirish suhbat, qabul yoki ishtirokni kafolatlamaydi."
   },
   "chooser": {
     "title": "Ariza toifangizni tanlang",

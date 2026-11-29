@@ -59,7 +59,7 @@ export function OfferContents({ doc, label }: { doc: OfferDoc; label: string }) 
       <h2 id="offer-contents" className="eyebrow text-ink-600">
         {label}
       </h2>
-      <span className="hairline-gold mt-3" />
+      <span className="hairline-accent mt-3" />
       <ol className="mt-5 space-y-1.5">
         {doc.chapters.map((chapter, i) => (
           <li key={chapterId(i)} className="text-[0.875rem] leading-[1.6]">

@@ -20,23 +20,23 @@ export function SectionHeading({
   title: ReactNode;
   lead?: ReactNode;
   align?: 'left' | 'center';
-  tone?: 'day' | 'night' | 'butter';
+  tone?: 'day' | 'night' | 'orchid';
   className?: string;
   id?: string;
 }) {
   const centered = align === 'center';
 
   const eyebrowTone =
-    tone === 'night' ? 'text-butter-200' : tone === 'butter' ? 'text-ink-800' : 'text-ink-600';
+    tone === 'night' ? 'text-orchid-200' : tone === 'orchid' ? 'text-ink-800' : 'text-ink-600';
   const leadTone =
-    tone === 'night' ? 'text-ink-100/75' : tone === 'butter' ? 'text-ink-900/80' : 'text-sand-700';
+    tone === 'night' ? 'text-ink-100/75' : tone === 'orchid' ? 'text-ink-900/80' : 'text-sand-700';
 
   return (
     <div className={cn(centered && 'flex flex-col items-center text-center', className)}>
       {eyebrow ? (
         <>
           <p className={cn('eyebrow', eyebrowTone)}>{eyebrow}</p>
-          <span className={cn('hairline-gold mt-3', centered && 'mx-auto')} />
+          <span className={cn('hairline-accent mt-3', centered && 'mx-auto')} />
         </>
       ) : null}
 

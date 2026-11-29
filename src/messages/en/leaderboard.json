@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Referral leaderboard — UCraft Bukhara Camp 2026",
+    "description": "Standings for the UCraft Bukhara Camp referral contest. Invite friends through @ucraftcampbot and climb the board as each invite is confirmed."
+  },
+  "page": {
+    "title": "Leaderboard",
+    "deadline": "The contest closes {date} (GMT+5)",
+    "updated": "Updated {time} Tashkent time",
+    "staleTitle": "These numbers may be a few minutes old",
+    "staleBody": "The board last refreshed at {time} Tashkent time. It normally updates every minute, so read what follows as the last known state rather than as live.",
+    "preliminaryTitle": "Preliminary results",
+    "preliminaryBody": "The contest has closed, but this is not the final list. Every invite still on hold is settled by the anti-fraud sweep at 00:00 on 25 August, Tashkent time, and places can move until it has finished."
+  },
+  "you": {
+    "eyebrow": "Your place",
+    "referrals": "Confirmed invites",
+    "inPrize": "You are in the top {prize} — the prize places. Hold it.",
+    "behind": "You are {gap, plural, one {# invite} other {# invites}} short of place {prize}.",
+    "tied": "You have as many invites as place {prize}. A tie goes to whoever registered first, so one more confirmed invite is what puts you clear.",
+    "moves": "Places are not fixed. The bot takes an invite back when the account behind it turns out to be dead or has unsubscribed, so a count can fall as well as rise.",
+    "noneTitle": "You are not on the board yet",
+    "noneBody": "Nothing has been confirmed under your code so far. Every friend who joins through your link and stays subscribed to the channels counts as one invite — that is all it takes to appear here.",
+    "unknownCode": "We could not match that code to a participant. Opening this page from the Liderlar button inside the bot always brings the right one.",
+    "openBot": "Get my invite link"
+  },
+  "board": {
+    "heading": "Standings",
+    "cutoff": "Prize cut-off — top {prize}",
+    "you": "You",
+    "seatsOpen": "{taken} of the {prize} prize places are taken. The rest are still empty.",
+    "emptyTitle": "Nobody has a confirmed invite yet",
+    "emptyBody": "The board is empty because the contest has only just started, not because it is broken. The first person to have one invite confirmed goes straight to the top of this page.",
+    "noDataTitle": "The board is being updated",
+    "noDataBody": "The standings are sent over from the bot once a minute and this page has not received them yet — usually because the site restarted moments ago. The contest itself is running normally. Refresh in a minute, or check your own position in the bot.",
+    "openBot": "Open the bot",
+    "backHome": "Back to the camp page",
+    "searchLabel": "Search the board",
+    "searchPlaceholder": "Name or place…",
+    "searchClear": "Clear the search",
+    "searchCount": "{count, plural, one {# match} other {# matches}}",
+    "searchEmpty": "Nobody on the board matches “{query}”.",
+    "invitesLabel": "Invites",
+    "loadMore": "Show more",
+    "scrollTop": "Back to the top"
+  }
+}

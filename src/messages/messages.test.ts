@@ -40,8 +40,61 @@ function leaves(value: Json, path = '', out = new Map<string, string>()): Map<st
   return out;
 }
 
+/**
+ * The ICU argument names in a message, ignoring plural and select branches.
+ *
+ * This was `/\{(\w+)\}/g`, which is wrong in both directions. It reported the
+ * branch label in `{count, plural, one {yesterday} other {# days ago}}` as an
+ * argument named "yesterday" — so an English message could not use a one-word
+ * branch without failing against a Russian one that used two. And because
+ * `{count, plural, …}` never matches `\{\w+\}` at all, it found *no* arguments
+ * in any plural message, which is precisely where a translator is most likely
+ * to drop one. The check silently covered the easy cases and skipped the hard.
+ *
+ * So: walk the braces. A `{name}` or `{name, type, …}` contributes `name`, and
+ * for plural/select we recurse into the branch bodies only, where nested
+ * arguments are real and branch labels are not.
+ */
 function placeholders(text: string): string[] {
-  return [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+  const out: string[] = [];
+
+  /** The index just past the `}` matching the `{` at `open`. */
+  const close = (s: string, open: number) => {
+    let depth = 1;
+    let i = open + 1;
+    while (i < s.length && depth > 0) {
+      if (s[i] === '{') depth++;
+      else if (s[i] === '}') depth--;
+      i++;
+    }
+    return i;
+  };
+
+  const scan = (s: string) => {
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] !== '{') continue;
+      const end = close(s, i);
+      const inner = s.slice(i + 1, end - 1);
+      i = end - 1;
+
+      const m = inner.match(/^\s*(\w+)\s*(?:,\s*(\w+)([\s\S]*))?$/);
+      if (!m) continue;
+      out.push(m[1]);
+
+      if (m[2] === 'plural' || m[2] === 'select' || m[2] === 'selectordinal') {
+        const rest = m[3] ?? '';
+        for (let j = 0; j < rest.length; j++) {
+          if (rest[j] !== '{') continue;
+          const branchEnd = close(rest, j);
+          scan(rest.slice(j + 1, branchEnd - 1));
+          j = branchEnd - 1;
+        }
+      }
+    }
+  };
+
+  scan(text);
+  return out.sort();
 }
 
 const NAMESPACES = readdirSync(join(MESSAGES_DIR, SOURCE))
@@ -87,4 +140,84 @@ describe('message catalogues', () => {
       });
     }
   }
+});
+
+/**
+ * The Self-Funded fee, in every language at once.
+ *
+ * On 6 August 2026 the organising team replaced a USD 199 Program Fee — due
+ * only after an Offer of Admission, with no application fee at the point of
+ * applying — with a USD 130 application fee on the same terms as the 70,000 UZS
+ * one: "Self funded Application fee ni yonida none yozmasdan $130 deb yozing."
+ *
+ * That figure appears in the category card, the FAQ, the landing page's fourth
+ * step, the legal fee summary, the consent items, the signed declaration and
+ * the payment page. Nine files times three languages, and a miss in any one of
+ * them is a different amount quoted to the same applicant on two screens.
+ *
+ * So this asserts the negative across the whole catalogue rather than checking
+ * the places I happened to remember. The old amount is a string that must not
+ * survive anywhere, in any language.
+ */
+describe('the Self-Funded fee', () => {
+  const ALL = NAMESPACES.flatMap((ns) =>
+    [SOURCE, ...TARGETS].map((l) => [`${l}/${ns}`, leaves(load(l, ns))] as const),
+  );
+
+  it('is quoted as $130 in all three languages', () => {
+    for (const locale of [SOURCE, ...TARGETS]) {
+      const categories = leaves(load(locale, 'categories'));
+      expect(categories.get('self.feeValue'), locale).toBe('$130');
+      // "None" was the previous value and is exactly what the team asked us to
+      // stop printing beside the Application fee label.
+      const none = leaves(load(locale, 'common')).get('labels.none');
+      expect(categories.get('self.feeValue'), locale).not.toBe(none);
+    }
+  });
+
+  it('never quotes the retired USD 199 program fee', () => {
+    for (const [file, messages] of ALL) {
+      const stale = [...messages].filter(([, text]) => text.includes('199'));
+      expect(stale, file).toEqual([]);
+    }
+  });
+
+  /**
+   * The category used to have a success page of its own that said no payment
+   * was due. Leaving it in the catalogue is how it finds its way back onto a
+   * screen; every category now gets the same panel.
+   */
+  it('has no leftover "nothing to pay" success branch', () => {
+    for (const locale of [SOURCE, ...TARGETS]) {
+      const payment = leaves(load(locale, 'payment'));
+      expect([...payment.keys()].filter((k) => k.startsWith('success.selfFunded')), locale).toEqual(
+        [],
+      );
+      // The amount is interpolated, because it differs by category.
+      expect(payment.get('success.paid'), locale).toContain('{amount}');
+    }
+  });
+
+  /**
+   * Since 7 August 2026 the fee is paid before the form can be submitted, so a
+   * countdown that starts at submission counts down to something that already
+   * happened. The clock and every string feeding it were deleted; this stops
+   * one reappearing in a single locale, where nobody would notice it.
+   */
+  it('quotes no payment window anywhere', () => {
+    const RETIRED = ['success.deadline', 'success.deadlineLabel', 'success.deadlineValue', 'success.deadlineExpired'];
+    for (const locale of [SOURCE, ...TARGETS]) {
+      const payment = leaves(load(locale, 'payment'));
+      expect([...payment.keys()].filter((k) => RETIRED.includes(k)), locale).toEqual([]);
+    }
+
+    // The Public Offer is excluded on purpose: it is the organiser's binding
+    // text, it is not ours to edit, and it sets no payment deadline anyway.
+    for (const [file, messages] of ALL) {
+      const stale = [...messages].filter(
+        ([, text]) => /24\s*(hours?|soat|час)/i.test(text),
+      );
+      expect(stale, file).toEqual([]);
+    }
+  });
 });

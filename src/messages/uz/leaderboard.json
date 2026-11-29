@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Taklif reytingi — UCraft Bukhara Camp 2026",
+    "description": "UCraft Bukhara Camp taklif tanlovi reytingi. @ucraftcampbot orqali do'stlaringizni taklif qiling va har bir tasdiqlangan taklif bilan reytingda ko'tarilib boring."
+  },
+  "page": {
+    "title": "Liderlar reytingi",
+    "deadline": "Tanlov yakunlanadi: {date} (GMT+5)",
+    "updated": "Yangilandi: {time} (Toshkent vaqti)",
+    "staleTitle": "Bu raqamlar bir necha daqiqa eskirgan bo'lishi mumkin",
+    "staleBody": "Reyting oxirgi marta {time} da yangilandi (Toshkent vaqti). Odatda u har daqiqada yangilanadi, shuning uchun quyidagi ma'lumotni jonli emas, oxirgi ma'lum holat sifatida o'qing.",
+    "preliminaryTitle": "Dastlabki natijalar",
+    "preliminaryBody": "Tanlov yakunlandi, lekin bu ro'yxat yakuniy emas. Tekshiruvda turgan takliflar 25-avgust kuni soat 00:00 da (Toshkent vaqti) yakuniy hisob-kitobdan o'tkaziladi va o'shangacha o'rinlar hali o'zgarishi mumkin."
+  },
+  "you": {
+    "eyebrow": "Sizning o'rningiz",
+    "referrals": "Tasdiqlangan takliflar",
+    "inPrize": "Siz TOP {prize} — sovrinli o'rinlar ichidasiz. Shu o'rinni ushlab turing.",
+    "behind": "{prize}-o'ringa chiqish uchun yana {gap} ta taklif kerak.",
+    "tied": "Sizda {prize}-o'rindagi ishtirokchi bilan bir xil miqdorda taklif bor. Takliflar teng bo'lganda avvalroq ro'yxatdan o'tgan ishtirokchi oldinda turadi, shuning uchun oldinga chiqish uchun yana bitta tasdiqlangan taklif kerak.",
+    "moves": "O'rinlar qat'iy emas. Akkaunt o'chirilsa yoki obunani bekor qilsa, bot o'sha taklifni hisobdan chiqaradi — shuning uchun takliflar soni ko'tarilishi ham, tushishi ham mumkin.",
+    "noneTitle": "Siz hali reytingda yo'qsiz",
+    "noneBody": "Hozircha kodingiz bo'yicha birorta ham taklif tasdiqlanmagan. Havolangiz orqali qo'shilgan va kanallarga obuna bo'lib qolgan har bir do'st — bitta taklif. Reytingda paydo bo'lish uchun shuning o'zi yetarli.",
+    "unknownCode": "Bu kod bo'yicha ishtirokchi topilmadi. Botdagi «Liderlar» tugmasi orqali kirsangiz, sahifa har doim to'g'ri kodni oladi.",
+    "openBot": "Havolamni olish"
+  },
+  "board": {
+    "heading": "Reyting",
+    "cutoff": "Sovrinli o'rinlar chegarasi — TOP {prize}",
+    "you": "Siz",
+    "seatsOpen": "{prize} ta sovrinli o'rindan {taken} tasi band. Qolganlari hali bo'sh.",
+    "emptyTitle": "Hali hech kimda tasdiqlangan taklif yo'q",
+    "emptyBody": "Reyting bo'sh, chunki tanlov endigina boshlandi — bu xatolik emas. Birinchi bo'lib bitta taklifi tasdiqlangan ishtirokchi shu sahifaning eng tepasiga chiqadi.",
+    "noDataTitle": "Reyting yangilanmoqda",
+    "noDataBody": "Reyting botdan har daqiqada yuboriladi va bu sahifa uni hali olmadi — odatda sayt yaqinda qayta ishga tushganida shunday bo'ladi. Tanlovning o'zi odatdagidek davom etmoqda. Bir daqiqadan so'ng sahifani yangilang yoki o'z o'rningizni botdan ko'ring.",
+    "openBot": "Botni ochish",
+    "backHome": "Lager sahifasiga qaytish",
+    "searchLabel": "Reytingdan qidirish",
+    "searchPlaceholder": "Ism yoki o'rin…",
+    "searchClear": "Qidiruvni tozalash",
+    "searchCount": "{count} ta mos keldi",
+    "searchEmpty": "«{query}» bo'yicha reytingda hech kim topilmadi.",
+    "invitesLabel": "Taklif",
+    "loadMore": "Ko'proq yuklash",
+    "scrollTop": "Yuqoriga qaytish"
+  }
+}

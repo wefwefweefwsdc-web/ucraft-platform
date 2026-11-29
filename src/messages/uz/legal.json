@@ -20,11 +20,11 @@
       },
       {
         "h": "Ariza yig'imi",
-        "p": "To'liq moliyalashtirilgan va qisman moliyalashtirilgan toifalar uchun ariza yig'imi 70 000 so'mni tashkil etadi. U faqat arizalarni qabul qilish va ko'rib chiqish uchun undiriladi hamda umumiy qoida sifatida qaytarilmaydi — qonun hujjatlarida talab qilingan yoki Tashkilotchi tomonidan alohida hal qilingan hollar bundan mustasno. O'z hisobidan toifasi bo'yicha ariza yig'imi yo'q. Ariza yig'im Tashkilotchi tomonidan qabul qilinib, tasdiqlanmaguncha ko'rib chiqilmaydi."
+        "p": "To'liq moliyalashtirilgan va qisman moliyalashtirilgan toifalar uchun ariza yig'imi 70 000 so'mni tashkil etadi. U faqat arizalarni qabul qilish va ko'rib chiqish uchun undiriladi hamda umumiy qoida sifatida qaytarilmaydi — qonun hujjatlarida talab qilingan yoki Tashkilotchi tomonidan alohida hal qilingan hollar bundan mustasno. O'z hisobidan toifasi uchun alohida ariza yig'imi belgilangan — u quyida keltirilgan. Ariza yig'im Tashkilotchi tomonidan qabul qilinib, tasdiqlanmaguncha ko'rib chiqilmaydi."
       },
       {
-        "h": "Dastur to'lovi (o'z hisobidan)",
-        "p": "O'z hisobidan toifasi uchun dastur to'lovi 199 AQSh dollarini yoki amaldagi kurs bo'yicha uning so'mdagi ekvivalentini tashkil etadi va faqat rasmiy qabul taklifidan so'ng, Tashkilotchi ma'lum qilgan muddat ichida to'lanadi."
+        "h": "Ariza yig'imi (o'z hisobidan)",
+        "p": "O'z hisobidan toifasi uchun ariza yig'imi 130 AQSh dollarini yoki amaldagi kurs bo'yicha uning so'mdagi ekvivalentini tashkil etadi. U ariza yuborilgandan so'ng, yuborish paytida beriladigan Ariza ID bo'yicha to'lanadi. U qaytarilmaydi hamda suhbat, qabul yoki ishtirokni kafolatlamaydi."
       },
       {
         "h": "Tanlov",
@@ -56,11 +56,11 @@
       },
       {
         "h": "Biz nimalarni to'playmiz",
-        "p": "Faqat anketa so'ragan ma'lumotlarni: ismingiz, tug'ilgan sanangiz, yoshingiz, jinsingiz, yashash hududingiz, anketa so'ragan hollarda fuqaroligingiz, telefon raqamingiz, Telegram foydalanuvchi nomingiz, elektron pochta manzilingiz, o'qish yoki ish joyingiz, ingliz tili darajangiz, yozma javoblaringiz va insholaringiz, o'zingiz aytishni istagan ovqatlanish yoki maxsus ehtiyojlaringiz, favqulodda holatda bog'lanadigan shaxsning ismi, u sizga kimligi va telefon raqami, media roziligi bo'yicha javobingiz hamda 18 yoshga to'lmagan bo'lsangiz, ota-onangiz yoki vasiyingizning ismi, u sizga kimligi va telefon raqami."
+        "p": "Faqat ariza formasi so‘ragan ma’lumotlar: ismingiz, tug‘ilgan sanangiz, yoshingiz, jinsingiz, yashash hududingiz, forma so‘ragan joyda fuqaroligingiz, telefon raqamingiz, Telegram username, e-pochtangiz, o‘qish yoki ish joyingiz, ingliz tili darajangiz, yozma javoblaringiz va esselaringiz, o‘zingiz aytishni istagan parhez yoki maxsus ehtiyojlaringiz, favqulodda aloqa shaxsining ismi, qarindoshligi va telefon raqami, media roziligi bo‘yicha javobingiz va — agar 18 yoshga to‘lmagan bo‘lsangiz — ota-onangiz yoki vasiyingizning ismi, qarindoshligi va telefon raqami. Ariza to‘lovi olinadigan toifalarda, bundan tashqari, to‘lov tasdig‘ini — bankdan olingan chek, screenshot yoki PDF — yuklaysiz."
       },
       {
         "h": "Biz ataylab to'plamaydigan ma'lumotlar",
-        "p": "Biz pasport yoki ID raqamlarini so'ramaymiz. Ushbu veb-saytga hujjat yoki to'lov skrinshotlarini yuklashni so'ramaymiz. IP-manzilingizni, brauzeringizni yoki reklama identifikatorlaringizni yozib olmaymiz, saytda uchinchi tomon analitikasi yoki kuzatuv skriptlari yo'q."
+        "p": "Biz pasport yoki ID raqamlarini so‘ramaymiz. IP-manzilingizni, brauzeringizni yoki reklama identifikatorlaringizni yozib olmaymiz, saytda uchinchi tomon analitikasi yoki kuzatuv skriptlari yo‘q. To‘lov tasdig‘ingiz bu veb-saytda saqlanmaydi: fayl serverimiz orqali qabul komandasining yopiq Telegram kanaliga o‘tadi va so‘ng o‘chiriladi. Bu yerda faqat RCP-4K7M kabi qisqa raqam qoladi — komanda chekingizni aynan shu orqali topadi."
       },
       {
         "h": "Nima uchun to'playmiz",
@@ -68,7 +68,7 @@
       },
       {
         "h": "Ular qayerga boradi",
-        "p": "Arizangiz faqat UCraft qabul jamoasi kira oladigan yopiq elektron jadvalda saqlanadi, jamoaning yopiq Telegram kanaliga esa bildirishnoma yuboriladi. Ular sotilmaydi, ijaraga berilmaydi va reklama beruvchilar bilan bo'lishilmaydi hamda qonun talab qilgan hollardan tashqari uchinchi shaxslarga berilmaydi."
+        "p": "Arizangiz faqat UCraft qabul komandasi kira oladigan yopiq jadvalda saqlanadi va komandaning yopiq Telegram kanaliga xabar yuboriladi. To‘lov tasdig‘ingiz ham aynan shu yopiq kanalga boradi, boshqa hech qayerga emas. Hech narsa sotilmaydi, ijaraga berilmaydi yoki reklama beruvchilarga berilmaydi va qonun talab qilgan hollardan tashqari uchinchi tomonlarga oshkor qilinmaydi."
       },
       {
         "h": "Qancha vaqt saqlaymiz",
@@ -88,7 +88,7 @@
       },
       {
         "h": "Cookie fayllar",
-        "p": "Ushbu sayt kuzatuv yoki reklama cookie fayllarini o'rnatmaydi. Til tanlovingiz va yuborilmagan ariza qoralamangiz o'z qurilmangizdagi brauzeringizda saqlanadi va siz «yuborish» tugmasini bosmaguningizcha hech qayerga jo'natilmaydi."
+        "p": "Bu sayt kuzatuv yoki reklama cookie-fayllarini o‘rnatmaydi. Til tanlovingiz va yuborilmagan ariza qoralamangiz o‘z qurilmangizdagi brauzeringizda saqlanadi, qoralama esa siz Submit tugmasini bosmaguningizcha hech qayerga yuborilmaydi. Undan oldin qurilmangizni tark etadigan yagona narsa — siz yuklashni tanlagan paytdagi to‘lov tasdig‘i."
       }
     ]
   },

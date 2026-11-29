@@ -30,7 +30,7 @@
   },
   "howToApply": {
     "eyebrow": "Qanday ishlaydi",
-    "title": "Boshidan oxirigacha to'rt qadam",
+    "title": "Lagerga boradigan yo'lingiz",
     "steps": [
       {
         "title": "Toifangizni tanlang",
@@ -41,16 +41,25 @@
         "body": "Javoblaringiz yozayotganingiz sayin shu qurilmada saqlanadi, shuning uchun uzilgan internet sizga insho qiymatiga tushmaydi."
       },
       {
-        "title": "Ariza ID raqamini oling",
-        "body": "Arizani yuborgan zahoti sayt sizga UCF-4K7M2Q kabi kodni ko'rsatadi. Uni saqlab qo'ying — biz sizni shu orqali topamiz."
+        "title": "Payment ID bilan to'lang",
+        "body": "Forma sizga UCF-4K7M2Q kabi kod beradi. 70 000 so'm o'tkazing va to'lov izohiga o'sha kodni yozing.",
+        "bodySelfFunded": "O'z hisobidan toifasidagilar bu bosqichni o'tkazib yuboradi: avval arizani yuborasiz, so'ng tasdiq sahifasida beriladigan Ariza ID bo'yicha 130 AQSh dollarini to'laysiz."
       },
       {
-        "title": "24 soat ichida to'lang",
-        "body": "70 000 so'm o'tkazing va to'lov izohiga Ariza ID raqamingizni yozing. Biz uni tekshiramiz va so'ng sizga qo'ng'iroq qilamiz.",
-        "bodySelfFunded": "O'z hisobidan ishtirok etuvchilar bu bosqichda hech narsa to'lamaydi."
+        "title": "Chekni yuklang va yuboring",
+        "body": "Chek, screenshot yoki PDF faylni formaga biriktiring. Fayl yuklanishi bilan Submit tugmasi faollashadi.",
+        "bodySelfFunded": "O'z hisobidan toifasidagilarda bu yerda yuklanadigan hech narsa yo'q — to'laganingizdan keyin chekni Ariza ID ingiz bilan Telegramda @ucraft911 ga yuboring."
+      },
+      {
+        "title": "Suhbat natijalari",
+        "body": "Saralangan nomzodlar qisqa suhbatga taklif qilinadi. Ariza bergan har bir kishi natijadan xabardor qilinadi."
+      },
+      {
+        "title": "Lagerda ko'rishguncha",
+        "body": "Qabul qilingan ishtirokchilarga tashkiliy ma'lumotlar yuboriladi va Buxoroda ko'rishamiz."
       }
     ],
-    "note": "Arizalar faqat ariza yig'imi kelib tushgani va tasdiqlangani sababli ko'rib chiqiladi. O'z hisobidan toifasi bo'yicha ariza yig'imi olinmaydi.",
+    "note": "Arizalar faqat ariza yig'imi kelib tushib, tasdiqlangandan keyin ko'rib chiqiladi.",
     "cta": "Ariza to'ldirishni boshlash"
   },
   "whereWhen": {
@@ -67,8 +76,11 @@
     "transportNote": "Buxoroga borish va qaytish yo'l xarajatlari faqat to'liq moliyalashtirilgan ishtirokchilar uchun qoplanadi. Qisman moliyalashtirilgan va o'z hisobidan ishtirok etuvchilar yo'l xarajatlarini o'zlari tashkil qiladi va qoplaydi."
   },
   "finalCta": {
+    "eyebrowClosed": "Qabul yakunlandi",
+    "titleClosed": "Ariza bergan har bir kishiga rahmat",
+    "leadClosed": "Arizalar qabuli yakunlandi. Har bir ariza o‘qib chiqilmoqda va biz siz ko‘rsatgan telefon raqami hamda Telegram orqali bog‘lanamiz.",
     "eyebrow": "Bitgina anketa qoldi",
-    "title": "Ikkinchi 2026-yil bo'lmaydi.",
+    "title": "Hamjamiyatimiz a'zosi bo'lish imkoniyatini boy bermang",
     "lead": "Uzunroq toifalar uchun anketa taxminan 40 daqiqa oladi. Javoblaringiz yozilgan sayin saqlanadi.",
     "primary": "Ariza berish",
     "secondary": "Telegramda yozing"

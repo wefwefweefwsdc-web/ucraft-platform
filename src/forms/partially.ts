@@ -5,6 +5,7 @@ import {
   YES_NO,
   englishLevelField,
   healthAndLogistics,
+  paymentStep,
   regionField,
 } from './shared';
 
@@ -32,6 +33,7 @@ export const partiallyFundedForm: FormSpec = {
   minutes: 30,
   idPrefix: 'UCP',
   hasApplicationFee: true,
+  feeTiming: 'beforeSubmit',
   preamble: [
     {
       en: 'Thank you for your interest in UCraft Bukhara Camp 2026.',
@@ -605,5 +607,10 @@ export const partiallyFundedForm: FormSpec = {
         },
       ],
     },
+
+    paymentStep({
+      prefix: 'UCP',
+      amount: { en: '70,000 UZS', uz: "70 000 so'm", ru: '70 000 сумов' },
+    }),
   ],
 };

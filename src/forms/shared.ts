@@ -1,4 +1,5 @@
-import type { FieldSpec, L, SelectField } from './types';
+import type { FieldSpec, L, SelectField, StepSpec } from './types';
+import type { IdPrefix } from '@/lib/applicationId';
 import { camp } from '@/config/camp';
 
 /**
@@ -251,6 +252,105 @@ export const GUARDIAN_FIELDS: FieldSpec[] = [
   },
 ];
 
+/**
+ * The payment step — the last thing before submitting, in all three forms.
+ *
+ * Added on 7 August 2026 at the organising team's instruction, and it inverts
+ * the order the application ran in until then. The old flow was: fill the form,
+ * submit, receive an Application ID, pay within 24 hours quoting it, then send
+ * the receipt to Telegram by hand. The new one is the team's own diagram —
+ * Payment ID → payment → upload the receipt → submit — with the ID shown inside
+ * the form and the receipt field required, so nobody can submit without having
+ * paid.
+ *
+ * What that buys the team is that every row in the sheet is a paid row. What it
+ * costs is a new failure mode with no equivalent before: somebody can now pay
+ * and then never submit, and their money arrives attached to an ID that matches
+ * no application. That is why the upload endpoint pings the operators at upload
+ * time rather than waiting for the submission, and why the receipt caption
+ * carries the payment ID and the phone number — so a payment without a form is
+ * still a person somebody can call.
+ *
+ * This is not transcribed from the .docx. The source documents describe the old
+ * order, and the organiser should reissue them; where a declaration in those
+ * documents states the old sequence in words, it has been amended in place
+ * rather than left to contradict the form it sits in.
+ */
+export function paymentStep(opts: {
+  prefix: IdPrefix;
+  /** The amount, already formatted for display — "USD 130", "70 000 UZS". */
+  amount: L;
+}): StepSpec {
+  return {
+    id: 'payment',
+    title: { en: 'Payment', uz: "To'lov", ru: 'Оплата' },
+    sourceHeading: {
+      en: 'PAYMENT & CONFIRMATION',
+      uz: "TO'LOV VA TASDIQLASH",
+      ru: 'ОПЛАТА И ПОДТВЕРЖДЕНИЕ',
+    },
+    intro: {
+      en: 'Your application is not sent until this is done. Pay the application fee using the Payment ID below, then upload your confirmation.',
+      uz: "Bu bajarilmaguncha arizangiz yuborilmaydi. Quyidagi Payment ID orqali ariza yig'imini to'lang, so'ng to'lov tasdig'ini yuklang.",
+      ru: 'Ваша заявка не будет отправлена, пока это не сделано. Оплатите регистрационный взнос, указав Payment ID ниже, затем загрузите подтверждение.',
+    },
+    fields: [
+      {
+        kind: 'prose',
+        id: 'paymentIntro',
+        body: [
+          {
+            en: `The application fee is ${opts.amount.en}. It is non-refundable, and paying it does not guarantee an interview, admission or participation.`,
+            uz: `Ariza yig'imi ${opts.amount.uz ?? opts.amount.en} ni tashkil etadi. U qaytarilmaydi va to'lovni amalga oshirish suhbat, qabul yoki ishtirokni kafolatlamaydi.`,
+            ru: `Регистрационный взнос составляет ${opts.amount.ru ?? opts.amount.en}. Он не возвращается, и его оплата не гарантирует интервью, зачисление или участие.`,
+          },
+          {
+            // "It is the only thing that connects your payment to this
+            // application" — true until 7 August 2026, false the moment a card
+            // was offered, and this is the sentence that renders immediately
+            // above the panel carrying the card. Several Uzbek apps have no
+            // description field at all for card-to-card, so an applicant on the
+            // path this site now recommends read an absolute they could not
+            // satisfy, three lines before being handed a card number.
+            //
+            // The ID stays the instruction — a transfer carrying it is matched
+            // without anyone being phoned. What is gone is the exclusivity, and
+            // the receipt below is not a consolation for losing it: it has been
+            // mandatory since the same day, and it is a real second link.
+            en: 'Put the Payment ID in the description or comment field of the transfer. Not every app has one — card-to-card often does not. If yours does not, pay anyway: the confirmation you upload below ties the payment to this application either way.',
+            uz: "Payment ID ni pul o'tkazmasining izoh yoki tavsif maydoniga yozing. Hamma ilovada ham bunday maydon yo'q — kartadan kartaga o'tkazmada ko'pincha bo'lmaydi. Agar sizda bo'lmasa, baribir to'lang: quyida yuklaydigan tasdig'ingiz to'lovni ushbu ariza bilan har holda bog'laydi.",
+            ru: 'Укажите Payment ID в поле описания или комментария к переводу. Такое поле есть не в каждом приложении — при переводе с карты на карту его часто нет. Если у вас его нет, всё равно оплатите: подтверждение, которое вы загрузите ниже, свяжет платёж с этой заявкой в любом случае.',
+          },
+        ],
+      },
+      {
+        kind: 'paymentId',
+        id: 'paymentId',
+        prefix: opts.prefix,
+        label: { en: 'Your Payment ID', uz: 'Sizning Payment ID', ru: 'Ваш Payment ID' },
+        required: true,
+        width: 'full',
+      },
+      {
+        kind: 'receipt',
+        id: 'receipt',
+        label: {
+          en: 'Payment confirmation',
+          uz: "To'lov tasdig'i",
+          ru: 'Подтверждение оплаты',
+        },
+        help: {
+          en: 'A receipt, screenshot or PDF from your bank app. Required — you cannot submit without it.',
+          uz: "Bank ilovangizdan olingan chek, skrinshot yoki PDF. Majburiy — usiz arizani yubora olmaysiz.",
+          ru: 'Чек, скриншот или PDF из вашего банковского приложения. Обязательно — без него отправить заявку нельзя.',
+        },
+        required: true,
+        width: 'full',
+      },
+    ],
+  };
+}
+
 export function ageFromDob(dob: unknown): number | null {
   if (typeof dob !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
   const [y, m, d] = dob.split('-').map(Number);
@@ -266,6 +366,35 @@ export function ageFromDob(dob: unknown): number | null {
     (ref.getUTCMonth() === birth.getUTCMonth() && ref.getUTCDate() < birth.getUTCDate());
   if (before) age -= 1;
   return age;
+}
+
+/**
+ * The `min`/`max` a native date picker should offer for date of birth, or nulls
+ * while the camp dates are unset.
+ *
+ * Deliberately derived from the same reference date as `ageFromDob` above,
+ * because its whole job is to agree with it. The naive bounds — subtract
+ * `ageMax + 1` years for the floor — are wrong by exactly one day: someone born
+ * that many years before the first day of camp has their birthday *on* it, so
+ * they are `ageMax + 1` when they arrive. The picker offered that date and the
+ * schema then refused it, with no explanation the applicant could act on. Hence
+ * the `+ 1` day on the floor.
+ *
+ * The ceiling needs no such adjustment: turning `ageMin` on the opening morning
+ * is eligible, so the bound is inclusive as-is.
+ */
+export function dobBounds(): { min?: string; max?: string } {
+  if (!camp.startDate) return {};
+
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const from = (years: number, plusDays = 0) => {
+    const d = new Date(`${camp.startDate}T00:00:00Z`);
+    d.setUTCFullYear(d.getUTCFullYear() - years);
+    d.setUTCDate(d.getUTCDate() + plusDays);
+    return iso(d);
+  };
+
+  return { min: from(camp.ageMax + 1, 1), max: from(camp.ageMin) };
 }
 
 export function isMinor(values: Record<string, unknown>): boolean {

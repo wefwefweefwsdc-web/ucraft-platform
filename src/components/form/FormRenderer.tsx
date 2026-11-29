@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
@@ -52,7 +52,7 @@ import { useL } from './useL';
 
 const AUTOSAVE_MS = 600;
 
-type SubmitError = 'generic' | 'rateLimited' | 'validationFailed';
+type SubmitError = 'generic' | 'rateLimited' | 'validationFailed' | 'staleClient' | 'closed';
 
 function emptyValues(spec: FormSpec): FormValues {
   const values: FormValues = {};
@@ -78,10 +78,13 @@ export function FormRenderer({ slug }: { slug: string }) {
   const tn = useTranslations('form.nav');
   const ts = useTranslations('form.submit');
   const td = useTranslations('form.draft');
+  const tp = useTranslations('form.payment');
   const { t: L } = useL();
 
   const schema = useMemo(() => buildSchema(spec), [spec]);
   const defaults = useMemo(() => emptyValues(spec), [spec]);
+  /** Every question this build of the form has. See the 409 branch in onValid. */
+  const knownIds = useMemo(() => new Set(allFields(spec).map((f) => f.id)), [spec]);
 
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema) as never,
@@ -111,6 +114,7 @@ export function FormRenderer({ slug }: { slug: string }) {
   const startedRef = useRef(started);
   const headingRef = useRef<HTMLDivElement>(null);
   const submittedRef = useRef(false);
+  const reloadingRef = useRef(false);
 
   useEffect(() => {
     stepRef.current = step;
@@ -197,7 +201,10 @@ export function FormRenderer({ slug }: { slug: string }) {
 
   useEffect(() => {
     function warn(event: BeforeUnloadEvent) {
-      if (submittedRef.current || !methods.formState.isDirty) return;
+      // `reloadingRef` is a reload we asked for, with the draft already written.
+      // Warning about it would put a "leave this page?" dialog in front of the
+      // one action that unsticks the applicant.
+      if (submittedRef.current || reloadingRef.current || !methods.formState.isDirty) return;
       event.preventDefault();
       // Browsers ignore custom text now, but returnValue is still what arms it.
       event.returnValue = '';
@@ -258,6 +265,20 @@ export function FormRenderer({ slug }: { slug: string }) {
     }
   }, [locale, methods, spec]);
 
+  /**
+   * Reload onto the current version of the form, keeping the answers.
+   *
+   * The draft is written synchronously first rather than left to the 600 ms
+   * autosave, which may still be pending on the last thing they typed, and the
+   * unload warning is suppressed because this navigation is the fix, not a
+   * mistake. On the way back up the draft banner offers everything they wrote.
+   */
+  const reloadForNewForm = useCallback(() => {
+    reloadingRef.current = true;
+    saveDraft(spec.category, { values: methods.getValues(), step: stepRef.current });
+    window.location.reload();
+  }, [methods, spec.category]);
+
   const onValid = useCallback(
     async (values: FormValues) => {
       setSubmitting(true);
@@ -279,7 +300,45 @@ export function FormRenderer({ slug }: { slug: string }) {
           setSubmitError('rateLimited');
           return;
         }
+
+        // The server has questions this page does not. Retrying cannot help —
+        // there is nothing here to fix — so say what actually works.
+        if (response.status === 409) {
+          setSubmitError('staleClient');
+          return;
+        }
+
+        // Registration closed while this tab was open. Deliberately not folded
+        // into the generic branch: "something went wrong, try again" would be
+        // both wrong and cruel here, because nothing went wrong and trying
+        // again is the one thing guaranteed not to work.
+        if (response.status === 410) {
+          setSubmitError('closed');
+          return;
+        }
+
         if (response.status === 400) {
+          const body = (await response.json().catch(() => null)) as { fields?: string[] } | null;
+          const failed = (body?.fields ?? []).filter((id) => typeof id === 'string');
+
+          // Should be unreachable: the browser just validated with the same
+          // schema the server did. If it happens anyway, the server is right,
+          // and the applicant needs to see which answer it means rather than a
+          // sentence with no field attached to it.
+          if (failed.some((id) => !knownIds.has(id))) {
+            setSubmitError('staleClient');
+            return;
+          }
+
+          for (const id of failed) {
+            methods.setError(id as never, { type: 'server', message: 'serverRejected' });
+          }
+          // The review screen shows answers, not inputs, so an error raised
+          // there has nothing to point at. Go to the step that owns the first
+          // one, where the question and its message are on screen together.
+          const owning = spec.steps.findIndex((s) => s.fields.some((f) => f.id === failed[0]));
+          if (owning >= 0) goTo(owning);
+
           setSubmitError('validationFailed');
           setAttempt((a) => a + 1);
           return;
@@ -297,6 +356,9 @@ export function FormRenderer({ slug }: { slug: string }) {
           slug: spec.slug,
           fullName: typeof values.fullName === 'string' ? values.fullName : '',
           hasApplicationFee: spec.hasApplicationFee,
+          feeTiming: spec.feeTiming,
+          applicationFeeUsd: spec.applicationFeeUsd,
+          receiptRef: typeof values.receipt === 'string' ? values.receipt : undefined,
           ingest: body.ingest,
         });
         clearDraft(spec.category);
@@ -307,7 +369,7 @@ export function FormRenderer({ slug }: { slug: string }) {
         setSubmitting(false);
       }
     },
-    [locale, router, spec],
+    [goTo, knownIds, locale, methods, router, spec],
   );
 
   const onInvalid = useCallback(() => {
@@ -318,6 +380,24 @@ export function FormRenderer({ slug }: { slug: string }) {
   /* ── Render ────────────────────────────────────────────────────────────── */
 
   const isVisible = useVisibility(spec, methods.control);
+
+  /**
+   * The receipt gate, stated twice on purpose.
+   *
+   * The schema already refuses a submission without a receipt reference, so
+   * pressing submit could never send one. But the organising team asked for the
+   * button itself to be inactive until the confirmation is uploaded, and they
+   * are right to: a button that looks pressable and then answers with a
+   * validation error reads as the site being broken, not as an instruction. The
+   * disabled state is the instruction; the schema is the guarantee.
+   */
+  const receiptRef = useWatch({ control: methods.control, name: 'receipt' });
+  const needsReceipt = useMemo(
+    () => allFields(spec).some((f) => f.kind === 'receipt'),
+    [spec],
+  );
+  const receiptReady = !needsReceipt || (typeof receiptRef === 'string' && receiptRef.length > 0);
+
   const onReview = isWizard && step === reviewIndex;
   const currentStep = spec.steps[step];
   const summaryFields = onReview
@@ -408,7 +488,7 @@ export function FormRenderer({ slug }: { slug: string }) {
                   </p>
                 ) : null}
                 {currentStep.note ? (
-                  <p className="mt-3 max-w-[58ch] rounded-[10px] bg-butter-100 px-4 py-3 text-[0.875rem] font-medium text-sand-800">
+                  <p className="mt-3 max-w-[58ch] rounded-[10px] bg-orchid-100 px-4 py-3 text-[0.875rem] font-medium text-sand-800">
                     {L(currentStep.note)}
                   </p>
                 ) : null}
@@ -437,7 +517,7 @@ export function FormRenderer({ slug }: { slug: string }) {
                       </p>
                     ) : null}
                     {section.note ? (
-                      <p className="mt-3 max-w-[58ch] rounded-[10px] bg-butter-100 px-4 py-3 text-[0.875rem] font-medium text-sand-800">
+                      <p className="mt-3 max-w-[58ch] rounded-[10px] bg-orchid-100 px-4 py-3 text-[0.875rem] font-medium text-sand-800">
                         {L(section.note)}
                       </p>
                     ) : null}
@@ -454,20 +534,43 @@ export function FormRenderer({ slug }: { slug: string }) {
               className="rounded-[12px] border-2 border-ember-500/50 bg-ember-500/[0.06] px-5 py-4"
             >
               <p className="font-display text-[1.0625rem] font-semibold text-ember-600">
-                {ts('errorTitle')}
+                {submitError === 'staleClient'
+                  ? ts('staleTitle')
+                  : submitError === 'closed'
+                    ? ts('closedTitle')
+                    : ts('errorTitle')}
               </p>
               <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-sand-800">
                 {submitError === 'rateLimited'
                   ? ts('rateLimited')
                   : submitError === 'validationFailed'
                     ? ts('validationFailed')
-                    : ts('errorBody')}
+                    : submitError === 'staleClient'
+                      ? ts('staleBody')
+                      : submitError === 'closed'
+                        ? ts('closedBody')
+                        : ts('errorBody')}
               </p>
-              {submitError === 'generic' ? (
+              {submitError === 'generic' ||
+              submitError === 'staleClient' ||
+              submitError === 'closed' ? (
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <Button type="submit" size="sm" disabled={submitting}>
-                    {ts('retry')}
-                  </Button>
+                  {/*
+                    Closed gets neither button. Retry posts into the same shut
+                    gate; reload fetches a page that is now the closed panel and
+                    takes the answers with it. What is left — copying an
+                    evening's work out of the browser before it is lost — is the
+                    only thing here still worth offering, so it stands alone.
+                  */}
+                  {submitError === 'staleClient' ? (
+                    <Button type="button" size="sm" onClick={reloadForNewForm}>
+                      {ts('reload')}
+                    </Button>
+                  ) : submitError === 'generic' ? (
+                    <Button type="submit" size="sm" disabled={submitting}>
+                      {ts('retry')}
+                    </Button>
+                  ) : null}
                   <Button type="button" size="sm" variant="secondary" onClick={copyAnswers}>
                     {copied ? ts('copiedAnswers') : ts('copyAnswers')}
                   </Button>
@@ -496,9 +599,19 @@ export function FormRenderer({ slug }: { slug: string }) {
                   <ArrowRightIcon size={18} />
                 </Button>
               ) : (
-                <Button type="submit" size="lg" disabled={submitting}>
-                  {submitting ? tn('submitting') : tn('submit')}
-                </Button>
+                <div className="flex flex-col items-end gap-2">
+                  <Button type="submit" size="lg" disabled={submitting || !receiptReady}>
+                    {submitting ? tn('submitting') : tn('submit')}
+                  </Button>
+                  {/* A disabled control cannot explain itself — it takes no
+                      focus and fires no events — so the reason sits beside it
+                      rather than in a tooltip nobody on a phone can open. */}
+                  {!receiptReady ? (
+                    <p className="max-w-[34ch] text-right text-[0.8125rem] leading-snug font-medium text-sand-700">
+                      {tp('submitBlocked')}
+                    </p>
+                  ) : null}
+                </div>
               )}
             </div>
           </div>

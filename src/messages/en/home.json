@@ -30,7 +30,7 @@
   },
   "howToApply": {
     "eyebrow": "How it works",
-    "title": "Four steps, start to finish",
+    "title": "Your Path to Camp",
     "steps": [
       {
         "title": "Choose your category",
@@ -41,16 +41,25 @@
         "body": "Your answers save to this device as you type, so a lost connection does not cost you an essay."
       },
       {
-        "title": "Get your Application ID",
-        "body": "The moment you submit, the site shows you a code such as UCF-4K7M2Q. Keep it — it is how we find you."
+        "title": "Pay with your Payment ID",
+        "body": "The form gives you a code such as UCF-4K7M2Q. Transfer 70,000 UZS and put that code in the payment description.",
+        "bodySelfFunded": "Self-Funded applicants skip this step: you submit the application first and pay USD 130 afterwards, against the Application ID the confirmation page gives you."
       },
       {
-        "title": "Pay within 24 hours",
-        "body": "Transfer 70,000 UZS and put your Application ID in the payment description. We verify it, then call you.",
-        "bodySelfFunded": "Self-Funded applicants pay nothing at this stage."
+        "title": "Upload the receipt, then submit",
+        "body": "Attach your receipt, screenshot or PDF in the form. The submit button unlocks as soon as it has uploaded.",
+        "bodySelfFunded": "Self-Funded applicants have nothing to upload here — send the receipt to @ucraft911 on Telegram once you have paid, with your Application ID."
+      },
+      {
+        "title": "Interview results",
+        "body": "Shortlisted applicants are invited to a short interview. Everyone who applied is told the outcome, either way."
+      },
+      {
+        "title": "Meet you at the camp",
+        "body": "Admitted participants receive their joining details, and we see you in Bukhara."
       }
     ],
-    "note": "Applications are only reviewed once the application fee has been received and verified. Self-Funded applications have no application fee.",
+    "note": "Applications are only reviewed once the application fee has been received and verified.",
     "cta": "Start an application"
   },
   "whereWhen": {
@@ -67,8 +76,11 @@
     "transportNote": "Transportation to and from Bukhara is covered for Fully Funded participants only. Partially Funded and Self-Funded participants arrange and cover their own travel."
   },
   "finalCta": {
+    "eyebrowClosed": "Applications closed",
+    "titleClosed": "Thank you to everyone who applied",
+    "leadClosed": "Registration is closed. Every application is being read, and we will contact you on the phone number and Telegram you gave us.",
     "eyebrow": "One form away",
-    "title": "You will not get a second 2026.",
+    "title": "Don’t miss your chance to be part of our community",
     "lead": "Applications take about 40 minutes for the longer categories. Your answers save as you go.",
     "primary": "Apply now",
     "secondary": "Message us on Telegram"

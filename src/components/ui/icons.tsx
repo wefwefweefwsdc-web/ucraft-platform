@@ -89,3 +89,20 @@ export function TelegramIcon({ className, size = 18 }: IconProps) {
     </svg>
   );
 }
+
+export function SearchIcon({ className, size = 18 }: IconProps) {
+  return (
+    <svg {...svgProps(size)} className={cn('shrink-0', className)}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.6-3.6" />
+    </svg>
+  );
+}
+
+export function ArrowUpIcon({ className, size = 18 }: IconProps) {
+  return (
+    <svg {...svgProps(size)} className={cn('shrink-0', className)}>
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  );
+}

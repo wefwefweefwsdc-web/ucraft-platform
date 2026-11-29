@@ -98,16 +98,16 @@ export function VideoSlot({
             type="button"
             onClick={() => setPlaying(true)}
             aria-label={playLabel}
-            className="group relative h-full w-full overflow-hidden rounded-[10px] border border-ink-800 bg-ink-950 transition-[border-color] hover:border-butter-400 focus-visible:border-butter-400"
+            className="group relative h-full w-full overflow-hidden rounded-[10px] border border-ink-800 bg-ink-950 transition-[border-color] hover:border-orchid-400 focus-visible:border-orchid-400"
           >
             {/* A warm bloom behind the button, so the black box reads as a lamp
                 rather than as a failed image. */}
             <span
               aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,237,162,0.22),transparent_62%)]"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(233,205,234,0.22),transparent_62%)]"
             />
             <span className="relative flex h-full flex-col items-center justify-center gap-3.5">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-butter-200 text-ink-950 shadow-[0_6px_24px_rgba(255,237,162,0.35)] transition-transform duration-300 group-hover:scale-105">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-orchid-200 text-ink-950 shadow-[0_6px_24px_rgba(233,205,234,0.35)] transition-transform duration-300 group-hover:scale-105">
                 <PlayIcon size={22} />
               </span>
               <span className="px-4 text-[0.8125rem] leading-snug font-semibold text-ink-50">

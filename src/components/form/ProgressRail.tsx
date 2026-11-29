@@ -53,7 +53,7 @@ export function ProgressRail({
           aria-valuemax={100}
         >
           <div
-            className="h-full rounded-full bg-butter-400 transition-[width] duration-500 ease-[var(--ease-out-expo)]"
+            className="h-full rounded-full bg-orchid-400 transition-[width] duration-500 ease-[var(--ease-out-expo)]"
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -77,7 +77,7 @@ export function ProgressRail({
                   className={cn(
                     'flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left',
                     'transition-colors duration-150',
-                    active && 'bg-butter-100 font-semibold text-ink-900',
+                    active && 'bg-orchid-100 font-semibold text-ink-900',
                     !active && reachable && 'text-sand-700 hover:bg-sand-100',
                     !reachable && 'cursor-default text-sand-400',
                   )}
@@ -87,7 +87,7 @@ export function ProgressRail({
                     className={cn(
                       'tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.75rem] font-bold',
                       done && 'bg-jade-500 text-sand-0',
-                      active && 'bg-butter-300 text-ink-950',
+                      active && 'bg-orchid-300 text-ink-950',
                       !done && !active && 'border border-sand-300 text-sand-600',
                     )}
                   >

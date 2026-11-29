@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "description": "Loyihalar, ilmiy tadqiqotlar, almashinuv dasturlari va xorijda o‘qish haqidagi onlayn dastur, tajribali spikerlar bilan: {modules, plural, other {# ta modul}}, {lessons, plural, other {# ta jonli dars}}, har bir mashg‘ulot yozib olinadi."
+  },
+  "nav": {
+    "label": "Bo‘limlar",
+    "about": "Dastur haqida",
+    "program": "Dastur",
+    "bonus": "Bonus",
+    "join": "Qanday qo‘shilish",
+    "faq": "Savollar"
+  },
+  "header": {
+    "menu": "Menyu",
+    "languages": "Til"
+  },
+  "actions": {
+    "register": "Ro‘yxatdan o‘tish",
+    "messageUs": "{handle} bilan bog‘lanish"
+  },
+  "price": "{amount} so‘m",
+  "deadline": {
+    "opens": "Ro‘yxatdan o‘tish boshlanadi: {date} (Toshkent vaqti bilan).",
+    "closes": "Ro‘yxatdan o‘tish va to‘lov muddati: {date} (Toshkent vaqti bilan).",
+    "closed": "Ro‘yxatdan o‘tish yakunlandi: {date}."
+  },
+  "hero": {
+    "eyebrow": "Onlayn dastur",
+    "pitch": "Loyiha yaratish, ilmiy maqola yozish, almashinuv dasturlarini topish, grant yutish va xorijda o‘qishga hujjat topshirish bo‘yicha jonli onlayn darslar.",
+    "priceLabel": "Ishtirok narxi",
+    "factsLabel": "Qisqacha",
+    "facts": {
+      "lessons": "{count, plural, other {# ta dars}}",
+      "modules": "{count, plural, other {# ta modul}}",
+      "online": "onlayn",
+      "recorded": "yozib olinadi"
+    }
+  },
+  "countdown": {
+    "opensIn": "Ro‘yxatdan o‘tish boshlanishiga qolgan vaqt",
+    "closesIn": "Ro‘yxatdan o‘tish tugashiga qolgan vaqt",
+    "nowOpen": "Ro‘yxatdan o‘tish boshlandi.",
+    "nowClosed": "Ro‘yxatdan o‘tish yakunlandi.",
+    "units": {
+      "days": "{count, plural, other {kun}}",
+      "hours": "{count, plural, other {soat}}",
+      "minutes": "{count, plural, other {daqiqa}}",
+      "seconds": "{count, plural, other {soniya}}"
+    },
+    "summary": "{days, plural, other {# kun}}, {hours, plural, other {# soat}} va {minutes, plural, other {# daqiqa}}"
+  },
+  "about": {
+    "eyebrow": "Dastur haqida",
+    "title": "Grant Fest nima?",
+    "lead": "UCraft Grant Fest — loyihalar, ilmiy tadqiqotlar, almashinuv dasturlari va xorijda o‘qish haqidagi onlayn dastur. Darslarni tajribali spikerlar olib boradi.",
+    "points": {
+      "live": {
+        "title": "Jonli darslar",
+        "body": "Har bir dars spiker bilan jonli onlayn efirda o‘tadi."
+      },
+      "recorded": {
+        "title": "Har bir dars yozib olinadi",
+        "body": "Darsni o‘tkazib yubordingizmi yoki qayta ko‘rmoqchimisiz? Har bir mashg‘ulot yozib olinadi."
+      },
+      "telegram": {
+        "title": "Yopiq Telegram guruhi",
+        "body": "Hammasi yopiq Telegram guruhida bo‘lib o‘tadi. To‘lovingiz tasdiqlangach, shaxsiy taklif havolasini olasiz."
+      }
+    }
+  },
+  "program": {
+    "eyebrow": "Dastur",
+    "title": "{modules, plural, other {# ta modul}}, {lessons, plural, other {# ta dars}}",
+    "caption": "Grant Fest dasturi: modullar bo‘yicha darslar va ularning spikerlari",
+    "columns": {
+      "lesson": "Dars",
+      "title": "Mavzu",
+      "speaker": "Spiker"
+    },
+    "module": "{number}-modul",
+    "lesson": "{number}-dars",
+    "modules": {
+      "m1": { "title": "Loyihalar va ilmiy tadqiqotlar" },
+      "m2": { "title": "Almashinuv dasturlari" },
+      "m3": { "title": "Xorijda o‘qish" }
+    },
+    "lessons": {
+      "l1": { "title": "Loyiha yaratish I: g‘oyadan rejagacha" },
+      "l2": { "title": "Loyiha yaratish II: loyihangizni brendlash" },
+      "l3": { "title": "Ilmiy maqola qanday yoziladi" },
+      "l4": { "title": "Almashinuv dasturlarini topish va ularga hujjat topshirish" },
+      "l5": { "title": "Yevropa xalqaro grantlarini qanday yutib olish mumkin" },
+      "l6": { "title": "AQSh va Yevropaga, jumladan Italiyaga hujjat topshirish" }
+    },
+    "slots": {
+      "tbaGuest": "Mehmon spiker — ismi keyinroq e’lon qilinadi",
+      "tbcUs": "AQSh bo‘yicha spiker — keyinroq tasdiqlanadi"
+    },
+    "datesNote": "Dars sanalari ro‘yxatdan o‘tgan ishtirokchilarga e’lon qilinadi.",
+    "speakersTitle": "Spikerlar"
+  },
+  "speakers": {
+    "azamat": { "bio": "1-modul, «Loyihalar va ilmiy tadqiqotlar» (1–3-darslar)" },
+    "kamilla": { "bio": "5-dars, «Yevropa xalqaro grantlarini qanday yutib olish mumkin»" },
+    "abdulaziz": { "bio": "6-dars, Italiyada o‘qish" }
+  },
+  "bonus": {
+    "eyebrow": "Bonus",
+    "title": "Bepul yakkama-yakka maslahatlar",
+    "body": "Eng yaxshi natija ko‘rsatgan ishtirokchilar bepul yakkama-yakka maslahat oladi."
+  },
+  "join": {
+    "eyebrow": "Qanday qo‘shilish mumkin",
+    "title": "Uch qadamda qo‘shiling",
+    "steps": {
+      "register": {
+        "title": "Ro‘yxatdan o‘ting",
+        "body": "Qisqa anketani to‘ldiring: to‘liq ismingiz, Telegramdagi foydalanuvchi nomingiz (username) va yoshingiz."
+      },
+      "pay": {
+        "title": "Click orqali {price} to‘lang",
+        "body": "Ro‘yxatdan o‘tgach darhol, muddat tugashidan oldin to‘lang."
+      },
+      "access": {
+        "title": "Shaxsiy Telegram havolangizni oling",
+        "body": "Click to‘lovni tasdiqlashi bilanoq yopiq guruhga shaxsiy, bir martalik taklif havolasini olasiz: u holat sahifangizda ko‘rinadi, Telegram botimizni ulagan bo‘lsangiz, bot ham uni yuboradi."
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Yordam va savollar",
+    "title": "Savol va javoblar",
+    "support": {
+      "title": "Yordam kerakmi?",
+      "body": "Ro‘yxatdan o‘tish, to‘lov yoki guruhga kirish bo‘yicha savollaringiz bormi? Bizga Telegramda yozing."
+    },
+    "items": {
+      "live": {
+        "q": "Darslar jonli efirda o‘tadimi? Yozib olinadimi?",
+        "a": "Ha, ikkalasi ham. Har bir dars jonli onlayn efirda o‘tadi va har bir mashg‘ulot yozib olinadi."
+      },
+      "dates": {
+        "q": "Darslar qachon bo‘ladi?",
+        "a": "Dars sanalari ro‘yxatdan o‘tgan ishtirokchilarga e’lon qilinadi."
+      },
+      "pay": {
+        "q": "Qanday to‘layman?",
+        "a": "Click orqali: {price}. Ro‘yxatdan o‘tgach darhol, muddat tugashidan oldin to‘lanadi."
+      },
+      "access": {
+        "q": "Guruhga qachon kira olaman?",
+        "a": "Click to‘lovni tasdiqlashi bilanoq. Taklif havolasi holat sahifangizda paydo bo‘ladi, botimizni ulagan bo‘lsangiz, botda ham. Havola faqat bir kishi uchun va {hours, plural, other {# soat}} davomida amal qiladi."
+      },
+      "link": {
+        "q": "Havolam ishlamayapti yoki muddati o‘tib ketgan",
+        "a": "Holat sahifangizdan yangisini oling yoki botimizga /link buyrug‘ini yuboring. Bu yordam bermasa, bizga Telegramda yozing: {handle}."
+      },
+      "deadline": {
+        "q": "So‘nggi muddat qachon?",
+        "a": "Ro‘yxatdan o‘tish va to‘lov muddati: {date} (Toshkent vaqti bilan). Shu vaqtgacha ham ro‘yxatdan o‘ting, ham to‘lang: to‘lovsiz guruhga kirish berilmaydi."
+      }
+    }
+  },
+  "cta": {
+    "title": "Qo‘shilishga tayyormisiz?",
+    "body": "{lessons, plural, other {# ta jonli dars}}, har biri yozib olinadi. Narxi — {price}.",
+    "closedTitle": "Ro‘yxatdan o‘tish yakunlandi",
+    "closedBody": "Savollaringiz bormi? Bizga Telegramda yozing."
+  },
+  "footer": {
+    "rights": "© {year} UCraft",
+    "questions": "Savollar bormi?",
+    "telegram": "Telegram {handle}"
+  }
+}

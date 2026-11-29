@@ -20,11 +20,11 @@
       },
       {
         "h": "Application fee",
-        "p": "The application fee for the Fully Funded and Partially Funded categories is 70,000 UZS. It is collected solely for the administration and review of applications and is generally non-refundable, except where otherwise required by applicable law or expressly decided by the Organizer. There is no application fee for the Self-Funded category. An application is not reviewed until the fee has been received and verified by the Organizer."
+        "p": "The application fee for the Fully Funded and Partially Funded categories is 70,000 UZS. It is collected solely for the administration and review of applications and is generally non-refundable, except where otherwise required by applicable law or expressly decided by the Organizer. The Self-Funded category has its own application fee, set out below. An application is not reviewed until the fee has been received and verified by the Organizer."
       },
       {
-        "h": "Program fee (Self-Funded)",
-        "p": "The Self-Funded program fee is USD 199, or its equivalent in Uzbek Soums at the applicable exchange rate, payable only after an official Offer of Admission and within the deadline communicated by the Organizer."
+        "h": "Application fee (Self-Funded)",
+        "p": "The Self-Funded application fee is USD 130, or its equivalent in Uzbek Soums at the applicable exchange rate. It is payable after the application has been submitted, against the Application ID issued on submission. It is non-refundable and does not guarantee an interview, admission or participation."
       },
       {
         "h": "Selection",
@@ -56,11 +56,11 @@
       },
       {
         "h": "What we collect",
-        "p": "Only what the application form asks for: your name, date of birth, age, gender, region of residence, nationality where the form asks for it, phone number, Telegram username, e-mail address, place of study or work, your English level, your written answers and essays, any dietary or accessibility needs you choose to tell us, your emergency contact's name, relationship and phone number, your media-consent answer, and — if you are under 18 — your parent or guardian's name, relationship and phone number."
+        "p": "Only what the application form asks for: your name, date of birth, age, gender, region of residence, nationality where the form asks for it, phone number, Telegram username, e-mail address, place of study or work, your English level, your written answers and essays, any dietary or accessibility needs you choose to tell us, your emergency contact’s name, relationship and phone number, your media-consent answer, and — if you are under 18 — your parent or guardian’s name, relationship and phone number. Where the category charges an application fee, you also upload a payment confirmation: a receipt, screenshot or PDF from your bank."
       },
       {
         "h": "What we deliberately do not collect",
-        "p": "We do not ask for passport or ID numbers. We do not ask you to upload documents or payment screenshots to this website. We do not record your IP address, your browser, or any advertising identifier, and there are no third-party analytics or tracking scripts on this site."
+        "p": "We do not ask for passport or ID numbers. We do not record your IP address, your browser, or any advertising identifier, and there are no third-party analytics or tracking scripts on this site. Your payment confirmation is not stored on this website: the file passes through our server to the admissions team’s private Telegram channel and is then discarded. All that remains here is a short reference such as RCP-4K7M, which is what lets the team find your receipt again."
       },
       {
         "h": "Why we collect it",
@@ -68,7 +68,7 @@
       },
       {
         "h": "Where it goes",
-        "p": "Your application is stored in a private spreadsheet accessible only to the UCraft admissions team, and a notification is sent to the team's private Telegram channel. It is not sold, rented, or shared with advertisers, and it is not shared with any third party except where we are required to by law."
+        "p": "Your application is stored in a private spreadsheet accessible only to the UCraft admissions team, and a notification is sent to the team’s private Telegram channel. Your payment confirmation goes to that same private channel and nowhere else. Nothing is sold, rented, or shared with advertisers, and nothing is shared with any third party except where we are required to by law."
       },
       {
         "h": "How long we keep it",
@@ -88,7 +88,7 @@
       },
       {
         "h": "Cookies",
-        "p": "This site sets no tracking or advertising cookies. Your language choice and your unsubmitted application draft are stored in your own browser on your own device, and never sent anywhere until you press submit."
+        "p": "This site sets no tracking or advertising cookies. Your language choice and your unsubmitted application draft are stored in your own browser on your own device, and the draft is never sent anywhere until you press submit. The one thing that leaves your device earlier is the payment confirmation, at the moment you choose to upload it."
       }
     ]
   },

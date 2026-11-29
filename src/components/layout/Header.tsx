@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from '@/components/ui/Logo';
-import { camp } from '@/config/camp';
+import { camp, registrationClosed } from '@/config/camp';
 import { cn } from '@/lib/cn';
 
 /**
@@ -29,6 +29,7 @@ const NAV = [
 
 export function Header() {
   const t = useTranslations('nav');
+  const ta = useTranslations('common.actions');
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -62,7 +63,7 @@ export function Header() {
                 computes as "UCraftBukhara", which fails Label in Name against
                 the aria-label and is what a screen reader announces. */}
             UCraft{' '}
-            <span className="ms-1 font-sans text-[0.6875rem] font-semibold tracking-[0.18em] text-butter-200/80 uppercase">
+            <span className="ms-1 font-sans text-[0.6875rem] font-semibold tracking-[0.18em] text-orchid-200/80 uppercase">
               Bukhara
             </span>
           </span>
@@ -73,7 +74,7 @@ export function Header() {
             <Link
               key={item.key}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-[0.875rem] font-semibold text-ink-100/80 transition-colors hover:bg-butter-200/10 hover:text-butter-100"
+              className="rounded-full px-3.5 py-2 text-[0.875rem] font-semibold text-ink-100/80 transition-colors hover:bg-orchid-200/10 hover:text-orchid-100"
             >
               {t(item.key)}
             </Link>
@@ -82,11 +83,23 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher tone="night" />
+          {/*
+            Muted, not gold, once registration closes. The pill is the single
+            loudest element in a header that sits on every page, and gold is the
+            site's one "do this now" colour — spending it on a link whose only
+            payload is "you are too late" is how a header ends up arguing with
+            the page underneath it. It stays a link, because the page it leads
+            to is the one that explains what happens next.
+          */}
           <Link
             href="/apply"
-            className="hidden rounded-full bg-butter-300 px-5 py-2.5 text-[0.875rem] font-bold text-ink-950 shadow-[0_8px_24px_-10px_rgba(255,237,162,.6)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-butter-200 sm:inline-flex"
+            className={
+              registrationClosed
+                ? 'hidden rounded-full border border-orchid-200/40 px-5 py-2.5 text-[0.875rem] font-semibold text-ink-100/85 transition-colors duration-200 hover:border-orchid-200/70 hover:text-orchid-100 sm:inline-flex'
+                : 'hidden rounded-full bg-orchid-300 px-5 py-2.5 text-[0.875rem] font-bold text-ink-950 shadow-[0_8px_24px_-10px_rgba(233,205,234,.6)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-orchid-200 sm:inline-flex'
+            }
           >
-            {t('apply')}
+            {registrationClosed ? ta('closed') : t('apply')}
           </Link>
 
           <button
@@ -95,7 +108,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t('closeMenu') : t('openMenu')}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-50 transition-colors hover:bg-butter-200/12 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-50 transition-colors hover:bg-orchid-200/12 lg:hidden"
           >
             <BurgerIcon open={open} />
           </button>
@@ -115,9 +128,9 @@ export function Header() {
             <Link
               key={item.key}
               href={item.href}
-              className="flex items-center gap-3 border-b border-ink-800/60 py-4 font-display text-2xl text-ink-50 transition-colors hover:text-butter-200"
+              className="flex items-center gap-3 border-b border-ink-800/60 py-4 font-display text-2xl text-ink-50 transition-colors hover:text-orchid-200"
             >
-              <span className="tnum text-[0.75rem] font-semibold text-butter-300/60">
+              <span className="tnum text-[0.75rem] font-semibold text-orchid-300/60">
                 {String(i + 1).padStart(2, '0')}
               </span>
               {t(item.key)}
@@ -125,9 +138,13 @@ export function Header() {
           ))}
           <Link
             href="/apply"
-            className="mt-8 inline-flex items-center justify-center rounded-full bg-butter-300 px-6 py-4 text-base font-bold text-ink-950"
+            className={
+              registrationClosed
+                ? 'mt-8 inline-flex items-center justify-center rounded-full border border-orchid-200/40 px-6 py-4 text-base font-semibold text-ink-100/85'
+                : 'mt-8 inline-flex items-center justify-center rounded-full bg-orchid-300 px-6 py-4 text-base font-bold text-ink-950'
+            }
           >
-            {t('apply')}
+            {registrationClosed ? ta('closed') : t('apply')}
           </Link>
           {/* From config, not hard-coded. This was the one place on the site
               still holding a literal handle, so it kept the old one when the
@@ -137,7 +154,7 @@ export function Header() {
             href={camp.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-butter-200/35 px-6 py-4 text-base font-semibold text-butter-100"
+            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-orchid-200/35 px-6 py-4 text-base font-semibold text-orchid-100"
           >
             <TelegramIcon />@{camp.telegram}
           </a>

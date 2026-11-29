@@ -12,6 +12,18 @@ import type { CSSProperties } from 'react';
  * with the element *visible* — a reveal that stays at opacity 0 because the
  * animation was suppressed is how content silently disappears for the people
  * most likely to need it.
+ *
+ * The JS branch below is not sufficient on its own, which a headless render
+ * with Reduce Motion on proved on 6 August 2026: most of the landing page came
+ * back as empty coloured bands. Framer server-renders `initial` as an inline
+ * `style="opacity:0"`, and React does not remove a server-rendered attribute
+ * that the client render omits — so switching to the plain element left the
+ * zero opacity in place permanently.
+ *
+ * Hence `data-reveal` on every branch, motion and static alike. globals.css
+ * hangs two !important rules off it — one under prefers-reduced-motion, one
+ * under .no-js — and a stylesheet !important outranks a non-important inline
+ * declaration, so the content comes back no matter what hydration does.
  */
 export function Reveal({
   children,
@@ -34,7 +46,7 @@ export function Reveal({
   if (reduce) {
     const Static = as;
     return (
-      <Static className={className} style={style}>
+      <Static className={className} style={style} data-reveal>
         {children}
       </Static>
     );
@@ -42,6 +54,7 @@ export function Reveal({
 
   return (
     <Comp
+      data-reveal
       className={className}
       style={style}
       initial={{ opacity: 0, y }}
@@ -74,11 +87,16 @@ export function RevealGroup({
 
   if (reduce) {
     const Static = as;
-    return <Static className={className}>{children}</Static>;
+    return (
+      <Static className={className} data-reveal>
+        {children}
+      </Static>
+    );
   }
 
   return (
     <Comp
+      data-reveal
       className={className}
       initial="hidden"
       whileInView="shown"
@@ -106,11 +124,16 @@ export function RevealItem({
 
   if (reduce) {
     const Static = as;
-    return <Static className={className}>{children}</Static>;
+    return (
+      <Static className={className} data-reveal>
+        {children}
+      </Static>
+    );
   }
 
   return (
     <Comp
+      data-reveal
       className={className}
       variants={{
         hidden: { opacity: 0, y },

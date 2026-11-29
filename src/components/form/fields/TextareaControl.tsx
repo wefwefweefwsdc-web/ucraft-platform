@@ -46,7 +46,7 @@ export function TextareaControl({ field }: { field: TextareaField }) {
       }
     >
       {prompts.length > 0 ? (
-        <ul className="mb-3 space-y-1.5 border-l-2 border-butter-300 pl-4">
+        <ul className="mb-3 space-y-1.5 border-l-2 border-orchid-300 pl-4">
           {prompts.map((line) => (
             <li key={line} className="text-[0.9375rem] leading-relaxed text-sand-700">
               {line}

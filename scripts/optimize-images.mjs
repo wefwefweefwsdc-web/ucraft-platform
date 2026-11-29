@@ -75,12 +75,20 @@ const JOBS = [
   },
   {
     out: 'journey-day-1.jpg',
-    src: 'day-1.jpg',
-    // 4:5 and tight on the group. Portrait here is deliberate — it makes the
-    // Journey row unmistakably a different photograph from the hero, which is
-    // the same frame at a far wider crop.
-    crop: { left: 384, top: 1420, width: 1500, height: 1875 },
-    width: 1500,
+    src: 'niceman.jpg',
+    // Replaced day-1.jpg on 6 August 2026 at the team's request.
+    //
+    // 1280x1280 square, and it must not be forced into the 4:5 portrait the old
+    // Day 1 used. The group spans x 60-1230 — essentially the full width — so
+    // any portrait crop takes people out of the frame, which is the one thing a
+    // group photo cannot survive. 3:2 instead, matching Days 2-4.
+    //
+    // Vertically: heads (with two raised hands) start at y~570 and the seated
+    // front row ends at y~1075. Cutting at top=320 keeps the pink cloud band at
+    // y~520-590 sitting directly above them, puts the group at 29-88% of the
+    // crop, and drops 320 rows of empty storm cloud and ~110 of foreground grass.
+    crop: { left: 0, top: 320, width: 1280, height: 853 },
+    width: 1280, // native — never upscaled
   },
   {
     out: 'journey-day-2.jpg',
@@ -127,8 +135,14 @@ async function buildGrain() {
   console.log('  grain.png            128x128');
 }
 
-/** Butter-200 — the brand ground the mark is shown on everywhere. */
-const BUTTER_200 = { r: 255, g: 237, b: 162, alpha: 1 };
+/**
+ * orchid-100 — the pale lilac the mark sits on when it needs a ground.
+ *
+ * Not orchid-200 and not the logo purple: this is the icon background with the
+ * #601B60 mark on top of it, and it has to stay light enough to keep that
+ * legible. #601B60 on #F6E8F6 is 9.8:1.
+ */
+const ORCHID_100 = { r: 246, g: 232, b: 246, alpha: 1 };
 
 /**
  * The supplied logo, cleaned up, plus the two app icons cut from it.
@@ -181,7 +195,7 @@ async function buildLogo() {
     .toFile(path.join(OUT, 'logo.png'));
   console.log(`  logo.png             ${logo.width}x${logo.height}`.padEnd(46) + `${(logo.size / 1024).toFixed(0)} KB`);
 
-  // The app icons. Butter ground rather than transparent: a transparent icon
+  // The app icons. A solid ground rather than transparent: a transparent icon
   // inherits whatever the browser tab or the iOS home screen is using behind
   // it, and this mark is unreadable on a dark one. 78% inset keeps the glyph
   // clear of the corner rounding iOS applies without asking.
@@ -191,7 +205,7 @@ async function buildLogo() {
       .png()
       .toBuffer();
     const icon = await sharp({
-      create: { width: size, height: size, channels: 4, background: BUTTER_200 },
+      create: { width: size, height: size, channels: 4, background: ORCHID_100 },
     })
       .composite([{ input: glyph, gravity: 'centre' }])
       .png({ compressionLevel: 9 })

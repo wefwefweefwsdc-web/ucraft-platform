@@ -33,6 +33,34 @@ export type LastApplication = {
   slug: string;
   fullName: string;
   hasApplicationFee: boolean;
+  /**
+   * Set only when the fee is charged in dollars — Self-Funded, since
+   * 6 August 2026. Absent on every record written before that, which is why
+   * `feeUsdFor` falls back to the Application ID prefix.
+   */
+  applicationFeeUsd?: number;
+  /**
+   * Whether the fee was already paid by the time this record was written.
+   *
+   * The success page is the only surface that has to know, and it is the one
+   * surface with no access to the FormSpec — everything it knows comes from the
+   * `?id=` in the URL and this record. Without it the page would have to infer
+   * the answer from `receiptRef` being absent, which is also what a delivery
+   * failure looks like, and it would congratulate a Self-Funded applicant on a
+   * payment they have not made.
+   *
+   * Absent on every record written before 18 August 2026, so read it through
+   * `feeTimingFor`, which falls back to the Application ID prefix.
+   */
+  feeTiming?: 'beforeSubmit' | 'afterSubmit';
+  /**
+   * The reference on the receipt uploaded before submitting — `RCP-4K7M`.
+   *
+   * Absent on every record written before 7 August 2026, and absent for anyone
+   * who somehow reached the endpoint without one, so the success page treats it
+   * as optional rather than assuming a payment happened.
+   */
+  receiptRef?: string;
   /** 'sheet' when the row landed, 'manual' when it went to Telegram instead. */
   ingest: string;
   savedAt: number;
@@ -93,10 +121,28 @@ export function clearDraft(category: string): void {
   remove(draftKey(category));
 }
 
+/**
+ * Values the applicant never entered, so a draft containing only these is not a
+ * draft worth offering back.
+ *
+ * `paymentId` is minted by the form itself the moment the payment panel renders.
+ * Counting it would mean somebody who opened the single-page form, scrolled, and
+ * left without typing a character gets asked "we found a saved draft, restore
+ * it?" on their next visit — an offer to restore nothing.
+ *
+ * `receipt` is deliberately *not* here, and the distinction matters. The ID is
+ * minted for them; the receipt is uploaded by them, against money that has left
+ * their account. A draft holding nothing but a receipt reference is the single
+ * most important draft on this site to offer back — that is somebody who paid
+ * and then closed the tab.
+ */
+const NOT_TYPED_BY_THE_APPLICANT = new Set(['paymentId', 'website', 'startedAt']);
+
 /** True when the applicant has actually typed something worth offering back. */
 export function draftHasContent(draft: Draft | null): boolean {
   if (!draft) return false;
-  return Object.values(draft.values).some((v) => {
+  return Object.entries(draft.values).some(([key, v]) => {
+    if (NOT_TYPED_BY_THE_APPLICANT.has(key)) return false;
     if (typeof v === 'string') return v.trim().length > 0;
     return v === true;
   });
@@ -176,4 +222,39 @@ export function loadLastApplication(): LastApplication | null {
 
 export function saveLastApplication(value: Omit<LastApplication, 'savedAt'>): void {
   write(LAST_APPLICATION_KEY, { ...value, savedAt: Date.now() });
+}
+
+/**
+ * The reference this person should be typing into a bank transfer right now,
+ * whether or not they have submitted anything yet.
+ *
+ * Since the flow inverted on 7 August 2026, the usual visitor to /payment is
+ * somebody mid-application who opened it in a second tab from the payment panel
+ * — their number lives in an unsubmitted draft, and `loadLastApplication`
+ * returns nothing for them. Reading only that would put the page back in the
+ * state the team complained about on 6 August: telling an applicant to quote an
+ * Application ID it declines to show them.
+ *
+ * Most recent wins. An abandoned draft from three weeks ago must not shadow an
+ * application submitted this morning, and a fresh draft must not be shadowed by
+ * last year's.
+ */
+export function loadPaymentReference(categories: readonly string[]): string | null {
+  let best: { id: string; at: number } | null = null;
+
+  const consider = (id: unknown, at: unknown) => {
+    if (typeof id !== 'string' || !id.trim()) return;
+    const savedAt = typeof at === 'number' ? at : 0;
+    if (!best || savedAt > best.at) best = { id: id.trim(), at: savedAt };
+  };
+
+  for (const category of categories) {
+    const draft = loadDraft(category);
+    if (draft) consider(draft.values.paymentId, draft.savedAt);
+  }
+
+  const last = loadLastApplication();
+  if (last) consider(last.applicationId, last.savedAt);
+
+  return best ? (best as { id: string }).id : null;
 }

@@ -8,9 +8,13 @@
 # /srv/ucraft is NOT a checkout — it is the standalone bundle produced by
 # `next build` on a workstation and copied across (see deploy/README.md). There
 # is no source, no npm, no build step on the server.
+#
+# After changing THIS file on the server, `systemctl daemon-reload` and then
+# `systemctl restart ucraft`. deploy/deploy.sh checks that the installed unit
+# has the Grant Fest state directory below and refuses to ship until it does.
 
 [Unit]
-Description=UCraft Bukhara Camp 2026 website
+Description=UCraft website (Bukhara Camp 2026, Grant Fest)
 After=network.target
 
 [Service]
@@ -23,11 +27,19 @@ WorkingDirectory=/srv/ucraft
 #
 # Next loads .env.local at boot but never overrides a variable that is already
 # in the process environment, so what is set here wins.
+#
+# Note the precedence inside systemd itself: a variable in this file OVERRIDES
+# an Environment= line below, even when the file sets it to an empty string.
+# That is why GRANTFEST_DATA_DIR must never appear in /etc/ucraft.env.
 EnvironmentFile=/etc/ucraft.env
 Environment=NODE_ENV=production
-Environment=PORT=3000
+# 3007, not 3000. A pm2-managed app on this box (`educoin-frontend`) binds
+# *:3000 and crash-loops; on 20 August it respawned into the port during a
+# ucraft restart and every start after that died with EADDRINUSE. Whatever this
+# says must match PORT in deploy/deploy.sh and the nginx proxy_pass lines.
+Environment=PORT=3007
 # Bind to loopback only. nginx is the only thing that should be able to reach
-# the Node process; without this the app answers on :3000 from the open internet
+# the Node process; without this the app answers on :3007 from the open internet
 # and bypasses TLS entirely.
 Environment=HOSTNAME=127.0.0.1
 
@@ -40,15 +52,32 @@ ExecStart=/usr/bin/node /srv/ucraft/server.js
 Restart=always
 RestartSec=5
 
-# The process reads the bundle and writes nothing outside it. The one directory
-# it does write is .next/cache — next/image optimises on first request and
-# caches the AVIF/WebP result there. Without this the site still works, but
-# every image is re-encoded on every request, on one core.
+# The process reads the bundle and writes in exactly two places.
+#
+# 1. .next/cache — next/image optimises on first request and caches the
+#    AVIF/WebP result there. Without it the site still works, but every image
+#    is re-encoded on every request, on one core.
+# 2. /var/lib/ucraft — the Grant Fest store (registrations and Click
+#    transactions, src/lib/grantfest/store.ts). That is money and channel
+#    access, so it lives OUTSIDE /srv/ucraft, which every deploy replaces, and
+#    outside .next, which a deploy partly deletes.
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=/srv/ucraft/.next
+
+# systemd creates /var/lib/ucraft owned by User= before every start, and a
+# StateDirectory is writable even under ProtectSystem=strict, so it needs no
+# ReadWritePaths line. 0700: registrations are personal data, and nothing but
+# this unit (and root) has any business reading them. The store itself creates
+# the grantfest/ subfolder 0700 and its files 0600.
+StateDirectory=ucraft
+StateDirectoryMode=0700
+# Set HERE and not in /etc/ucraft.env: see the EnvironmentFile note above. In
+# production the app refuses to guess this path (dataDir() throws without it),
+# because a guess inside /srv/ucraft would be read-only or wiped by a deploy.
+Environment=GRANTFEST_DATA_DIR=/var/lib/ucraft/grantfest
 
 # One core and 957 MB, shared with the 1600.uz stack. Everything below exists to
 # stop this app from becoming that stack's problem.

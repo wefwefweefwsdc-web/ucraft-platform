@@ -8,15 +8,15 @@ import { cn } from '@/lib/cn';
  * The chip is not decoration. The supplied mark is a purple gradient around
  * #601B60, which is **1.55:1 on the ink-950 header** — below even the 3:1 floor
  * for non-text graphics, and the thin outlined stroke of the "C" disappears
- * into the navy entirely. On butter-50 it measures 11.4:1.
+ * into the navy entirely. On orchid-50 it measures 11.4:1.
  *
- * The alternative was recolouring the mark to butter, which would have solved
+ * The alternative was recolouring the mark to orchid, which would have solved
  * the contrast and lost the gradient the logo is built on. A light chip keeps
  * the brand exactly as it was drawn and reads as a deliberate badge rather than
  * a logo someone forgot to check against its background.
  *
- * butter-50 rather than pure white: it is warm enough not to punch a cold hole
- * in the night register, and it leaves butter-300 as the header's only
+ * orchid-50 rather than pure white: it is warm enough not to punch a cold hole
+ * in the night register, and it leaves orchid-300 as the header's only
  * saturated gold, which is the "Apply" pill.
  *
  * Decorative by design — `alt=""`. Both callers already supply the accessible
@@ -33,7 +33,7 @@ export function Logo({ size = 36, className }: { size?: number; className?: stri
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-[28%] bg-butter-50',
+        'inline-flex shrink-0 items-center justify-center rounded-[28%] bg-orchid-50',
         'shadow-[0_2px_10px_-4px_rgba(0,0,0,.55)]',
         className,
       )}

@@ -1,0 +1,153 @@
+{
+  "lessonDates": "Lesson dates will be announced to registered participants.",
+  "opensNewTab": "(opens in a new tab)",
+  "steps": {
+    "label": "How registration works",
+    "done": "(completed)",
+    "register": {
+      "title": "Register",
+      "text": "Your full name, Telegram username and age."
+    },
+    "pay": {
+      "title": "Pay {amount} with Click",
+      "text": "You are marked as paid only when Click confirms the payment to us."
+    },
+    "access": {
+      "title": "Receive your private Telegram link",
+      "text": "A single-use invite to the private group with all six live lessons and their recordings."
+    }
+  },
+  "register": {
+    "metaTitle": "Register · UCraft Grant Fest",
+    "metaDescription": "Register for UCraft Grant Fest: six live lessons in three modules, delivered through a private Telegram group. The fee is {amount}, paid through Click.",
+    "eyebrow": "Registration",
+    "title": "Register for UCraft Grant Fest",
+    "lead": "Six live lessons in three modules, all recorded, delivered through a private Telegram group.",
+    "deadline": "Registration and payment deadline: {date} (Tashkent time).",
+    "privacy": "We use your name, Telegram username and age only to run UCraft Grant Fest and to contact you about it.",
+    "adminPreview": "Admin preview — registration is not open to the public yet",
+    "notOpenTitle": "Registration has not opened yet",
+    "notOpenText": "Registration opens on {date} (Tashkent time).",
+    "closedTitle": "Registration is closed",
+    "closedText": "Registration and payment for UCraft Grant Fest closed on {date} (Tashkent time).",
+    "help": "Questions? Write to <support>@{handle}</support> on Telegram."
+  },
+  "form": {
+    "requiredNote": "All fields are required.",
+    "fullNameLabel": "Full name",
+    "fullNameHint": "Your first and last name.",
+    "telegramLabel": "Telegram username",
+    "telegramHint": "As it appears in your Telegram profile, for example @username. You can also paste a t.me link.",
+    "ageLabel": "Age",
+    "ageHint": "Your age in full years.",
+    "honeypotLabel": "Leave this field empty",
+    "submit": "Register",
+    "submitting": "Registering…"
+  },
+  "errors": {
+    "name_required": "Enter your full name.",
+    "name_too_long": "Use at most {maxLength} characters.",
+    "name_invalid": "Use letters only; spaces, hyphens and apostrophes are fine.",
+    "name_full": "Enter both your first and last name.",
+    "telegram_required": "Enter your Telegram username.",
+    "telegram_invalid": "This doesn’t look like a Telegram username. Use Latin letters, digits and underscores, starting with a letter — for example @username.",
+    "age_required": "Enter your age.",
+    "age_invalid": "Enter your age as a whole number, for example 17.",
+    "age_range": "Enter an age between {min} and {max}."
+  },
+  "submit": {
+    "invalidFields": "Please correct the highlighted fields.",
+    "invalid": "We couldn’t accept this registration. Please check the form and try again.",
+    "alreadyRegistered": "This Telegram username already has a paid registration. To get your invite link again, open <bot>our Telegram bot</bot> or write to <support>@{handle}</support>.",
+    "alreadyRegisteredNoBot": "This Telegram username already has a paid registration. To get your invite link again, write to <support>@{handle}</support> on Telegram.",
+    "closed": "Registration has closed.",
+    "notOpen": "Registration has not opened yet.",
+    "rateLimited": "Too many attempts from this network. Please wait a few minutes and try again.",
+    "network": "We couldn’t reach the server. Check your connection and try again.",
+    "server": "Something went wrong on our side. Please try again in a minute, or write to <support>@{handle}</support>.",
+    "success": "Registered. Opening your status page…",
+    "successLink": "Open your status page"
+  },
+  "continue": {
+    "text": "You registered as {name} — <link>continue to your status page</link>.",
+    "dismiss": "Dismiss"
+  },
+  "status": {
+    "metaTitle": "Your registration · UCraft Grant Fest",
+    "eyebrow": "Registration #{id}",
+    "titleUnpaid": "Complete your registration",
+    "titlePending": "Confirming your payment",
+    "titlePaid": "Payment confirmed — welcome to UCraft Grant Fest",
+    "test": "Test registration",
+    "details": {
+      "label": "Registration details",
+      "name": "Full name",
+      "telegram": "Telegram",
+      "amount": "Amount",
+      "status": "Status",
+      "paidAt": "Paid on"
+    },
+    "badge": {
+      "unpaid": "Awaiting payment",
+      "pending": "Confirming payment",
+      "failed": "Payment did not go through",
+      "paid": "Paid"
+    },
+    "unpaid": {
+      "failedNote": "Your last payment attempt did not go through. You can try again below.",
+      "connectTitle": "Connect Telegram",
+      "connectText": "Connect Telegram so our bot can send your link automatically.",
+      "connectButton": "Open our Telegram bot",
+      "connected": "Telegram is connected. Our bot will send your link once the payment is confirmed.",
+      "payTitle": "Pay with Click",
+      "payText": "You will pay on Click’s page and come back here afterwards. You are marked as paid only when Click confirms the payment to us.",
+      "payButton": "Pay {amount} with Click",
+      "payDeadline": "Payment is open until {date} (Tashkent time).",
+      "closedTitle": "Payment is closed",
+      "closedText": "Payment closed on {date} (Tashkent time). If you think this is a mistake, write to <support>@{handle}</support> on Telegram."
+    },
+    "poller": {
+      "pending": "Waiting for Click to confirm your payment…",
+      "returned": "Checking your payment with Click…",
+      "updating": "Your payment status has changed. Updating the page…",
+      "gaveUpPending": "Click hasn’t confirmed this payment yet.",
+      "gaveUpReturned": "Click hasn’t reported a payment for this registration yet.",
+      "gaveUpText": "If you completed the payment, don’t pay again: check again in a few minutes or write to <support>@{handle}</support>.",
+      "payAgainText": "If you didn’t finish paying, you can pay again.",
+      "checkAgain": "Check again",
+      "payAgain": "Pay {amount} with Click"
+    },
+    "paid": {
+      "lead": "Join the private Telegram group — that is where all six lessons and their recordings are delivered.",
+      "join": "Join the private group",
+      "linkNote": "This link admits one person and expires on {date} (Tashkent time).",
+      "linkNoteNoDate": "This link admits one person.",
+      "joined": "You’re already in the group. Open Telegram to find it.",
+      "renew": "Link not working? Get a new link",
+      "get": "Get my invite link",
+      "noLink": "You don’t have an active invite link right now. Press the button to get one.",
+      "working": "Creating your link…",
+      "alsoTelegram": "Also get it in Telegram",
+      "alsoTelegramText": "Open our bot in Telegram and it will send your invite link there too.",
+      "alsoTelegramButton": "Open our Telegram bot",
+      "outcome": {
+        "ready": "Your new link is ready. Use the button above to join.",
+        "alreadyMember": "You’re already in the group, so you don’t need a new link.",
+        "tooMany": "You’ve requested several links in a short time. Please write to <support>@{handle}</support> on Telegram and we’ll help.",
+        "unavailable": "We couldn’t create a link right now — try again in a minute or write to <support>@{handle}</support>.",
+        "notPaid": "We haven’t received Click’s confirmation for this registration yet. Refresh the page in a moment.",
+        "rateLimited": "Too many requests from this network. Please wait a little and try again.",
+        "network": "We couldn’t reach the server. Check your connection and try again.",
+        "notFound": "We couldn’t find this registration. Please write to <support>@{handle}</support>."
+      }
+    },
+    "keepPrivate": "This page is your personal link. Bookmark it and don’t share it: anyone with the address can see your invite link.",
+    "help": "Need help? Write to <support>@{handle}</support> on Telegram and mention registration #{id}."
+  },
+  "notFound": {
+    "metaTitle": "Registration not found · UCraft Grant Fest",
+    "title": "We couldn’t find this registration",
+    "text": "Check that you opened the full link. If you registered and lost it, write to <support>@{handle}</support> on Telegram.",
+    "register": "Go to registration"
+  }
+}

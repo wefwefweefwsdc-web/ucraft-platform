@@ -10,6 +10,8 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { CheckIcon, CrossIcon } from '@/components/ui/icons';
 import { IkatDivider } from '@/components/ui/Ikat';
+import { RegistrationClosed } from '@/components/apply/RegistrationClosed';
+import { registrationClosed } from '@/config/camp';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -22,7 +24,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: 'categories.chooser' });
+  const t = await getTranslations({
+    locale,
+    namespace: registrationClosed ? 'common.closed' : 'categories.chooser',
+  });
   return {
     title: t('title'),
     description: t('lead'),
@@ -42,6 +47,11 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
+  // Before any of the tier copy is read, because with registration closed
+  // none of it is an offer any more — three cards showing fees and deadlines
+  // beside a live Apply button is the one thing this page must not render.
+  if (registrationClosed) return <RegistrationClosed />;
+
   const t = await getTranslations('categories');
   const tc = await getTranslations('categories.chooser');
   const labels = await getTranslations('common.labels');
@@ -52,7 +62,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-ink-600">{t('section.eyebrow')}</p>
-            <span className="hairline-gold mx-auto mt-3" />
+            <span className="hairline-accent mx-auto mt-3" />
             <h1 className="text-h1 mt-5 font-display">{tc('title')}</h1>
             <p className="text-lead mt-5 font-normal text-sand-700">{tc('lead')}</p>
           </div>
@@ -70,7 +80,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
                   {meta.featured && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-butter-400 via-butter-200 to-butter-400"
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orchid-400 via-orchid-200 to-orchid-400"
                     />
                   )}
 

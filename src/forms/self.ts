@@ -1,3 +1,4 @@
+import { camp } from '@/config/camp';
 import type { FormSpec } from './types';
 import {
   GENDER_OPTIONS,
@@ -11,9 +12,27 @@ import {
  * Transcribed verbatim from `assets/source/self-funded.docx`.
  *
  * Three deliberate absences, all of them in the source: there is no Nationality
- * question, no Grade / Year of Study, and no media-consent question. There is
- * also no application fee — the USD 199 Program Fee falls due only after an
- * Offer of Admission.
+ * question, no Grade / Year of Study, and no media-consent question.
+ *
+ * The fee is the one place this no longer matches the document it was
+ * transcribed from. The source says no application fee, and a USD 199 Program
+ * Fee due only after an Offer of Admission; the organising team replaced both
+ * on 6 August 2026 with a USD 130 application fee payable when you apply. The
+ * declarations below are amended to match, because a consent box that has the
+ * applicant certify to a fee that does not exist is worse than no box at all.
+ * The organiser should reissue the source document to agree with this.
+ *
+ * On 18 August 2026 the team moved the *moment* again, for this category only:
+ * "Bu yerda payment section ni uchiring, application submit qilgandan keyin
+ * payment accept qilamiz." So the payment step is gone from this form — no
+ * Payment ID panel, no receipt upload, nothing gating the submit button — and
+ * the USD 130 is collected after the application arrives, against the
+ * Application ID the confirmation page hands over.
+ *
+ * Every sentence below that told a Self-Funded applicant to pay *before*
+ * submitting was rewritten in the same pass. Leaving one behind would be worse
+ * than the flag being wrong: the form would still send, and the applicant would
+ * go and pay 130 dollars against an ID they had not been given yet.
  *
  * Rendered as one scrolling page rather than a wizard. Twelve questions and two
  * essays are shorter than the step chrome that would wrap them.
@@ -29,7 +48,9 @@ export const selfFundedForm: FormSpec = {
   layout: 'single',
   minutes: 20,
   idPrefix: 'UCS',
-  hasApplicationFee: false,
+  hasApplicationFee: true,
+  feeTiming: 'afterSubmit',
+  applicationFeeUsd: camp.selfFundedFeeUsd,
   preamble: [
     {
       en: 'Thank you for your interest in UCraft Bukhara Camp 2026.',
@@ -42,9 +63,9 @@ export const selfFundedForm: FormSpec = {
       ru: 'Категория самостоятельной оплаты предназначена для заявителей, которые желают участвовать в лагере, полностью покрывая стоимость программы самостоятельно.',
     },
     {
-      en: 'The Program Fee is USD 199 (or its equivalent in Uzbek Soums at the applicable exchange rate).',
-      uz: "Dastur to'lovi 199 AQSh dollarini (yoki amaldagi kurs bo'yicha uning O'zbekiston so'midagi ekvivalentini) tashkil etadi.",
-      ru: 'Стоимость программы составляет 199 долларов США (или эквивалент в узбекских сумах по применимому курсу).',
+      en: 'The Application Fee is USD 130 (or its equivalent in Uzbek Soums at the applicable exchange rate).',
+      uz: "Ariza yig'imi 130 AQSh dollarini (yoki amaldagi kurs bo'yicha uning O'zbekiston so'midagi ekvivalentini) tashkil etadi.",
+      ru: 'Регистрационный взнос составляет 130 долларов США (или эквивалент в узбекских сумах по применимому курсу).',
     },
     {
       en: 'Transportation to and from Bukhara is NOT included. Participants are responsible for arranging and covering their own travel expenses.',
@@ -52,9 +73,13 @@ export const selfFundedForm: FormSpec = {
       ru: 'Проезд в Бухару и обратно НЕ включён. Участники самостоятельно организуют и оплачивают свои транспортные расходы.',
     },
     {
-      en: 'There is no application fee for this category.',
-      uz: "Ushbu toifa uchun ariza yig'imi yo'q.",
-      ru: 'Для этой категории регистрационного взноса нет.',
+      // Was "There is no application fee for this category" — verbatim from the
+      // source document, and directly contradicted by the USD 130 line three
+      // bullets above once the team changed the fee on 6 August 2026. A form
+      // that states both is worse than one that states neither.
+      en: 'The Application Fee is non-refundable, whatever the outcome of your application.',
+      uz: "Ariza yig'imi arizangiz natijasidan qat'i nazar qaytarilmaydi.",
+      ru: 'Регистрационный взнос не возвращается независимо от результата рассмотрения заявки.',
     },
     {
       en: 'Applicants whose applications are shortlisted will be invited to an online or offline interview. Final admission decisions will be made after the interview process.',
@@ -62,9 +87,20 @@ export const selfFundedForm: FormSpec = {
       ru: 'Заявители, прошедшие предварительный отбор, будут приглашены на онлайн- или офлайн-интервью. Окончательные решения о зачислении принимаются после интервью.',
     },
     {
-      en: 'Applicants who receive an official Offer of Admission must pay the USD 199 Program Fee within the deadline communicated by the Organizer in order to confirm their participation.',
-      uz: "Rasmiy qabul taklifini olgan ariza beruvchilar ishtirokini tasdiqlash uchun 199 AQSh dollarlik dastur to'lovini Tashkilotchi ma'lum qilgan muddat ichida to'lashi shart.",
-      ru: 'Заявители, получившие официальное предложение о зачислении, обязаны оплатить стоимость программы в размере 199 долларов США в срок, сообщённый Организатором, чтобы подтвердить своё участие.',
+      // Rewritten twice, in opposite directions. It said "within 24 hours of
+      // submitting"; the team inverted the flow on 7 August 2026 and it became
+      // "before this application can be submitted"; on 18 August they took the
+      // payment step off this form and it went back to being a thing that
+      // happens afterwards.
+      //
+      // "You do not pay anything to submit" leads, because it is the sentence
+      // that stops someone reading the USD 130 two bullets up and closing the
+      // tab to go and find the money first. What follows it is the whole
+      // mechanism, in the order it happens: submit, receive the ID, pay against
+      // it. An applicant who reads only this bullet still knows what to do.
+      en: 'You do not pay anything to submit this application. The Application Fee is accepted after your application has been submitted: the confirmation page gives you your Application ID, and you pay against that ID. Paying does not guarantee an interview, admission or participation.',
+      uz: "Ushbu arizani yuborish uchun hech narsa to'lamaysiz. Ariza yig'imi ariza yuborilgandan keyin qabul qilinadi: tasdiqlash sahifasi sizga Ariza ID ingizni beradi va siz o'sha ID bo'yicha to'laysiz. To'lovni amalga oshirish suhbat, qabul yoki ishtirokni kafolatlamaydi.",
+      ru: 'Чтобы отправить эту заявку, платить ничего не нужно. Регистрационный взнос принимается после отправки заявки: на странице подтверждения вы получаете ID заявки и оплачиваете по нему. Оплата не гарантирует интервью, зачисление или участие.',
     },
     {
       en: 'Submitting an application does not guarantee an interview or admission.',
@@ -73,9 +109,9 @@ export const selfFundedForm: FormSpec = {
     },
   ],
   feeLine: {
-    en: 'Application Fee: None · Program Fee (upon admission): USD 199',
-    uz: "Ariza yig'imi: yo'q · Dastur to'lovi (qabul qilinganda): 199 AQSh dollari",
-    ru: 'Регистрационный взнос: нет · Стоимость программы (при зачислении): 199 долларов США',
+    en: 'Application Fee: USD 130 · Non-refundable · Paid after you submit',
+    uz: "Ariza yig'imi: 130 AQSh dollari · Qaytarilmaydi · Ariza yuborilgandan keyin to'lanadi",
+    ru: 'Регистрационный взнос: 130 долларов США · Не возвращается · Оплачивается после отправки заявки',
   },
 
   steps: [
@@ -339,9 +375,14 @@ export const selfFundedForm: FormSpec = {
           kind: 'consent',
           id: 'consentProgramFee',
           label: {
-            en: 'I understand that participation in the Self-Funded category requires payment of the USD 199 Program Fee only after receiving an official Offer of Admission.',
-            uz: "Men o'z hisobidan toifasida ishtirok etish uchun 199 AQSh dollarlik dastur to'lovi faqat rasmiy qabul taklifini olgandan so'ng to'lanishini tushunaman.",
-            ru: 'Я понимаю, что участие в категории самостоятельной оплаты требует оплаты стоимости программы в размере 199 долларов США только после получения официального предложения о зачислении.',
+            // Kept character-identical to `consents.items.programFeeSelf` in all
+            // three catalogues. This is the clause the applicant ticks; that one
+            // is the clause the site quotes back at them. Two wordings of the
+            // same undertaking is the kind of drift a regulator reads as sloppy
+            // and an applicant reads as a change of terms.
+            en: 'I understand that the Self-Funded category requires payment of a non-refundable USD 130 Application Fee, which is paid after this application has been submitted, against the Application ID I am given.',
+            uz: "Men o'z hisobidan toifasi 130 AQSh dollari miqdoridagi qaytarilmaydigan ariza yig'imini talab qilishini va bu yig'im ushbu ariza yuborilgandan so'ng, menga beriladigan Ariza ID bo'yicha to'lanishini tushunaman.",
+            ru: 'Я понимаю, что категория самостоятельной оплаты требует внесения невозвратного регистрационного взноса в размере 130 долларов США, который оплачивается после отправки этой заявки, по выданному мне ID заявки.',
           },
           required: true,
           width: 'full',
@@ -349,10 +390,14 @@ export const selfFundedForm: FormSpec = {
         {
           kind: 'consent',
           id: 'consentTransport',
+          // "Program Fee" in the source document. Since 6 August 2026 the site
+          // has no Program Fee — the category pays an Application Fee — so the
+          // clause is reworded to name the charge it actually refers to. The
+          // obligation it puts on the applicant is unchanged.
           label: {
-            en: 'I understand that transportation to and from Bukhara is not included in the Program Fee and will be arranged and covered by me.',
-            uz: "Men Buxoroga borish va qaytish yo'l xarajatlari dastur to'loviga kirmasligini va ularni o'zim tashkil qilib, o'zim qoplashimni tushunaman.",
-            ru: 'Я понимаю, что проезд в Бухару и обратно не входит в стоимость программы и организуется и оплачивается мной самостоятельно.',
+            en: 'I understand that transportation to and from Bukhara is not included in the Application Fee and will be arranged and covered by me.',
+            uz: "Men Buxoroga borish va qaytish yo'l xarajatlari ariza yig'imiga kirmasligini va ularni o'zim tashkil qilib, o'zim qoplashimni tushunaman.",
+            ru: 'Я понимаю, что проезд в Бухару и обратно не входит в регистрационный взнос и организуется и оплачивается мной самостоятельно.',
           },
           required: true,
           width: 'full',
@@ -417,9 +462,9 @@ export const selfFundedForm: FormSpec = {
               ru: 'Подписывая ниже, я удостоверяю, что сведения в этой заявке полны и точны, насколько мне известно. Я признаю, что ложная или вводящая в заблуждение информация может привести к отклонению моей заявки или отзыву предложения о зачислении.',
             },
             {
-              en: 'I further acknowledge that, if admitted, I will be responsible for paying the USD 199 Program Fee within the deadline communicated by the Organizer.',
-              uz: "Shuningdek, qabul qilinganim taqdirda 199 AQSh dollarlik dastur to'lovini Tashkilotchi ma'lum qilgan muddat ichida to'lash mening zimmamda ekanini tan olaman.",
-              ru: 'Я также признаю, что в случае зачисления обязуюсь оплатить стоимость программы в размере 199 долларов США в срок, сообщённый Организатором.',
+              en: 'I further acknowledge that I am responsible for paying the USD 130 Application Fee after submitting this application, and that the fee is non-refundable regardless of the outcome.',
+              uz: "Shuningdek, ushbu arizani yuborganimdan so'ng 130 AQSh dollarlik ariza yig'imini to'lash mening zimmamda ekanini va natijadan qat'i nazar bu yig'im qaytarilmasligini tan olaman.",
+              ru: 'Я также признаю, что обязан оплатить регистрационный взнос в размере 130 долларов США после отправки этой заявки и что взнос не возвращается независимо от результата.',
             },
           ],
         },
@@ -442,5 +487,11 @@ export const selfFundedForm: FormSpec = {
         },
       ],
     },
+
+    // The declaration is the last step. There was a `paymentStep` here until
+    // 18 August 2026 — see the header. Removing it is the whole change: the
+    // receipt gate in FormRenderer derives from the fields, so with no
+    // `receipt` field on this spec the submit button is no longer held shut,
+    // and `buildSchema` stops demanding a Payment ID it no longer issues.
   ],
 };

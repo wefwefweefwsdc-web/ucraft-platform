@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/routing';
+import type { IdPrefix } from '@/lib/applicationId';
 
 /**
  * One schema per application category, walked by a single renderer.
@@ -76,6 +77,34 @@ export type TextareaField = Base & {
   prompt?: L[];
 };
 export type ConsentField = Base & { kind: 'consent' };
+/**
+ * The applicant's own payment reference, shown to them rather than asked of them.
+ *
+ * It holds a value and travels with the submission like any other answer, because
+ * it is the string the applicant typed into their bank's description field and the
+ * only thing tying that transfer to this form. It is minted in the browser when
+ * the panel first renders and becomes the Application ID on the server — one
+ * number, not two, because an applicant who has been shown two references will
+ * quote the wrong one down the phone.
+ */
+export type PaymentIdField = Base & {
+  kind: 'paymentId';
+  /**
+   * Must equal the containing form's `idPrefix` — restated here because the
+   * control mints from the field alone and has no route back to the spec.
+   * `forms.test.ts` asserts the two agree, so the duplication cannot drift.
+   */
+  prefix: IdPrefix;
+};
+/**
+ * Proof of payment. The value is not the file — it is the short reference the
+ * upload endpoint returns once the file has reached the operators' chat.
+ *
+ * Storing a token rather than the file is what lets the draft stay JSON, the
+ * submit body stay small, and a failed submission be retried without asking
+ * somebody to find their bank screenshot a second time.
+ */
+export type ReceiptField = Base & { kind: 'receipt' };
 /** Typed full name; must match the field named in `matches`. */
 export type SignatureField = Base & { kind: 'signature'; matches: string };
 /** Prose block from the source document. Carries no value. */
@@ -100,6 +129,8 @@ export type FieldSpec =
   | TextareaField
   | ConsentField
   | SignatureField
+  | PaymentIdField
+  | ReceiptField
   | ProseField;
 
 /** Fields that hold a value — everything except prose. */
@@ -132,9 +163,41 @@ export type FormSpec = {
   preamble: L[];
   feeLine: L;
   /** Application-ID prefix. */
-  idPrefix: 'UCF' | 'UCP' | 'UCS';
-  /** False for Self-Funded, which has no application fee. */
+  idPrefix: IdPrefix;
+  /** Every category charges one. Kept as a flag because the copy branches on it. */
   hasApplicationFee: boolean;
+  /**
+   * When the fee falls due — which is a different question from whether one
+   * exists, and since 18 August 2026 the two answers differ.
+   *
+   * `beforeSubmit` is the flow the team designed on 7 August: the form hands
+   * out a Payment ID, the applicant pays against it, uploads the receipt, and
+   * only then does the submit button enable. Fully and Partially Funded.
+   *
+   * `afterSubmit` is Self-Funded, from the team's instruction on 18 August:
+   * "payment section ni uchiring, application submit qilgandan keyin payment
+   * accept qilamiz." The application arrives first and the fee is collected by
+   * hand afterwards. The category still has a fee — USD 130 — so branching on
+   * `hasApplicationFee` cannot tell these apart, and every surface that says
+   * *when* to pay branches on this instead.
+   *
+   * The invariant worth stating: `beforeSubmit` forms carry a payment step with
+   * a `paymentId` and a `receipt` field, `afterSubmit` forms carry neither, and
+   * `forms.test.ts` asserts it in both directions. A form that says one and does
+   * the other either blocks submission behind a step that no longer renders, or
+   * takes money it has already told the applicant is due later.
+   */
+  feeTiming: 'beforeSubmit' | 'afterSubmit';
+  /**
+   * Set when the fee is charged in dollars rather than the default 70,000 UZS.
+   *
+   * Only Self-Funded is, and only since 6 August 2026. The amount has to travel
+   * with the category rather than being read from config at each call site,
+   * because the payment page, the operator's Telegram notification and the
+   * success panel all quote a figure and there is no worse bug on this site
+   * than three of them quoting different ones.
+   */
+  applicationFeeUsd?: number;
   steps: StepSpec[];
 };
 
@@ -147,9 +210,23 @@ export function fieldById(spec: FormSpec, id: string): ValueField | undefined {
   return allFields(spec).find((f) => f.id === id);
 }
 
+/**
+ * The count quoted to an applicant before they start.
+ *
+ * Excludes everything that is not a question put to them: consents and the
+ * signature are declarations, age is computed from the date of birth, and the
+ * payment panel is a number we hand over rather than ask for. The receipt is
+ * excluded too — it is a step in the flow, not a question, and counting it would
+ * make "15 questions" mean something different from what the page shows.
+ */
 export function countQuestions(spec: FormSpec): number {
   return allFields(spec).filter(
-    (f) => f.kind !== 'consent' && f.kind !== 'signature' && f.kind !== 'age',
+    (f) =>
+      f.kind !== 'consent' &&
+      f.kind !== 'signature' &&
+      f.kind !== 'age' &&
+      f.kind !== 'paymentId' &&
+      f.kind !== 'receipt',
   ).length;
 }
 

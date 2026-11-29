@@ -12,20 +12,20 @@
       "a": "No. English proficiency is not required to apply. It is considered an advantage, because the camp is primarily conducted in English, but the application asks you to describe your level honestly rather than to prove it."
     },
     {
-      "q": "What does the 70,000 UZS application fee cover, and can I get it back?",
-      "a": "It covers the administration and review of applications. It is non-refundable, except where required by applicable law or expressly decided otherwise by the Organizer. Paying it does not guarantee an interview, admission, funding, or participation. Self-Funded applications have no application fee."
+      "q": "What does the application fee cover, and can I get it back?",
+      "a": "It is 70,000 UZS for Fully Funded and Partially Funded, and USD 130 for Self-Funded. It covers the administration and review of applications. It is non-refundable, except where required by applicable law or expressly decided otherwise by the Organizer. Paying it does not guarantee an interview, admission, funding, or participation."
     },
     {
       "q": "How do I pay, and what is the Application ID for?",
-      "a": "When you submit your application the site immediately shows you an Application ID such as UCF-4K7M2Q. Transfer 70,000 UZS to the account shown on the payment page and put that ID in the payment description. The ID is how we match your payment to your form — without it we cannot find you, and your application will not be reviewed."
+      "a": "It depends on your category. Fully and Partially Funded: the form gives you a Payment ID such as UCF-4K7M2Q before you submit — you pay against it, upload the receipt, and only then can the application be sent. Self-Funded: you submit first, and the confirmation page gives you an Application ID such as UCS-4K7M2Q to pay against afterwards. Either way, transfer the fee for your category — 70,000 UZS, or USD 130 if you are Self-Funded — to the bank account or the card shown on the payment page, and put that ID in the payment description. Some apps have no description field for card-to-card transfers; if yours does not, pay anyway and send the receipt. That number is how we find you when we call."
     },
     {
       "q": "What if I lose my Application ID?",
       "a": "Message @ucraft911 on Telegram with your full name and phone number and we will look it up. Your browser also keeps a copy on the device you applied from."
     },
     {
-      "q": "How long do I have to pay?",
-      "a": "24 hours from submitting your application. Applications are not reviewed until the fee has been received and verified."
+      "q": "When do I pay?",
+      "a": "Fully and Partially Funded: before you submit. The form gives you a Payment ID, you transfer the fee quoting it, and then you upload your receipt — the submit button stays disabled until you do. Self-Funded: after you submit. That category takes no payment inside the form; you send the application, the confirmation page gives you your Application ID, and you pay USD 130 against that ID. Applications are not reviewed until the fee has been received and verified."
     },
     {
       "q": "Can I apply for more than one category?",

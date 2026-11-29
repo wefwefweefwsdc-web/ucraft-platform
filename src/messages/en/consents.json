@@ -32,14 +32,14 @@
     "transportPartial": "I understand that participants in the Partially Funded category are generally responsible for arranging and paying for their own transportation to and from Bukhara.",
     "supportDepends": "I understand that the amount of financial support offered, if any, depends on available funding and organizational capacity.",
     "contribution": "I understand that, if selected, I may be asked to make a reasonable participant contribution toward certain operational or unforeseen expenses, and that any such contribution will be communicated before my participation is confirmed.",
-    "programFeeSelf": "I understand that participation in the Self-Funded category requires payment of the USD 199 Program Fee only after receiving an official Offer of Admission.",
-    "transportSelf": "I understand that transportation to and from Bukhara is not included in the Program Fee and will be arranged and covered by me.",
+    "programFeeSelf": "I understand that the Self-Funded category requires payment of a non-refundable USD 130 Application Fee, which is paid after this application has been submitted, against the Application ID I am given.",
+    "transportSelf": "I understand that transportation to and from Bukhara is not included in the Application Fee and will be arranged and covered by me.",
     "holisticSelf": "I understand that admission decisions are made by the Selection Committee following a holistic review of my application and interview."
   },
   "declaration": {
     "heading": "Applicant Declaration",
     "bodyFull": "By signing below, I confirm that I have carefully read this application, that all information provided is accurate and complete to the best of my knowledge, and that I understand and accept the UCraft Bukhara Camp 2026 Public Offer and application guidelines.\nI understand that providing false or misleading information may result in the rejection of my application or, if discovered later, the withdrawal of an offer of admission.",
-    "bodySelf": "By signing below, I certify that the information provided in this application is complete and accurate to the best of my knowledge. I acknowledge that any false or misleading information may result in the rejection of my application or withdrawal of an offer of admission.\nI further acknowledge that, if admitted, I will be responsible for paying the USD 199 Program Fee within the deadline communicated by the Organizer.",
+    "bodySelf": "By signing below, I certify that the information provided in this application is complete and accurate to the best of my knowledge. I acknowledge that any false or misleading information may result in the rejection of my application or withdrawal of an offer of admission.\nI further acknowledge that I am responsible for paying the USD 130 Application Fee after submitting this application, and that the fee is non-refundable regardless of the outcome.",
     "signatureLabel": "Signature — type your full name",
     "signatureHelp": "Typing your full name here has the same effect as signing by hand.",
     "signatureMismatch": "This must match the full name you entered at the start of the form.",

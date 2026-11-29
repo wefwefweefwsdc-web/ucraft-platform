@@ -1,5 +1,22 @@
-import type { FormSpec, ValueField } from '@/forms/types';
+import type { FormSpec, L, ValueField } from '@/forms/types';
 import { text } from '@/forms/types';
+
+/**
+ * How the receipt reads in the parachute transcript.
+ *
+ * This transcript is for the case where both sinks are down and the applicant
+ * pastes everything into Telegram by hand. The receipt is the one answer that
+ * is already on the other end of that conversation — it was uploaded before the
+ * submit button unlocked, so by the time anybody is copying a transcript the
+ * file is sitting in the operators' chat. Printing the bare `RCP-4K7M` would
+ * make an operator go looking for an attachment the applicant never sent;
+ * saying where it is turns the token into an instruction.
+ */
+const RECEIPT_UPLOADED: L = {
+  en: 'Uploaded to the admissions chat — reference',
+  uz: "Qabul chatiga yuklangan — havola",
+  ru: 'Загружено в чат приёмной комиссии — ссылка',
+};
 
 /**
  * A plain-text copy of everything the applicant typed.
@@ -53,6 +70,8 @@ function printValue(field: ValueField, value: unknown, locale: string): string |
 
   const raw = typeof value === 'string' ? value.trim() : '';
   if (!raw) return field.required ? '(blank)' : null;
+
+  if (field.kind === 'receipt') return `${text(RECEIPT_UPLOADED, locale)} ${raw}`;
 
   if (field.kind === 'select' || field.kind === 'radio') {
     const option = field.options.find((o) => o.en === raw);

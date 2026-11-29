@@ -49,7 +49,7 @@ export async function About() {
           </dl>
         </Reveal>
 
-        <IkatDivider className="mt-16 text-butter-500/70" />
+        <IkatDivider className="mt-16 text-orchid-500/70" />
       </div>
     </section>
   );

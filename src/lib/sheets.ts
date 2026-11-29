@@ -120,6 +120,55 @@ export function appendUrl(sheetId: string, tab: string): string {
   );
 }
 
+/**
+ * Row 1 of the tab, cached.
+ *
+ * One extra GET before an append is latency on a request an applicant is
+ * watching, so it is held for five minutes per instance — long enough that most
+ * submissions skip it, short enough that a column added mid-morning is picked up
+ * by lunchtime without a redeploy.
+ *
+ * Every failure path returns `null` rather than throwing. This call exists to
+ * make a correct write more likely; it must never be the reason an application
+ * is lost. A null simply means the caller writes the row the way it always did.
+ */
+const HEADER_TTL_MS = 5 * 60_000;
+let cachedHeader: { key: string; header: string[]; at: number } | null = null;
+
+export async function fetchHeader(config: SheetsConfig): Promise<string[] | null> {
+  const key = `${config.sheetId}:${config.tab}`;
+  const now = Date.now();
+  if (cachedHeader && cachedHeader.key === key && now - cachedHeader.at < HEADER_TTL_MS) {
+    return cachedHeader.header;
+  }
+
+  try {
+    const token = await accessToken(config);
+    const range = encodeURIComponent(`${config.tab}!1:1`);
+    const response = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(config.sheetId)}` +
+        `/values/${range}`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      },
+    );
+    if (!response.ok) {
+      if (response.status === 401) cached = null;
+      return null;
+    }
+
+    const body = (await response.json()) as { values?: string[][] };
+    const header = body.values?.[0];
+    if (!header?.length) return null;
+
+    cachedHeader = { key, header, at: now };
+    return header;
+  } catch {
+    return null;
+  }
+}
+
 async function appendOnce(config: SheetsConfig, row: string[]): Promise<void> {
   const token = await accessToken(config);
 
@@ -142,14 +191,43 @@ async function appendOnce(config: SheetsConfig, row: string[]): Promise<void> {
   }
 }
 
-/** One retry with jitter, then give up and let the caller fall back to Telegram. */
-export async function appendRow(config: SheetsConfig, row: string[]): Promise<void> {
+/**
+ * One retry with jitter, then give up and let the caller fall back to Telegram.
+ *
+ * `align` is how the row stops depending on the sheet's columns being in the
+ * order this code last saw them. Pass it and the row is re-ordered to whatever
+ * header the tab currently has; leave it out and the row is written positionally
+ * from column A, which is also what happens when the header cannot be read or
+ * cannot be trusted. That fallback is deliberate: a positional write is the
+ * behaviour this route had for its whole life, and degrading to it is much
+ * better than refusing an application because row 1 was briefly unreadable.
+ */
+export async function appendRow(
+  config: SheetsConfig,
+  row: string[],
+  align?: (header: readonly string[], row: readonly string[]) => string[] | null,
+): Promise<void> {
+  let payload = row;
+
+  if (align) {
+    const header = await fetchHeader(config);
+    const aligned = header ? align(header, row) : null;
+    if (aligned) {
+      payload = aligned;
+    } else {
+      console.warn(
+        '[sheets] header unreadable or unrecognised — appending positionally,' +
+          ' which is only correct while the tab matches SHEET_COLUMNS',
+      );
+    }
+  }
+
   try {
-    await appendOnce(config, row);
+    await appendOnce(config, payload);
   } catch (first) {
     await new Promise((resolve) => setTimeout(resolve, 300 + Math.random() * 700));
     try {
-      await appendOnce(config, row);
+      await appendOnce(config, payload);
     } catch {
       throw first;
     }

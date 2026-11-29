@@ -13,15 +13,15 @@ import { cn } from '@/lib/cn';
 /**
  * The photo showcase, and the section that earns the site's keep visually.
  *
- * Aspect ratios are per-day rather than uniform, which is a deliberate
- * departure from a tidier grid. Day 3 is natively 1280x853 — the smallest
- * asset we have — and forcing it into the same 4:5 portrait as Day 1 would
- * throw away 47% of it. Day 1 stays portrait so the Journey row reads as a
- * different photograph from the scrimmed 16:9 crop of the same frame in the
- * hero.
+ * `portrait` is a layout flag, not an image property: it swaps the 5/7 column
+ * split so a tall photo gets the narrow column. All four photos are landscape
+ * as of 6 August 2026 — Day 1 was the last portrait crop, and the replacement
+ * the team sent is a full-width group shot that cannot be cropped to 4:5
+ * without cutting people out of it. The flag stays because the next photo the
+ * organiser sends may well be portrait again.
  */
 const DAYS: Array<{ src: StaticImageData; portrait: boolean }> = [
-  { src: day1, portrait: true },
+  { src: day1, portrait: false },
   { src: day2, portrait: false },
   { src: day3, portrait: false },
   { src: day4, portrait: false },
@@ -81,7 +81,7 @@ export async function Journey() {
                       flipped ? 'lg:order-1' : 'lg:order-2',
                     )}
                   >
-                    <p className="eyebrow flex items-center gap-2.5 text-butter-200">
+                    <p className="eyebrow flex items-center gap-2.5 text-orchid-200">
                       <IkatDiamond size={11} />
                       {t('dayLabel', { n: i + 1 })}
                     </p>
@@ -96,7 +96,7 @@ export async function Journey() {
                           key={item}
                           className="flex items-start gap-2.5 text-[0.9375rem] font-semibold text-ink-100/90"
                         >
-                          <IkatDiamond size={10} className="mt-[6px] text-butter-300" />
+                          <IkatDiamond size={10} className="mt-[6px] text-orchid-300" />
                           {item}
                         </li>
                       ))}

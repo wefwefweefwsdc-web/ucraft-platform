@@ -1,8 +1,8 @@
-import { getTranslations, getFormatter } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { IkatDivider } from '@/components/ui/Ikat';
-import { camp, campDate } from '@/config/camp';
+import { campDateRange } from '@/config/camp';
 
 /**
  * Deliberately photo-free. Four images across the site already means the Day 2
@@ -12,18 +12,13 @@ import { camp, campDate } from '@/config/camp';
 export async function WhereWhen() {
   const t = await getTranslations('home.whereWhen');
   const c = await getTranslations('common');
-  const format = await getFormatter();
+  const locale = await getLocale();
 
-  const start = campDate(camp.startDate);
-  const end = campDate(camp.endDate);
-  const datesValue =
-    start && end
-      ? `${format.dateTime(start, { day: 'numeric', month: 'long' })} – ${format.dateTime(end, {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        })}`
-      : c('dates.tbaShort');
+  // Was two `format.dateTime` calls joined with a dash, which printed the month
+  // twice in English and put the Russian one in the wrong case. `campDateRange`
+  // hands the whole range to ICU instead, and is now the single place the camp
+  // dates are formatted — here, in the hero strip, and in the countdown.
+  const datesValue = campDateRange(locale) ?? c('dates.tbaShort');
 
   const rows: Array<{ label: string; value: string }> = [
     { label: t('cityLabel'), value: t('cityValue') },
@@ -38,7 +33,7 @@ export async function WhereWhen() {
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <Reveal>
             <SectionHeading eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
-            <p className="mt-8 max-w-[52ch] border-l-2 border-butter-300 pl-5 text-[0.9375rem] text-sand-600">
+            <p className="mt-8 max-w-[52ch] border-l-2 border-orchid-300 pl-5 text-[0.9375rem] text-sand-600">
               {t('transportNote')}
             </p>
           </Reveal>
@@ -60,7 +55,7 @@ export async function WhereWhen() {
           </Reveal>
         </div>
 
-        <IkatDivider className="mt-16 text-butter-500/70" />
+        <IkatDivider className="mt-16 text-orchid-500/70" />
       </div>
     </section>
   );

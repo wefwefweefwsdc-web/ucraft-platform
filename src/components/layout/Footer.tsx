@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { IkatBand } from '@/components/ui/Ikat';
 import { Logo } from '@/components/ui/Logo';
-import { camp } from '@/config/camp';
+import { camp, registrationClosed } from '@/config/camp';
 
 /**
  * Support runs through Telegram only.
@@ -14,11 +14,12 @@ import { camp } from '@/config/camp';
 export async function Footer() {
   const t = await getTranslations('common');
   const tn = await getTranslations('nav');
+  const ta = await getTranslations('common.actions');
   const year = new Date().getFullYear();
 
   return (
     <footer className="register-night relative">
-      <div className="text-butter-300/25">
+      <div className="text-orchid-300/25">
         <IkatBand height={16} id="ikat-footer" opacity={0.9} />
       </div>
 
@@ -29,7 +30,7 @@ export async function Footer() {
               <Logo size={38} />
               <span className="font-display text-lg leading-none font-bold text-ink-50">
                 UCraft
-                <span className="ms-1.5 font-sans text-[0.6875rem] font-semibold tracking-[0.18em] text-butter-200/80 uppercase">
+                <span className="ms-1.5 font-sans text-[0.6875rem] font-semibold tracking-[0.18em] text-orchid-200/80 uppercase">
                   Bukhara Camp 2026
                 </span>
               </span>
@@ -42,34 +43,34 @@ export async function Footer() {
               href={camp.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-butter-200/35 px-4 py-2.5 text-[0.875rem] font-semibold text-butter-100 transition-colors hover:bg-butter-200/12"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-orchid-200/35 px-4 py-2.5 text-[0.875rem] font-semibold text-orchid-100 transition-colors hover:bg-orchid-200/12"
             >
               <TelegramIcon />@{camp.telegram}
             </a>
           </div>
 
           <nav aria-label={tn('primary')}>
-            <h2 className="eyebrow text-butter-200">{t('footer.explore')}</h2>
+            <h2 className="eyebrow text-orchid-200">{t('footer.explore')}</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem] font-normal">
               {(['about', 'categories', 'journey', 'faq'] as const).map((k) => (
                 <li key={k}>
                   <Link
                     href={`/#${k}`}
-                    className="text-ink-100/75 transition-colors hover:text-butter-200"
+                    className="text-ink-100/75 transition-colors hover:text-orchid-200"
                   >
                     {tn(k)}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/apply" className="text-ink-100/75 transition-colors hover:text-butter-200">
-                  {tn('apply')}
+                <Link href="/apply" className="text-ink-100/75 transition-colors hover:text-orchid-200">
+                  {registrationClosed ? ta('closed') : tn('apply')}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/payment"
-                  className="text-ink-100/75 transition-colors hover:text-butter-200"
+                  className="text-ink-100/75 transition-colors hover:text-orchid-200"
                 >
                   {tn('payment')}
                 </Link>
@@ -78,17 +79,17 @@ export async function Footer() {
           </nav>
 
           <nav aria-label={t('footer.legal')}>
-            <h2 className="eyebrow text-butter-200">{t('footer.legal')}</h2>
+            <h2 className="eyebrow text-orchid-200">{t('footer.legal')}</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem] font-normal">
               <li>
-                <Link href="/offer" className="text-ink-100/75 transition-colors hover:text-butter-200">
+                <Link href="/offer" className="text-ink-100/75 transition-colors hover:text-orchid-200">
                   {t('footer.offer')}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/privacy"
-                  className="text-ink-100/75 transition-colors hover:text-butter-200"
+                  className="text-ink-100/75 transition-colors hover:text-orchid-200"
                 >
                   {t('footer.privacy')}
                 </Link>

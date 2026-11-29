@@ -6,6 +6,7 @@ import { routing, locales, localeHreflang, type Locale } from '@/i18n/routing';
 import { fontVariables } from '@/app/fonts';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SiteChrome } from '@/components/layout/SiteChrome';
 import '@/app/globals.css';
 
 export function generateStaticParams() {
@@ -89,21 +90,32 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={fontVariables}
+      className={`no-js ${fontVariables}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        {/* Runs before first paint, so there is no flash. If the JS that drives
+            the scroll reveals never arrives, the class stays and globals.css
+            forces every [data-reveal] element visible — an unanimated page
+            instead of a page of empty coloured bands. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.remove('no-js')`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-butter-300 focus:px-5 focus:py-3 focus:font-semibold focus:text-ink-950"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-orchid-300 focus:px-5 focus:py-3 focus:font-semibold focus:text-ink-950"
           >
             Skip to content
           </a>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <SiteChrome header={<Header />} footer={<Footer />}>
+            {children}
+          </SiteChrome>
         </NextIntlClientProvider>
       </body>
     </html>
